@@ -1,14 +1,14 @@
-# ClauseIQ
+# ClauseAI
 
 **An AI agent that reads a brand's contract and shows creators the sentences that could cost them.**
 
 > **Status: in development.** The architecture and evaluation plan are written. Implementation starts in late December 2026. There is no working release and there are no measured results yet. Everything marked *planned* below is a design, not a finished feature.
 
-## Why "in-perpetuity"
+## Why "red-flag-clause"
 
-Models and creators often sign brand contracts without a lawyer or a manager. One phrase, "in perpetuity", can let a brand use their images, or AI-made versions of their face, with no end date.
+Models and creators often sign brand contracts without a lawyer or a manager. One phrase, "in perpetuity", can let a brand use their images, or AI-made versions of their face, with no end date. That is a red-flag clause.
 
-ClauseIQ is designed to give a first review: what you are agreeing to, what looks risky, and what to ask for instead. It flags points for a person to check. **It does not give legal advice and will never say a contract is safe to sign.**
+ClauseAI is designed to give a first review: what you are agreeing to, what looks risky, and what to ask for instead. It flags points for a person to check. **It does not give legal advice and will never say a contract is safe to sign.**
 
 ## What makes it more than a chatbot over a PDF
 
