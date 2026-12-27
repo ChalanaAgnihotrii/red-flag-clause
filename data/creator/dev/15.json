@@ -1,0 +1,116 @@
+{
+  "id": "15",
+  "title": "Gaming voiceover that forbids nothing and says little",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The recordings may be used in the game, its trailers and any other medium.",
+      "span": [
+        317,
+        391
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement finishes when the game is released or on 31 December 2028, whichever comes first.",
+      "span": [
+        866,
+        962
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "There is no ceiling on what the Artist may have to pay if the recordings infringe the rights of others.",
+      "span": [
+        752,
+        855
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Hypothetical Games settles all invoices at sixty (60) days.",
+      "span": [
+        204,
+        263
+      ],
+      "facts": {
+        "days": 60
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If a trailer is run as a paid spot, the Artist receives a further INR 20,000.",
+      "span": [
+        405,
+        482
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Hypothetical Games will not teach a voice engine to imitate the Artist unless the Artist has signed a further agreement that sets the price.",
+      "span": [
+        501,
+        641
+      ],
+      "facts": {
+        "training": true,
+        "replica": true,
+        "separate_consent": true,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "One pick-up session is included, and later sessions are paid at the day rate.",
+      "span": [
+        655,
+        732
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": true
+      }
+    }
+  },
+  "sha256": "45ef984ed621fe927601c8783954fea9bce0dff91128dcd5ffb730140290c675"
+}

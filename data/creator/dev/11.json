@@ -1,0 +1,124 @@
+{
+  "id": "11",
+  "title": "Festival styling deal in long legal sentences",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Influencer permits IEW to reproduce the four looks on the IEW website and in its stores for one hundred and twenty days following publication.",
+      "span": [
+        444,
+        590
+      ],
+      "facts": {
+        "days": 120,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Copies already placed in printed catalogues may remain in circulation indefinitely, and the permission for those copies may not be withdrawn.",
+      "span": [
+        591,
+        732
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Influencer shall not appear for any other ethnic wear label until forty-five days after the last look is published.",
+      "span": [
+        1037,
+        1156
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 45
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either party may walk away on seven days' notice without assigning any reason, and looks already published shall be paid for pro rata.",
+      "span": [
+        1232,
+        1366
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement stands concluded on 30 November 2027.",
+      "span": [
+        1179,
+        1231
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "In consideration of the services, IEW shall remit a sum of INR 1,50,000 no later than seventy-five days from the date on which the last look is published.",
+      "span": [
+        279,
+        433
+      ],
+      "facts": {
+        "days": 75
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "IEW may put media spend behind the looks from its own handle for sixty days, the consideration above being inclusive of such use.",
+      "span": [
+        751,
+        880
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 60
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "No party shall generate a synthetic likeness of the Influencer, nor submit the looks to any generative model.",
+      "span": [
+        901,
+        1010
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "c3a3961f681076a9e5846e7299985ad3de518c71faee41c06fb9331a5fb71ec4"
+}
