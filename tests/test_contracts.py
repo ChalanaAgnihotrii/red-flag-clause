@@ -94,9 +94,14 @@ def test_numbers_in_words_are_read(text, days):
     assert parse_reply("fee_payment", reply(days=text)).facts["days"] == days
 
 
+def test_a_list_of_both_sides_means_both():
+    assert parse_reply("termination_for_convenience", reply(who=["brand", "creator"])).facts["who"] == "both"
+
+
 @pytest.mark.parametrize("term, facts", [("fee_payment", {"days": "30 to 90"}), ("fee_payment", {"days": "soon"}),
                                          ("fee_payment", {"days": True}), ("exclusivity", {"scope": "gyms", "days": 9}),
-                                         ("ai_use", {"training": "maybe"})])
+                                         ("ai_use", {"training": "maybe"}), ("ai_use", {"training": ["x"]}),
+                                         ("termination_for_convenience", {"who": ["brand"]})])
 def test_a_fact_that_cannot_be_read_goes_to_a_person_and_is_never_rated(term, facts):
     finding = parse_reply(term, reply(**facts))
     assert finding.status == "unclear" and rate(finding).person

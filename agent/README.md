@@ -22,7 +22,14 @@ flowchart LR
 python -m agent.run data/creator/dev/01.txt --brand "Example Glow Skincare" --creator Asha
 ```
 
-It needs a running model: see `.env.example`. The workflow state is saved in `reviews.db`, so you can close the terminal at the question and continue later. That file contains the contract text, so keep it private. Git ignores it.
+It needs a running model, set with two environment variables. `.env.example` shows a model that runs without a GPU.
+
+```bash
+export MODEL_URL=http://localhost:8000/v1 MODEL_NAME=Qwen3.5-4B-Q4_K_M                  # Mac or Linux
+$env:MODEL_URL="http://localhost:8000/v1"; $env:MODEL_NAME="Qwen3.5-4B-Q4_K_M"          # Windows PowerShell
+```
+
+Reading one contract took about three minutes on a 4-core computer. The workflow state is saved in `reviews.db`, so you can close the terminal at the question and continue later. That file contains the contract text, so keep it private. Git ignores it.
 
 ## Four ideas to know
 

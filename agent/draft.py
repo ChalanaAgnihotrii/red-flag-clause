@@ -69,9 +69,16 @@ def _template(points: list[dict]) -> dict:
 
 def _email(brand: str, creator: str, parts: dict, points: list[dict]) -> str:
     lines = [f"Hi {brand} team,", "", parts["opening"].strip()]
+    first_at: dict[str, int] = {}  # one sentence can cause several points, so quote it once
     for number, point in enumerate(points, 1):
-        now = f"The contract says: \"{' '.join(point['quote'].split())}\"" if point["quote"] \
-            else "The contract does not cover this yet."
+        quote = " ".join((point["quote"] or "").split())
+        if not quote:
+            now = "The contract does not cover this yet."
+        elif quote in first_at:
+            now = f"This is about the sentence quoted in point {first_at[quote]}."
+        else:
+            first_at[quote] = number
+            now = f"The contract says: \"{quote}\""
         lines += ["", f"{number}. {load_terms()[point['term']]['label']}", now,
                   parts["reasons"][point["term"]].strip(),
                   f"Suggested wording: \"{load_clauses()[point['term']]}\""]
