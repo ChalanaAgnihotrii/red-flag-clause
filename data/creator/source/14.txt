@@ -1,0 +1,29 @@
+title: Travel ambassador with a one-sided exit and open liability
+missing: perpetual_rights=green ip_assignment=green ai_use=amber paid_ads=amber
+---
+Clause 1 - Role
+The Ambassador will represent Atlantis Bay Resorts, an invented hotel group, at three events and publish one vlog.
+
+Clause 2 - Pay
+<<fee_payment days=null rating=red>>The Ambassador's fee of INR 3,00,000 becomes due once the marketing head is satisfied with the campaign's performance.<</>>
+
+Clause 3 - Content
+<<license_grant days=90 perpetual=no all_media=no rating=green>>Atlantis Bay Resorts may show the vlog on its YouTube channel and in hotel lobbies for ninety days.<</>>
+
+Clause 4 - Loyalty
+<<exclusivity scope=named days=60 rating=green>>For sixty days after the final event the Ambassador will not work with El Dorado Hotels or Shangri-La-La Stays.<</>>
+
+Clause 5 - Edits
+<<reshoots rounds=5 unlimited=no paid=no rating=amber>>The vlog may be sent back for changes on up to five occasions.<</>>
+
+Clause 6 - Exit
+<<termination_for_convenience who=brand paid=no rating=red>>Atlantis Bay Resorts is free to withdraw from this arrangement whenever it wishes, and nothing will be owed to the Ambassador in that event.<</>>
+
+Clause 7 - Loss
+<<uncapped_liability rating=red>>The Ambassador will make good every loss the resort suffers because of her conduct, whatever the amount.<</>>
+
+Clause 8 - Goodwill
+<<non_disparagement mutual=yes rating=green>>The Ambassador and Atlantis Bay Resorts will each refrain from running the other down in public.<</>>
+
+Clause 9 - Period
+<<expiration_date rating=green>>The arrangement runs from 1 March 2027 to 31 August 2027.<</>>

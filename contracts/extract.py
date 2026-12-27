@@ -14,7 +14,7 @@ from contracts.terms import load_terms
 from contracts.verify import Finding, check
 from models.client import ModelClient
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 ONE_PROMPT_WORDS = 6000
 SYSTEMS = ("one_prompt", "shortlist", "full")
 
@@ -25,8 +25,12 @@ Reply with one JSON object and nothing else:
 Rules:
 - "quote" is copied word for word from the contract: one or two full sentences.
 - Use "missing" with an empty quote only if no sentence answers the question.
-- Use "unclear" if the wording is too vague to decide.
-- Use null for any fact the contract does not state. Never guess."""
+- Use "unclear" only if you cannot tell whether a sentence answers the question.
+- Use null for any fact the contract does not state. The status is still "found".
+- Write numbers as digits, such as 45. Never guess."""
+
+NUMBERS = {"days", "rounds"}
+CHOICES = {"scope": {"named", "category"}, "who": {"brand", "creator", "both"}}
 
 
 def ask(client: ModelClient, term: str, text: str) -> Finding:
@@ -36,16 +40,50 @@ def ask(client: ModelClient, term: str, text: str) -> Finding:
     return parse_reply(term, client.ask(SYSTEM, user))
 
 
-def _typed(value):
-    """Models sometimes return "true", "null" or "90" as text."""
+ONES = {w: n for n, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen".split())}
+TENS = {w: n * 10 for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+
+
+def _number(text: str) -> int | None:
+    """Read "45", "forty-five" or "ninety (90) days". Return None for anything less certain."""
+    digits = re.findall(r"\d+", text)
+    if digits:
+        return int(digits[0]) if len(digits) == 1 else None
+    total = 0
+    for word in re.findall(r"[a-z]+", text):
+        if word == "hundred":
+            total = (total or 1) * 100
+        elif word in ONES or word in TENS:
+            total += ONES.get(word, TENS.get(word, 0))
+        elif word not in ("and", "days", "day", "rounds", "round", "times"):
+            return None
+    return total
+
+
+def _typed(name: str, value):
+    """Turn a fact into the type the playbook expects. Raise ValueError if it cannot be read."""
     if isinstance(value, str):
-        text = value.strip().lower()
-        if text in ("true", "false", "null", "none", ""):
-            return {"true": True, "false": False}.get(text)
-        if text.isdigit():
-            return int(text)
-        return text
-    return value
+        value = value.strip().lower()
+        if value in ("null", "none", ""):
+            return None
+    if value is None:
+        return None
+    if name in NUMBERS:
+        number = value if type(value) in (int, float) else _number(value) if isinstance(value, str) else None
+        if number is not None:
+            return number
+    elif name in CHOICES:
+        if isinstance(value, list) and sorted(map(str, value)) == ["brand", "creator"]:
+            value = "both"
+        if isinstance(value, str) and value in CHOICES[name]:
+            return value
+    elif value is True or value == "true":
+        return True
+    elif value is False or value == "false":
+        return False
+    raise ValueError(f"{name} was not readable")
 
 
 def parse_reply(term: str, reply: str) -> Finding:
@@ -54,9 +92,15 @@ def parse_reply(term: str, reply: str) -> Finding:
     start, end = reply.find("{"), reply.rfind("}")
     try:
         data = json.loads(reply[start:end + 1])
-        facts = data.get("facts") if isinstance(data.get("facts"), dict) else {}
-        return Finding(term=term, status=data["status"], quote=data.get("quote") or None,
-                       facts={name: _typed(value) for name, value in facts.items()})
+        given = data.get("facts") if isinstance(data.get("facts"), dict) else {}
+        facts, status, note = {}, data["status"], ""
+        for name in load_terms()[term]["facts"]:
+            try:
+                facts[name] = _typed(name, given.get(name))
+            except ValueError as error:
+                # A fact nobody can read must not be rated as if it were fine.
+                status, note = "unclear" if status == "found" else status, f"{error}."
+        return Finding(term=term, status=status, quote=data.get("quote") or None, facts=facts, note=note)
     except (ValueError, KeyError, TypeError, AttributeError):
         return Finding(term=term, status="unclear", note="The model's reply could not be read.")
 
@@ -81,15 +125,25 @@ def review(client: ModelClient, contract: str, terms: list[str], system: str = "
             if finding.status == "missing":
                 # Different sections, not the same ones again.
                 rest = [s for s in index.top(spec["retry"], len(sections)) if s not in first][:k]
-                if not rest:
-                    findings.append(finding)
-                    continue
-                second = ask(client, term, _join(rest))
+                second = ask(client, term, _join(rest)) if rest else finding
                 if second.status != "missing":
                     finding = second.model_copy(update={"note": "Found on the second look."})
-            finding = check(finding, contract)
+            finding = _alarm(check(finding, contract), contract)
         findings.append(finding)
     return findings
+
+
+def _alarm(finding: Finding, contract: str) -> Finding:
+    """The model says "missing", but warning words are there: show the sentence to a person."""
+    words = load_terms()[finding.term].get("alarm")
+    match = re.search(words, contract, re.IGNORECASE) if words and finding.status == "missing" else None
+    if not match:
+        return finding
+    start = max(contract.rfind(mark, 0, match.start()) for mark in (". ", "\n")) + 1
+    ends = [at for at in (contract.find(mark, match.end()) for mark in (". ", ".\n", "\n")) if at >= 0]
+    end = min(ends, default=len(contract) - 1) + 1
+    return finding.model_copy(update={"status": "unclear", "quote": contract[start:end].strip(),
+                                      "note": "The model missed this sentence. Warning words found it."})
 
 
 def _best(sections: list[Section], scores: list[float], k: int) -> list[Section]:

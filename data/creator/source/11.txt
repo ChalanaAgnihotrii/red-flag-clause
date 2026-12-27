@@ -1,0 +1,23 @@
+title: Festival styling deal in long legal sentences
+missing: ip_assignment=green non_disparagement=green uncapped_liability=green reshoots=amber
+---
+1. APPOINTMENT AND SERVICES
+Whereas Imaginary Ethnic Wear LLP ("IEW") desires to promote its festive line, the Influencer agrees to style and publish four looks on her Instagram profile.
+
+2. CONSIDERATION
+<<fee_payment days=75 rating=red>>In consideration of the services, IEW shall remit a sum of INR 1,50,000 no later than seventy-five days from the date on which the last look is published.<</>>
+
+3. GRANT
+<<license_grant days=120 perpetual=no all_media=no rating=amber>>The Influencer permits IEW to reproduce the four looks on the IEW website and in its stores for one hundred and twenty days following publication.<</>> <<perpetual_rights rating=red>>Copies already placed in printed catalogues may remain in circulation indefinitely, and the permission for those copies may not be withdrawn.<</>>
+
+4. AMPLIFICATION
+<<paid_ads separate_fee=no days=60 rating=amber>>IEW may put media spend behind the looks from its own handle for sixty days, the consideration above being inclusive of such use.<</>>
+
+5. SYNTHETIC MEDIA
+<<ai_use training=no replica=no separate_consent=no editing_only=no banned=yes rating=green>>No party shall generate a synthetic likeness of the Influencer, nor submit the looks to any generative model.<</>>
+
+6. COMPETING ENGAGEMENTS
+<<exclusivity scope=category days=45 rating=amber>>The Influencer shall not appear for any other ethnic wear label until forty-five days after the last look is published.<</>>
+
+7. DURATION AND EXIT
+<<expiration_date rating=green>>This agreement stands concluded on 30 November 2027.<</>> <<termination_for_convenience who=both paid=yes rating=green>>Either party may walk away on seven days' notice without assigning any reason, and looks already published shall be paid for pro rata.<</>>

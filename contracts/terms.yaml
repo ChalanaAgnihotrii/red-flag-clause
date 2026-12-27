@@ -1,18 +1,20 @@
 # The 12 key terms. "query" drives the section search, "retry" the second look.
 # "facts" is what the model must fill in so that plain code can rate the term.
+# "alarm" lists warning words. If the model says "missing" but one is present, a person must look.
 license_grant:
   label: Usage rights
   cuad: License Grant
-  question: Which sentence lets the brand use the creator's content, name or image?
+  question: Which sentence gives the main permission to use the creator's content, name or image? Choose the one that says where or how long, not one that is only about AI or paid ads.
   query: grants license right to use reproduce display distribute content name image likeness channels licensed
   retry: permission use materials territory royalty-free worldwide sublicense
-  facts: {days: "number of days the rights last, or null", perpetual: "true/false", all_media: "true/false"}
+  facts: {days: "number of days the use may last, or null", perpetual: "true/false", all_media: "true only if any or all media are allowed, false if channels are named"}
 perpetual_rights:
   label: Perpetual or irrevocable rights
   cuad: Irrevocable Or Perpetual License
-  question: Which sentence gives rights that never end or cannot be withdrawn?
+  question: Which sentence gives rights that never end or cannot be withdrawn, for example "in perpetuity", "forever" or "without time limit"?
   query: perpetual irrevocable in perpetuity perpetually license rights forever
   retry: without time limit survive termination unlimited duration permanently
+  alarm: in perpetuity|perpetual|irrevocabl|forever|without (a )?time limit
   facts: {}
 ip_assignment:
   label: Ownership transfer
@@ -27,7 +29,7 @@ exclusivity:
   question: Which sentence stops the creator working with other brands?
   query: exclusive exclusivity exclusively sole competing competitor not promote endorse other products
   retry: shall not work with similar brands category refrain
-  facts: {scope: "named or category", days: "number of days it lasts, or null"}
+  facts: {scope: "named if it lists specific brands, category if it covers a type of product", days: "number of days it lasts after the work, 0 if only during the agreement, or null if no end is given"}
 termination_for_convenience:
   label: Cancelling without a reason
   cuad: Termination For Convenience
@@ -55,25 +57,28 @@ uncapped_liability:
   question: Which sentence makes a party liable without any limit?
   query: limitation of liability shall not apply indemnification breach confidentiality gross negligence wilful misconduct unlimited except
   retry: liable for all losses without limit indemnify hold harmless damages in no event
+  alarm: (without|not subject to any) limit|unlimited liability|nothing [^.]{0,40} limits
   facts: {}
 fee_payment:
   label: Fee and payment date
   question: Which sentence says how much is paid and when?
   query: fee payment pay paid invoice within days rupees INR amount
   retry: compensation remuneration consideration due bank transfer
-  facts: {days: "days until payment, or null if no fixed date"}
+  facts: {days: "number of days until payment, or null if no fixed date"}
 paid_ads:
   label: Paid advertising use
   question: Which sentence lets the brand run the content as paid advertising?
   query: paid advertising ads boost boosted whitelisting sponsored promotion media spend partnership ads
   retry: amplify campaign creator's account handle advertise
+  alarm: advertis|boost|sponsored|paid (media|promotion)
   facts: {separate_fee: "true if paid separately, else false", days: "number of days, or null"}
 ai_use:
   label: AI use of face, voice or content
-  question: Which sentence lets the brand use AI on the creator's face, voice or content?
+  question: Which sentence allows, limits or forbids using AI or a digital copy on the creator's face, voice or content?
   query: artificial intelligence AI machine learning train model synthetic digital replica generate voice face likeness
   retry: modify adapt derivative works technology now known automated tools recreate
-  facts: {training: "true/false", replica: "true if a copy of face or voice may be made", separate_consent: "true/false", editing_only: "true/false", banned: "true if AI use is forbidden"}
+  alarm: artificial intelligence|machine learning|\bAI\b|digital (double|replica|twin|copy)|voice (model|clone)|synthetic
+  facts: {training: "true if it may train AI", replica: "true if a copy of face or voice may be made", separate_consent: "true/false", editing_only: "true only if AI is limited to routine editing such as colour or captions", banned: "true if AI use is forbidden"}
 reshoots:
   label: Revisions and reshoots
   question: Which sentence says how many changes or reshoots the creator must do?
