@@ -1,5 +1,7 @@
 # playbook
 
-Rules a creator can edit, safer example clauses and rating code.
+`rules.yaml` says what a creator should accept, question or refuse. `rate.py` turns facts into red, amber or green with plain code, so the same facts always get the same rating.
 
-**Status:** planned. No code here yet.
+The limits are starting points for creators to edit. They are not legal or industry standards.
+
+**Status:** working for all 12 terms. Safer example clauses are planned.

@@ -4,13 +4,17 @@ Dates are targets. A box is ticked only when the work is in this repository.
 
 ## Done
 - [x] Architecture and evaluation plan
+- [x] Text-PDF parsing, sections and quote check
+- [x] Section search, keyword and trained, measured on 100 contracts
+- [x] Playbook and rating code for 12 terms
+- [x] First 10 invented creator contracts with labels
+- [x] Test runner and automatic tests
 
 ## Release 1, planned January 2027
-- [ ] Contract parsing and quote check
-- [ ] One-prompt baseline and first score
-- [ ] Section shortlist and second look
-- [ ] Playbook and rating code
-- [ ] 50 invented creator contracts with labels
+- [ ] First model score: one prompt, shortlist and full system
+- [ ] OCR for scanned contracts
+- [ ] 40 more invented creator contracts, 20 of them for testing
+- [ ] Playbook search with safer example clauses
 - [ ] LangGraph workflow with approve, redraft and stop
 - [ ] Caption rules and image check
 - [ ] Trick-contract tests

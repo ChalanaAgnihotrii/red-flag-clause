@@ -1,0 +1,24 @@
+[project]
+name = "clauseai"
+version = "0.1.0"
+description = "Finds the contract sentences that could cost a creator"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.7", "pypdf>=5", "pyyaml>=6", "scikit-learn>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["contracts", "models", "playbook", "evals", "data"]
+
+[tool.setuptools.package-data]
+contracts = ["*.yaml"]
+playbook = ["*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

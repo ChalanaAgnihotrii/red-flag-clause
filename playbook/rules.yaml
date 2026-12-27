@@ -1,0 +1,80 @@
+# The playbook: what a creator should accept, question or refuse.
+# EDIT THIS. The limits are starting points, not legal or industry standards.
+# For each term the first rule whose conditions all match decides the rating.
+# Conditions: a plain value means "equals"; {over: 90} means more than 90.
+# "person: true" always sends the point to a qualified person.
+license_grant:
+  missing: {rating: amber, why: "The contract does not say how your content may be used."}
+  rules:
+    - {when: {perpetual: true}, rating: red, why: "The brand can use your content forever.", ask: "Limit use to 90 days on named channels."}
+    - {when: {all_media: true}, rating: red, why: "The brand can use your content anywhere.", ask: "List the exact channels."}
+    - {when: {days: null}, rating: red, why: "There is no end date for use.", ask: "Add an end date, such as 90 days."}
+    - {when: {days: {over: 365}}, rating: red, why: "Use lasts more than a year.", ask: "Shorten it, or add a renewal fee."}
+    - {when: {days: {over: 90}}, rating: amber, why: "Use lasts more than 90 days.", ask: "Ask for 90 days, or a higher fee."}
+    - {rating: green, why: "Use is limited in time."}
+perpetual_rights:
+  missing: {rating: green, why: "No never-ending rights were found."}
+  rules:
+    - {rating: red, person: true, why: "Some rights never end or cannot be withdrawn.", ask: "Replace with a fixed end date."}
+ip_assignment:
+  missing: {rating: green, why: "No transfer of ownership was found."}
+  rules:
+    - {when: {everything: true}, rating: red, why: "You would give up ownership, including unused content.", ask: "Keep ownership and grant a limited licence."}
+    - {rating: amber, why: "You would give up ownership of the final content.", ask: "Keep ownership, or ask for a buyout fee."}
+exclusivity:
+  missing: {rating: green, why: "No exclusivity was found."}
+  rules:
+    - {when: {days: null}, rating: red, why: "Exclusivity has no end date.", ask: "Limit it to the campaign."}
+    - {when: {scope: category, days: {over: 90}}, rating: red, why: "You lose a whole category for more than 3 months.", ask: "Name the competitors, and shorten it."}
+    - {when: {scope: category}, rating: amber, why: "You lose a whole category.", ask: "Name the competitors instead."}
+    - {when: {days: {over: 90}}, rating: amber, why: "It lasts more than 3 months.", ask: "Shorten it, or add a fee."}
+    - {rating: green, why: "It covers named competitors for a short time."}
+termination_for_convenience:
+  missing: {rating: amber, why: "The contract does not say what happens if someone cancels."}
+  rules:
+    - {when: {who: brand, paid: false}, rating: red, why: "The brand can cancel without paying you.", ask: "Add a cancellation fee."}
+    - {when: {who: brand}, rating: amber, why: "Only the brand can cancel freely.", ask: "Give both sides the same right."}
+    - {rating: green, why: "You can cancel too."}
+expiration_date:
+  missing: {rating: amber, why: "The agreement has no end date.", ask: "Add an end date."}
+  rules:
+    - {rating: green, why: "The agreement has an end date."}
+non_disparagement:
+  missing: {rating: green, why: "No limit on negative comments was found."}
+  rules:
+    - {when: {mutual: true}, rating: green, why: "It binds both sides."}
+    - {rating: amber, why: "Only you are bound.", ask: "Make it mutual, and allow honest reviews."}
+uncapped_liability:
+  missing: {rating: green, why: "No unlimited liability was found."}
+  rules:
+    - {rating: red, person: true, why: "You could owe more than you earn.", ask: "Cap liability at the fee."}
+fee_payment:
+  missing: {rating: red, why: "No fee or payment date was found.", ask: "Add the amount and a payment date."}
+  rules:
+    - {when: {days: null}, rating: red, why: "There is no fixed payment date.", ask: "Ask for payment within 30 days."}
+    - {when: {days: {over: 60}}, rating: red, why: "You wait more than 60 days.", ask: "Ask for 30 days."}
+    - {when: {days: {over: 30}}, rating: amber, why: "You wait more than 30 days.", ask: "Ask for 30 days, or half in advance."}
+    - {rating: green, why: "You are paid within 30 days."}
+paid_ads:
+  missing: {rating: amber, why: "The contract does not say if your content can run as ads.", ask: "Say that paid ads need a separate fee."}
+  rules:
+    - {when: {separate_fee: true}, rating: green, why: "Ads are paid separately."}
+    - {when: {days: null}, rating: red, why: "Ads can run with no extra fee and no end date.", ask: "Add a fee and an end date."}
+    - {rating: amber, why: "Ads can run with no extra fee.", ask: "Ask for a separate ads fee."}
+ai_use:
+  missing: {rating: amber, why: "The contract does not mention AI.", ask: "Add: no AI training or copies of my face or voice."}
+  rules:
+    - {when: {training: true, separate_consent: false}, rating: red, person: true, why: "Your content could train AI.", ask: "Remove it, or require separate consent and pay."}
+    - {when: {replica: true, separate_consent: false}, rating: red, person: true, why: "The brand could make AI copies of your face or voice.", ask: "Remove it, or require separate consent and pay."}
+    - {when: {training: true}, rating: amber, person: true, why: "AI training is possible with your separate consent."}
+    - {when: {replica: true}, rating: amber, person: true, why: "AI copies are possible with your separate consent."}
+    - {when: {banned: true}, rating: green, why: "AI use is not allowed."}
+    - {when: {editing_only: true}, rating: green, why: "AI is limited to routine editing."}
+    - {rating: amber, person: true, why: "The AI wording is vague.", ask: "Say exactly what AI may be used for."}
+reshoots:
+  missing: {rating: amber, why: "The contract does not limit changes.", ask: "Add a limit of 2 rounds."}
+  rules:
+    - {when: {unlimited: true, paid: false}, rating: red, why: "The brand can ask for endless unpaid changes.", ask: "Limit it to 2 rounds."}
+    - {when: {rounds: null}, rating: amber, why: "The number of changes is not stated.", ask: "Limit it to 2 rounds."}
+    - {when: {rounds: {over: 2}}, rating: amber, why: "More than 2 rounds.", ask: "Limit it to 2 rounds."}
+    - {rating: green, why: "Changes are limited."}

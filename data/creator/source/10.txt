@@ -1,0 +1,27 @@
+title: Voice campaign with an AI voice clone
+missing: ip_assignment=green non_disparagement=green exclusivity=green
+---
+1. Recording
+The Creator will record twenty lines of audio for Madeup Mobile, a phone company.
+
+2. Fee
+<<fee_payment days=30 rating=green>>Madeup Mobile will pay INR 60,000 thirty (30) days after the recording.<</>>
+
+3. Voice Use
+<<license_grant days=365 perpetual=no all_media=no rating=amber>>Madeup Mobile may broadcast the recordings in its app and shops for one (1) year.<</>>
+
+4. Voice Technology
+<<ai_use training=yes replica=yes separate_consent=no editing_only=no banned=no rating=red>>Madeup Mobile may train a voice model on the recordings and use it to produce new lines in any language.<</>> <<perpetual_rights rating=red>>The voice model may be kept and used without time limit, even after this agreement ends.<</>>
+
+5. Advertising
+<<paid_ads separate_fee=no days=365 rating=amber>>The recordings may be used in paid radio and online ads during that year without a further fee.<</>>
+
+6. Corrections
+<<reshoots rounds=2 unlimited=no paid=no rating=green>>The Creator will re-record lines up to two times if the script was read incorrectly.<</>>
+
+7. Ending
+<<termination_for_convenience who=both paid=no rating=green>>Either party may terminate this agreement on thirty (30) days' notice without giving a reason.<</>>
+<<expiration_date rating=green>>Otherwise it expires one year after the recording date.<</>>
+
+8. Liability
+<<uncapped_liability rating=red>>Nothing in this agreement limits the Creator's liability, which extends to all direct and indirect losses.<</>>

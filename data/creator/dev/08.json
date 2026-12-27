@@ -1,0 +1,82 @@
+{
+  "id": "08",
+  "title": "Short message-style deal with many gaps",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "We can repost your content on our Instagram page.",
+      "span": [
+        422,
+        471
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "We will pay you INR 15,000 for the trip once our finance team has processed it.",
+      "span": [
+        308,
+        387
+      ],
+      "facts": {
+        "days": null
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "We may also run the reel as an ad for 14 days, which is included in your fee.",
+      "span": [
+        472,
+        549
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 14
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "f4615e513f00d29c12709f7c9672e788403a49b9aa3ec2a9c2759236387b0a97"
+}

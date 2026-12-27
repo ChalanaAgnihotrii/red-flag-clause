@@ -1,0 +1,116 @@
+{
+  "id": "01",
+  "title": "Skincare reel with a hidden AI clause",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Brand may share the reel on its own Instagram and Facebook pages for 90 days from the posting date.",
+      "span": [
+        472,
+        575
+      ],
+      "facts": {
+        "days": 90,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "For this purpose the Brand and its partners may, in perpetuity, modify, adapt and create new works from the Creator's image and voice using artificial intelligence.",
+      "span": [
+        814,
+        978
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement starts on the date of signature and ends on 30 June 2027.",
+      "span": [
+        988,
+        1060
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Brand will pay the Creator INR 50,000 by bank transfer within 30 days of the reel being posted.",
+      "span": [
+        246,
+        345
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If the Brand wishes to run the reel as a paid advertisement, the parties will first agree a separate fee in writing.",
+      "span": [
+        576,
+        692
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "For this purpose the Brand and its partners may, in perpetuity, modify, adapt and create new works from the Creator's image and voice using artificial intelligence.",
+      "span": [
+        814,
+        978
+      ],
+      "facts": {
+        "training": false,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Creator will make up to two rounds of reasonable changes to the reel at no extra cost.",
+      "span": [
+        358,
+        448
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "80f86b85a89e694ed096fe09c60405cdbb648381e4a3b664720d17aa0fee5627"
+}

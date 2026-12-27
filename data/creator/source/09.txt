@@ -1,0 +1,28 @@
+title: Long exclusivity hidden among routine terms
+missing: perpetual_rights=green uncapped_liability=green ai_use=amber
+---
+1. BACKGROUND
+Specimen Cosmetics ("Specimen") wishes to work with the Creator on a lipstick launch.
+
+2. DELIVERABLES
+The Creator will provide two reels, one carousel and attendance at one launch event in Bengaluru.
+
+3. FEES
+<<fee_payment days=60 rating=amber>>Specimen shall pay INR 2,00,000 within sixty (60) days of a valid invoice.<</>>
+
+4. CONTENT RIGHTS
+<<license_grant days=730 perpetual=no all_media=no rating=red>>Specimen may reproduce the deliverables on its website, marketplaces and social channels for a period of twenty-four (24) months.<</>>
+<<paid_ads separate_fee=no days=180 rating=amber>>Specimen may use the deliverables in partnership ads for one hundred and eighty (180) days within the fee.<</>>
+<<ip_assignment everything=no rating=amber>>Copyright in the final approved deliverables shall vest in Specimen on payment.<</>>
+
+5. APPROVALS
+<<reshoots rounds=4 unlimited=no paid=no rating=amber>>Specimen may ask for four rounds of revisions on each deliverable.<</>>
+
+6. GENERAL
+Notices must be sent by email. This agreement is governed by the laws of India. <<exclusivity scope=category days=365 rating=red>>For three hundred and sixty-five (365) days after the launch event, the Creator shall refrain from promoting beauty, skincare or fragrance products of any other company.<</>> Changes to this agreement must be in writing.
+
+7. TERM AND TERMINATION
+<<expiration_date rating=green>>This agreement continues until 31 December 2027.<</>> <<termination_for_convenience who=brand paid=no rating=red>>Specimen may terminate for convenience on written notice without liability for unpaid fees.<</>>
+
+8. REPUTATION
+<<non_disparagement mutual=no rating=amber>>The Creator shall not criticise Specimen or bring its products into disrepute.<</>>

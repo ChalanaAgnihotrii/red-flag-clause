@@ -1,0 +1,21 @@
+title: Two sections that only become risky together
+missing: exclusivity=green non_disparagement=green reshoots=amber termination_for_convenience=amber uncapped_liability=green ip_assignment=green
+---
+Definitions
+"Materials" means every photograph, video, voice recording and outtake supplied by the Creator.
+"Service Improvement" means developing, training and testing software, including machine learning models.
+
+1. Work and Fee
+The Creator will record one 60-second product video for Fictional Audio Labs. <<fee_payment days=30 rating=green>>A fee of INR 35,000 is payable within 30 days of delivery.<</>>
+
+2. Permitted Use
+<<license_grant days=365 perpetual=no all_media=no rating=amber>>Fictional Audio Labs may use the Materials on its website and YouTube channel for one year.<</>>
+
+3. Paid Media
+<<paid_ads separate_fee=no days=null rating=red>>The fee includes the right to use the Materials in sponsored advertisements.<</>>
+
+4. Service Improvement
+<<ai_use training=yes replica=no separate_consent=no editing_only=no banned=no rating=red; perpetual_rights rating=red>>Fictional Audio Labs may use the Materials for Service Improvement, and this permission is perpetual.<</>>
+
+5. Period
+<<expiration_date rating=green>>Except as stated above, this agreement ends twelve months after delivery.<</>>

@@ -2,7 +2,7 @@
 
 **An AI agent that reads a brand's contract and shows creators the sentences that could cost them.**
 
-> **Status: in development.** The architecture and evaluation plan are written. Implementation starts in late December 2026. There is no working release and there are no measured results yet. Everything marked *planned* below is a design, not a finished feature.
+> **Status: in development.** The contract search, quote check and playbook work and are tested. No language model has been scored yet, and there is no release. Everything marked *planned* is a design, not a finished feature.
 
 ## Why "red-flag-clause"
 
@@ -14,9 +14,9 @@ ClauseAI is designed to give a first review: what you are agreeing to, what look
 
 | Idea | How it works | Status |
 |---|---|---|
-| Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Planned, release 1 |
-| It notices what is missing | No payment date or no usage end date is reported as a risk | Planned, release 1 |
-| Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Planned, release 1 |
+| Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Quote check working |
+| It notices what is missing | No payment date or no usage end date is reported as a risk | Rules working; model not scored |
+| Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Playbook working |
 | A person decides | The agent drafts a reply and saves nothing without approval | Planned, release 1 |
 | It knows when to hand over | A trained model sends doubtful findings to a person | Planned, release 2 |
 
@@ -41,7 +41,9 @@ flowchart TD
 
 More detail: [docs/architecture.md](docs/architecture.md)
 
-## Technology (planned)
+## Technology
+
+In use now: Python, Pydantic, scikit-learn, pytest and GitHub Actions. The rest is planned.
 
 | Part | Tools |
 |---|---|
@@ -57,11 +59,28 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 Missing a dangerous clause costs more than a false alarm, so recall on risky terms is the headline number. Clause finding will be tested on 102 contracts from [CUAD](https://huggingface.co/datasets/theatticusproject/cuad), a public dataset labelled by legal experts, and on invented creator contracts. See [docs/evaluation.md](docs/evaluation.md).
 
-**Results:** none yet. This section will be filled in with measured values only, including how often the agent misses a clause.
+**First result: finding the right section.** Before a model can judge a clause, the search has to put it in front of the model. On 100 contracts not used for training:
+
+| Search, top 8 sections | Whole clause found |
+|---|---|
+| Random sections | 22.0% |
+| Keyword search | 93.2% |
+| Trained search | **98.1%** (95% interval 95.6% to 99.2%) |
+
+This is a search result, not the accuracy of the agent. No model has been scored yet. Method and limits: [docs/evaluation.md](docs/evaluation.md).
+
+## Try it
+
+```bash
+pip install -e ".[dev]"
+pytest
+python -m contracts.shortlist data/creator/dev/01.txt   # look at the AI use result
+```
 
 ## Roadmap
 
 - [x] Architecture and evaluation plan
+- [x] Contract search, quote check, playbook and test runner
 - [ ] **Release 1, planned January 2027:** contract review, risk rating, reply drafts, post check, Salesforce approval screen
 - [ ] **Release 2, planned February 2027:** fine-tuned clause finder, trained hand-over model, second negotiation round
 
@@ -69,7 +88,7 @@ Full list: [docs/roadmap.md](docs/roadmap.md)
 
 ## Repository layout
 
-Folders hold a short note about their purpose until code lands.
+Folders without code hold a short note about their purpose.
 
 ```text
 app/          FastAPI routes and settings
@@ -80,6 +99,7 @@ postcheck/    caption rules, image check and country rules
 models/       one client interface for every model
 data/         invented contracts and posts, with labels
 evals/        runner, metrics and results
+notebooks/    model scoring on a free Kaggle GPU
 finetune/     QLoRA training (release 2)
 salesforce/   objects, approval screen, Apex and flows
 demo/         static demo page and recorded runs
