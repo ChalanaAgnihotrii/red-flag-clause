@@ -1,0 +1,26 @@
+title: Gaming voiceover that forbids nothing and says little
+missing: exclusivity=green non_disparagement=green ip_assignment=green termination_for_convenience=amber perpetual_rights=green
+---
+1. Session
+The Artist will record forty minutes of character dialogue for Hypothetical Games in one studio day.
+
+2. Payment terms
+<<fee_payment days=60 rating=amber>>Hypothetical Games settles all invoices at sixty (60) days.<</>> The Artist's invoice will be for INR 90,000.
+
+3. Use
+<<license_grant days=null perpetual=no all_media=yes rating=red>>The recordings may be used in the game, its trailers and any other medium.<</>>
+
+4. Trailers
+<<paid_ads separate_fee=yes days=null rating=green>>If a trailer is run as a paid spot, the Artist receives a further INR 20,000.<</>>
+
+5. Digital voice
+<<ai_use training=yes replica=yes separate_consent=yes editing_only=no banned=no rating=amber>>Hypothetical Games will not teach a voice engine to imitate the Artist unless the Artist has signed a further agreement that sets the price.<</>>
+
+6. Pick-ups
+<<reshoots rounds=1 unlimited=no paid=yes rating=green>>One pick-up session is included, and later sessions are paid at the day rate.<</>>
+
+7. Responsibility
+<<uncapped_liability rating=red>>There is no ceiling on what the Artist may have to pay if the recordings infringe the rights of others.<</>>
+
+8. Close
+<<expiration_date rating=green>>This agreement finishes when the game is released or on 31 December 2028, whichever comes first.<</>>

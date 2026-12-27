@@ -1,0 +1,34 @@
+title: Beauty contract with AI training hidden in the definitions
+missing: termination_for_convenience=amber exclusivity=green uncapped_liability=green
+---
+DEFINITIONS
+"Assets" means all photographs, videos and voice notes delivered by the Creator, including unselected takes.
+"Affiliates" means any company in the same group and its technology suppliers.
+<<ai_use training=yes replica=yes separate_consent=no editing_only=no banned=no rating=red>>"Processing" includes storage, resizing, and the use of Assets to teach algorithms that produce new imagery of the Creator.<</>>
+
+1. DELIVERY
+The Creator will deliver six close-up photographs and one tutorial for Nonesuch Beauty.
+
+2. FEE
+<<fee_payment days=30 rating=green>>Nonesuch Beauty will pay INR 70,000 within thirty (30) days of delivery.<</>>
+
+3. RIGHTS
+<<license_grant days=730 perpetual=no all_media=no rating=red>>Nonesuch Beauty and its Affiliates may display the Assets on their websites and retail screens, and carry out Processing of the Assets, for two years (730 days).<</>>
+
+4. TITLE
+<<ip_assignment everything=yes rating=red>>Title to the Assets, including unselected takes, passes to Nonesuch Beauty on delivery.<</>>
+
+5. PROMOTION
+<<paid_ads separate_fee=no days=null rating=red>>Sponsored placements of the Assets are covered by the fee.<</>>
+
+6. SURVIVAL
+<<perpetual_rights rating=red>>Clause 5 survives the end of this agreement and has no expiry.<</>>
+
+7. CHANGES
+<<reshoots rounds=2 unlimited=no paid=no rating=green>>Two sets of corrections are included.<</>>
+
+8. PUBLIC COMMENTS
+<<non_disparagement mutual=no rating=amber>>The Creator will keep any criticism of Nonesuch Beauty private at all times.<</>>
+
+9. TERM
+<<expiration_date rating=green>>This agreement ends 24 months after delivery.<</>>
