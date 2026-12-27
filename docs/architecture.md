@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** reading, rating and the second look are written and tested in code. The agent workflow is written and tested. OCR, playbook search, post check and Salesforce are planned.
+**Status:** reading, rating and the second look are written and tested in code. The agent workflow is written and tested. The caption check is written and tested. OCR, playbook search, the image check and Salesforce are planned.
 
 ## Reading a contract
 
