@@ -1,0 +1,121 @@
+{
+  "id": "03",
+  "title": "Fashion campaign where the brand owns everything",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent grants Company the irrevocable right to use her name, image and likeness in all media now known or later developed, throughout the world, forever.",
+      "span": [
+        543,
+        696
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": true,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent grants Company the irrevocable right to use her name, image and likeness in all media now known or later developed, throughout the world, forever.",
+      "span": [
+        543,
+        696
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent hereby assigns to Company all right, title and interest in all photographs, videos, raw footage and unused materials created under this agreement.",
+      "span": [
+        373,
+        526
+      ],
+      "facts": {
+        "everything": true
+      }
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent shall not model for, endorse or appear in content for any other clothing brand during the shoot period and for one hundred and eighty (180) days afterwards.",
+      "span": [
+        721,
+        884
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 180
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Company may terminate this agreement at any time and for any reason, in which case no fee is payable.",
+      "span": [
+        1025,
+        1126
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent shall indemnify Company against all losses, claims and expenses of any kind, and Talent's liability under this section is not subject to any limit.",
+      "span": [
+        1149,
+        1303
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Company shall pay the Talent INR 1,20,000 after Company has given final approval of all materials.",
+      "span": [
+        215,
+        313
+      ],
+      "facts": {
+        "days": null
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Talent shall attend reshoots as often as Company considers necessary, without further payment.",
+      "span": [
+        906,
+        1000
+      ],
+      "facts": {
+        "rounds": null,
+        "unlimited": true,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "83dc3893fb5ac502e9d2f50d4e6eefbdae85ee72275a43d020cf48bb8c4a9c9d"
+}

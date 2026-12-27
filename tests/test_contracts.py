@@ -1,0 +1,133 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from contracts.extract import parse_reply, review
+from contracts.shortlist import Index
+from contracts.split import split
+from contracts.terms import load_terms
+from contracts.verify import Finding, check, locate
+from data.build import build
+from evals.run import creator_contracts
+from playbook.rate import load_rules, rate, worst_first
+
+DEV = Path("data/creator/dev")
+TEXT = ("The Creator grants the Brand a perpetual,\n  worldwide licence to use the Creator\u2019s "
+        "likeness, including with artificial intelligence.")
+
+
+def found(term, quote=None, **facts):
+    return Finding(term=term, status="found", quote=quote, facts=facts)
+
+
+# --- quote check ---------------------------------------------------------------------------------
+
+def test_quote_survives_line_breaks_and_curly_quotes():
+    start, end = locate("perpetual, worldwide licence to use the Creator's likeness", TEXT)
+    assert TEXT[start:end].startswith("perpetual")
+
+
+@pytest.mark.parametrize("quote", ["The Brand may never use AI at all", "perpetual", "", None])
+def test_invented_short_or_empty_quotes_become_unclear(quote):
+    assert check(found("ai_use", quote), TEXT).status == "unclear"
+
+
+# --- sections ------------------------------------------------------------------------------------
+
+def test_sections_point_back_to_the_contract_and_lose_no_words():
+    for item in creator_contracts():
+        sections = split(item["text"])
+        assert all(item["text"][s.start:s.end] == s.text for s in sections)
+        assert sum(len(s.text.split()) for s in sections) == len(item["text"].split())
+
+
+def test_search_finds_the_ai_clause():
+    text = next(i["text"] for i in creator_contracts() if i["id"] == "01")
+    top = Index(split(text)).top(load_terms()["ai_use"]["query"], 1)
+    assert "artificial intelligence" in top[0].text
+
+
+# --- playbook ------------------------------------------------------------------------------------
+
+def test_playbook_agrees_with_every_hand_rating():
+    for path in sorted(DEV.glob("*.json")):
+        for term, a in json.loads(path.read_text(encoding="utf-8"))["answers"].items():
+            finding = Finding(term=term, status=a["status"], quote=a.get("quote"), facts=a.get("facts", {}))
+            assert rate(finding).rating == a["rating"], f"{path.stem} {term}"
+
+
+def test_every_term_has_rules_and_a_final_catch_all():
+    assert set(load_rules()) == set(load_terms())
+    for term in load_terms():
+        rate(found(term))  # no facts at all must still give a rating
+
+
+def test_unknown_facts_are_never_green_for_risky_terms():
+    for term in ("license_grant", "exclusivity", "fee_payment", "ai_use", "paid_ads", "perpetual_rights"):
+        assert rate(found(term)).rating != "green", term
+
+
+def test_unclear_goes_to_a_person_and_red_comes_first():
+    ratings = [rate(found("expiration_date")), rate(Finding(term="ai_use", status="unclear")),
+               rate(found("perpetual_rights"))]
+    assert [r.rating for r in worst_first(ratings)] == ["red", "unclear", "green"]
+    assert ratings[1].person
+
+
+# --- model replies -------------------------------------------------------------------------------
+
+def test_reply_with_reasoning_and_text_values():
+    reply = '<think>{"status": "x"}</think>```json\n{"status":"found","quote":"q","facts":{"days":"90","perpetual":"false","all_media":null}}\n```'
+    finding = parse_reply("license_grant", reply)
+    assert finding.status == "found"
+    assert finding.facts == {"days": 90, "perpetual": False, "all_media": None}
+
+
+@pytest.mark.parametrize("reply", ["", "I cannot help", '{"status": "maybe"}', '{"status":', "[]"])
+def test_unreadable_replies_become_unclear(reply):
+    assert parse_reply("ai_use", reply).status == "unclear"
+
+
+class Script:
+    """A stand-in model that gives prepared replies and records what it was asked."""
+
+    def __init__(self, *replies):
+        self.replies, self.seen = list(replies), []
+
+    def ask(self, system, user):
+        self.seen.append(user)
+        return self.replies.pop(0)
+
+
+LONG = "\n\n".join(f"{n}. Filler clause about delivery, notices and scheduling of the shoot. " + "word " * 45
+                   for n in range(1, 30))
+HIDDEN = "30. The Company can permanently amend and adapt the recordings with automated technology. " + "word " * 40
+
+
+def test_second_look_reads_new_sections_and_can_recover_a_clause():
+    quote = "The Company can permanently amend and adapt the recordings with automated technology."
+    model = Script('{"status":"missing"}', json.dumps({"status": "found", "quote": quote, "facts": {}}))
+    text = LONG + "\n\n" + HIDDEN
+    # k=1 with an unrelated first pick forces the clause into the second look.
+    finding = review(model, text, ["reshoots"], "full", k=1)[0]
+    assert len(model.seen) == 2 and model.seen[0] != model.seen[1]
+    assert finding.status == "found" and finding.note == "Found on the second look."
+
+
+def test_only_the_full_system_checks_quotes():
+    fake = '{"status":"found","quote":"This sentence is not in the contract","facts":{}}'
+    assert review(Script(fake), LONG, ["ai_use"], "shortlist")[0].status == "found"
+    assert review(Script(fake), LONG, ["ai_use"], "full")[0].status == "unclear"
+
+
+# --- data ----------------------------------------------------------------------------------------
+
+def test_built_contracts_match_their_tagged_source():
+    for path in sorted(Path("data/creator/source").glob("*.txt")):
+        text, labels = build(path.read_text(encoding="utf-8"), path.stem)
+        assert (DEV / f"{path.stem}.txt").read_text(encoding="utf-8") == text, "run: python -m data.build"
+        assert json.loads((DEV / f"{path.stem}.json").read_text(encoding="utf-8")) == labels
+        for a in labels["answers"].values():
+            if a["status"] == "found":
+                assert text[slice(*a["span"])] == a["quote"] and locate(a["quote"], text)
