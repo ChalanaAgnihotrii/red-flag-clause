@@ -1,5 +1,5 @@
 # models
 
-One client interface, so models can be swapped in settings.
+One client for any OpenAI-compatible server, so a model can be swapped in settings. See `.env.example`.
 
-**Status:** planned. No code here yet.
+**Status:** tested against a local stand-in server. Not yet used with a real model.

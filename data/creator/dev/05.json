@@ -1,0 +1,106 @@
+{
+  "id": "05",
+  "title": "Two sections that only become risky together",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Fictional Audio Labs may use the Materials on its website and YouTube channel for one year.",
+      "span": [
+        460,
+        551
+      ],
+      "facts": {
+        "days": 365,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Fictional Audio Labs may use the Materials for Service Improvement, and this permission is perpetual.",
+      "span": [
+        668,
+        769
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Except as stated above, this agreement ends twelve months after delivery.",
+      "span": [
+        781,
+        854
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "A fee of INR 35,000 is payable within 30 days of delivery.",
+      "span": [
+        383,
+        441
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The fee includes the right to use the Materials in sponsored advertisements.",
+      "span": [
+        567,
+        643
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Fictional Audio Labs may use the Materials for Service Improvement, and this permission is perpetual.",
+      "span": [
+        668,
+        769
+      ],
+      "facts": {
+        "training": true,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "e60511186f1668e5dbc9c99e6bcb3fa8ba0037e2f5fefb767a8b952bcfaad2dc"
+}

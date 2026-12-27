@@ -1,0 +1,82 @@
+# The 12 key terms. "query" drives the section search, "retry" the second look.
+# "facts" is what the model must fill in so that plain code can rate the term.
+license_grant:
+  label: Usage rights
+  cuad: License Grant
+  question: Which sentence lets the brand use the creator's content, name or image?
+  query: grants license right to use reproduce display distribute content name image likeness channels licensed
+  retry: permission use materials territory royalty-free worldwide sublicense
+  facts: {days: "number of days the rights last, or null", perpetual: "true/false", all_media: "true/false"}
+perpetual_rights:
+  label: Perpetual or irrevocable rights
+  cuad: Irrevocable Or Perpetual License
+  question: Which sentence gives rights that never end or cannot be withdrawn?
+  query: perpetual irrevocable in perpetuity perpetually license rights forever
+  retry: without time limit survive termination unlimited duration permanently
+  facts: {}
+ip_assignment:
+  label: Ownership transfer
+  cuad: Ip Ownership Assignment
+  question: Which sentence transfers ownership of content or intellectual property?
+  query: assigns ownership title interest intellectual property work made for hire sole exclusive property copyright vest
+  retry: hereby assign transfer convey all right title and interest belong owned by
+  facts: {everything: "true if raw files, unused content or likeness are included, else false"}
+exclusivity:
+  label: Exclusivity
+  cuad: Exclusivity
+  question: Which sentence stops the creator working with other brands?
+  query: exclusive exclusivity exclusively sole competing competitor not promote endorse other products
+  retry: shall not work with similar brands category refrain
+  facts: {scope: "named or category", days: "number of days it lasts, or null"}
+termination_for_convenience:
+  label: Cancelling without a reason
+  cuad: Termination For Convenience
+  question: Which sentence lets a party cancel without giving a reason?
+  query: terminate agreement without cause for convenience any reason at any time prior written notice days
+  retry: cancel withdraw sole discretion upon notice
+  facts: {who: "brand, creator or both", paid: "true if the creator is paid on cancellation, else false"}
+expiration_date:
+  label: End date
+  cuad: Expiration Date
+  question: Which sentence says when the agreement ends?
+  query: term of this agreement shall commence effective date continue expire until years initial term
+  retry: ends on expiration date remain in force
+  facts: {}
+non_disparagement:
+  label: No negative comments
+  cuad: Non-Disparagement
+  question: Which sentence stops a party speaking negatively about the other?
+  query: disparage disparaging derogatory negative statements reputation goodwill disrepute criticize
+  retry: tarnish embarrass comments unfavourable
+  facts: {mutual: "true if it binds both sides, else false"}
+uncapped_liability:
+  label: Unlimited liability
+  cuad: Uncapped Liability
+  question: Which sentence makes a party liable without any limit?
+  query: limitation of liability shall not apply indemnification breach confidentiality gross negligence wilful misconduct unlimited except
+  retry: liable for all losses without limit indemnify hold harmless damages in no event
+  facts: {}
+fee_payment:
+  label: Fee and payment date
+  question: Which sentence says how much is paid and when?
+  query: fee payment pay paid invoice within days rupees INR amount
+  retry: compensation remuneration consideration due bank transfer
+  facts: {days: "days until payment, or null if no fixed date"}
+paid_ads:
+  label: Paid advertising use
+  question: Which sentence lets the brand run the content as paid advertising?
+  query: paid advertising ads boost boosted whitelisting sponsored promotion media spend partnership ads
+  retry: amplify campaign creator's account handle advertise
+  facts: {separate_fee: "true if paid separately, else false", days: "number of days, or null"}
+ai_use:
+  label: AI use of face, voice or content
+  question: Which sentence lets the brand use AI on the creator's face, voice or content?
+  query: artificial intelligence AI machine learning train model synthetic digital replica generate voice face likeness
+  retry: modify adapt derivative works technology now known automated tools recreate
+  facts: {training: "true/false", replica: "true if a copy of face or voice may be made", separate_consent: "true/false", editing_only: "true/false", banned: "true if AI use is forbidden"}
+reshoots:
+  label: Revisions and reshoots
+  question: Which sentence says how many changes or reshoots the creator must do?
+  query: revisions reshoot reshoots changes edits rounds re-record approval feedback
+  retry: redo amend resubmit satisfaction of the brand
+  facts: {rounds: "number of rounds, or null", unlimited: "true/false", paid: "true if extra rounds are paid"}

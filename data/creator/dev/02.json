@@ -1,0 +1,136 @@
+{
+  "id": "02",
+  "title": "A clean and fair contract",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Creator grants the Brand a non-exclusive licence to display the photographs on its website and Instagram page for sixty (60) days.",
+      "span": [
+        383,
+        517
+      ],
+      "facts": {
+        "days": 60,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "For thirty (30) days after the shoot the Creator will not promote Placeholder Silks or Demo Drapes.",
+      "span": [
+        866,
+        965
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 30
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either party may cancel this agreement for any reason with ten days' written notice, and the Brand will pay for work already completed.",
+      "span": [
+        1081,
+        1216
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement will expire six months after the date of signature.",
+      "span": [
+        1309,
+        1375
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Neither party will make disparaging public statements about the other.",
+      "span": [
+        1229,
+        1299
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Brand shall pay INR 80,000 within fifteen (15) days of receiving the Creator's invoice.",
+      "span": [
+        243,
+        334
+      ],
+      "facts": {
+        "days": 15
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Use of any photograph in paid advertising is allowed for thirty (30) days for an additional fee of INR 25,000.",
+      "span": [
+        583,
+        693
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": 30
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Brand shall not use the photographs, or the Creator's face or voice, to train or operate any artificial intelligence system.",
+      "span": [
+        722,
+        850
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "One round of retouching is included, and any further round is charged at INR 5,000.",
+      "span": [
+        980,
+        1063
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": true
+      }
+    }
+  },
+  "sha256": "027c088c9c5723af3d1730f04a30beab2bf3a6e80b8a837ae10bfbd052c6bc53"
+}

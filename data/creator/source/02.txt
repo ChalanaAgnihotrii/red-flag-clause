@@ -1,0 +1,32 @@
+title: A clean and fair contract
+missing: perpetual_rights=green uncapped_liability=green ip_assignment=green
+---
+1. Services
+The Creator will attend one photo shoot of up to six hours in Hyderabad for Sample Loom Sarees (the "Brand") and deliver ten edited photographs.
+
+2. Payment
+<<fee_payment days=15 rating=green>>The Brand shall pay INR 80,000 within fifteen (15) days of receiving the Creator's invoice.<</>> Travel costs are paid by the Brand.
+
+3. Licence
+<<license_grant days=60 perpetual=no all_media=no rating=green>>The Creator grants the Brand a non-exclusive licence to display the photographs on its website and Instagram page for sixty (60) days.<</>> The Creator keeps ownership of every photograph.
+
+4. Advertising
+<<paid_ads separate_fee=yes days=30 rating=green>>Use of any photograph in paid advertising is allowed for thirty (30) days for an additional fee of INR 25,000.<</>>
+
+5. Artificial Intelligence
+<<ai_use training=no replica=no separate_consent=no editing_only=no banned=yes rating=green>>The Brand shall not use the photographs, or the Creator's face or voice, to train or operate any artificial intelligence system.<</>>
+
+6. Other Work
+<<exclusivity scope=named days=30 rating=green>>For thirty (30) days after the shoot the Creator will not promote Placeholder Silks or Demo Drapes.<</>>
+
+7. Revisions
+<<reshoots rounds=1 unlimited=no paid=yes rating=green>>One round of retouching is included, and any further round is charged at INR 5,000.<</>>
+
+8. Cancellation
+<<termination_for_convenience who=both paid=yes rating=green>>Either party may cancel this agreement for any reason with ten days' written notice, and the Brand will pay for work already completed.<</>>
+
+9. Respect
+<<non_disparagement mutual=yes rating=green>>Neither party will make disparaging public statements about the other.<</>>
+
+10. End
+<<expiration_date rating=green>>This agreement will expire six months after the date of signature.<</>>

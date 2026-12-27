@@ -1,0 +1,128 @@
+{
+  "id": "07",
+  "title": "Jewellery shoot with proper AI consent wording",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Pretend Pearls is licensed to use the final images in its catalogue, stores and Instagram page for twelve (12) months.",
+      "span": [
+        288,
+        406
+      ],
+      "facts": {
+        "days": 365,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Model will not appear in advertising for another jewellery company for ninety (90) days after the shoot.",
+      "span": [
+        707,
+        815
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 90
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either side may withdraw without cause up to five days before the shoot, and the signing payment is then kept by the Model.",
+      "span": [
+        937,
+        1060
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement remains in force until twelve months after the shoot date.",
+      "span": [
+        1070,
+        1143
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Model will receive INR 95,000, half on signing and half within seven (7) days after the shoot.",
+      "span": [
+        172,
+        270
+      ],
+      "facts": {
+        "days": 7
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Paid digital advertising with the images requires an extra licence fee of INR 30,000 per quarter.",
+      "span": [
+        592,
+        689
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Pretend Pearls may create a digital replica of the Model only if she signs a separate consent that names the project and the additional payment.",
+      "span": [
+        428,
+        572
+      ],
+      "facts": {
+        "training": false,
+        "replica": true,
+        "separate_consent": true,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If images are technically defective, the Model will attend one retake of up to three hours.",
+      "span": [
+        828,
+        919
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "db06f15fee5b7eaa7ec6e72b039c80d8ee08e940b4ed6350aaccf7d6fdfff7f5"
+}
