@@ -17,7 +17,7 @@ ClauseAI is designed to give a first review: what you are agreeing to, what look
 | Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Quote check working |
 | It notices what is missing | No payment date or no usage end date is reported as a risk | Working; first development score |
 | Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Playbook working |
-| A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal |
+| A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal and web API |
 | It knows when to hand over | A trained model sends doubtful findings to a person | Planned, release 2 |
 
 ## Architecture (planned)
@@ -43,7 +43,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 ## Technology
 
-In use now: Python, Pydantic, scikit-learn, LangGraph, SQLite, pytest and GitHub Actions. The rest is planned.
+In use now: Python, Pydantic, scikit-learn, LangGraph, FastAPI, SQLite, pytest and GitHub Actions. The rest is planned.
 
 | Part | Tools |
 |---|---|

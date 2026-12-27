@@ -11,13 +11,14 @@ Dates are targets. A box is ticked only when the work is in this repository.
 - [x] First model score on invented contracts, small model only
 - [x] LangGraph workflow with approve, redraft and stop, in the terminal
 - [x] Test runner and automatic tests
+- [x] Web API for starting a review and deciding on the draft
 
 ## Release 1, planned January 2027
 - [ ] 9B model score on CUAD: one prompt, shortlist and full system
 - [ ] OCR for scanned contracts
 - [ ] 35 more invented creator contracts, 20 of them for testing
 - [ ] Playbook search over rules and safer clauses
-- [ ] API, and Postgres in place of SQLite
+- [ ] Postgres in place of SQLite, Docker and hosting
 - [ ] Caption rules and image check
 - [ ] Trick-contract tests
 - [ ] Held-out evaluation with error analysis
