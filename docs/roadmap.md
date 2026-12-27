@@ -11,6 +11,7 @@ Dates are targets. A box is ticked only when the work is in this repository.
 - [x] First model score on invented contracts, small model only
 - [x] LangGraph workflow with approve, redraft and stop, in the terminal
 - [x] Test runner and automatic tests
+- [x] Caption check with India's label rules
 - [x] Web API for starting a review and deciding on the draft
 
 ## Release 1, planned January 2027
@@ -19,7 +20,7 @@ Dates are targets. A box is ticked only when the work is in this repository.
 - [ ] 35 more invented creator contracts, 20 of them for testing
 - [ ] Playbook search over rules and safer clauses
 - [ ] Postgres in place of SQLite, Docker and hosting
-- [ ] Caption rules and image check
+- [ ] Image check for finished posts
 - [ ] Trick-contract tests
 - [ ] Held-out evaluation with error analysis
 - [ ] Salesforce objects, approval screen and Agentforce action
