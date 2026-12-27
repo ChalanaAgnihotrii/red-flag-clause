@@ -84,6 +84,29 @@ def test_reply_with_reasoning_and_text_values():
     assert finding.facts == {"days": 90, "perpetual": False, "all_media": None}
 
 
+def reply(quote="q", **facts):
+    return json.dumps({"status": "found", "quote": quote, "facts": facts})
+
+
+@pytest.mark.parametrize("text, days", [("forty-five", 45), ("ninety (90)", 90), ("one hundred and eighty days", 180),
+                                        (30, 30), ("60", 60), (None, None)])
+def test_numbers_in_words_are_read(text, days):
+    assert parse_reply("fee_payment", reply(days=text)).facts["days"] == days
+
+
+def test_a_list_of_both_sides_means_both():
+    assert parse_reply("termination_for_convenience", reply(who=["brand", "creator"])).facts["who"] == "both"
+
+
+@pytest.mark.parametrize("term, facts", [("fee_payment", {"days": "30 to 90"}), ("fee_payment", {"days": "soon"}),
+                                         ("fee_payment", {"days": True}), ("exclusivity", {"scope": "gyms", "days": 9}),
+                                         ("ai_use", {"training": "maybe"}), ("ai_use", {"training": ["x"]}),
+                                         ("termination_for_convenience", {"who": ["brand"]})])
+def test_a_fact_that_cannot_be_read_goes_to_a_person_and_is_never_rated(term, facts):
+    finding = parse_reply(term, reply(**facts))
+    assert finding.status == "unclear" and rate(finding).person
+
+
 @pytest.mark.parametrize("reply", ["", "I cannot help", '{"status": "maybe"}', '{"status":', "[]"])
 def test_unreadable_replies_become_unclear(reply):
     assert parse_reply("ai_use", reply).status == "unclear"
@@ -113,6 +136,14 @@ def test_second_look_reads_new_sections_and_can_recover_a_clause():
     finding = review(model, text, ["reshoots"], "full", k=1)[0]
     assert len(model.seen) == 2 and model.seen[0] != model.seen[1]
     assert finding.status == "found" and finding.note == "Found on the second look."
+
+
+def test_warning_words_catch_a_clause_the_model_missed():
+    text = "1. Use\nThe Brand may post the reel. The Brand may, in perpetuity, adapt it.\n\n2. Fee\nPaid in May."
+    finding = review(Script('{"status":"missing"}'), text, ["perpetual_rights"], "full")[0]
+    assert finding.status == "unclear" and finding.quote == "The Brand may, in perpetuity, adapt it."
+    assert review(Script('{"status":"missing"}'), text, ["perpetual_rights"], "shortlist")[0].status == "missing"
+    assert review(Script('{"status":"missing"}'), text, ["ai_use"], "full")[0].status == "missing"
 
 
 def test_only_the_full_system_checks_quotes():

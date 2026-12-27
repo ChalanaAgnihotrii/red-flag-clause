@@ -1,0 +1,121 @@
+{
+  "id": "14",
+  "title": "Travel ambassador with a one-sided exit and open liability",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Atlantis Bay Resorts may show the vlog on its YouTube channel and in hotel lobbies for ninety days.",
+      "span": [
+        360,
+        459
+      ],
+      "facts": {
+        "days": 90,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "For sixty days after the final event the Ambassador will not work with El Dorado Hotels or Shangri-La-La Stays.",
+      "span": [
+        480,
+        591
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 60
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Atlantis Bay Resorts is free to withdraw from this arrangement whenever it wishes, and nothing will be owed to the Ambassador in that event.",
+      "span": [
+        690,
+        830
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The arrangement runs from 1 March 2027 to 31 August 2027.",
+      "span": [
+        1090,
+        1147
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Ambassador and Atlantis Bay Resorts will each refrain from running the other down in public.",
+      "span": [
+        974,
+        1070
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Ambassador will make good every loss the resort suffers because of her conduct, whatever the amount.",
+      "span": [
+        848,
+        952
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Ambassador's fee of INR 3,00,000 becomes due once the marketing head is satisfied with the campaign's performance.",
+      "span": [
+        221,
+        339
+      ],
+      "facts": {
+        "days": null
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The vlog may be sent back for changes on up to five occasions.",
+      "span": [
+        610,
+        672
+      ],
+      "facts": {
+        "rounds": 5,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "e04c8a1c8d5161f51a690ca692774a5a7393f51bcc65889a66150968a56504b6"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "13",
+  "title": "Beauty contract with AI training hidden in the definitions",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Nonesuch Beauty and its Affiliates may display the Assets on their websites and retail screens, and carry out Processing of the Assets, for two years (730 days).",
+      "span": [
+        591,
+        752
+      ],
+      "facts": {
+        "days": 730,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Clause 5 survives the end of this agreement and has no expiry.",
+      "span": [
+        937,
+        999
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Title to the Assets, including unselected takes, passes to Nonesuch Beauty on delivery.",
+      "span": [
+        763,
+        850
+      ],
+      "facts": {
+        "everything": true
+      }
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement ends 24 months after delivery.",
+      "span": [
+        1156,
+        1201
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Creator will keep any criticism of Nonesuch Beauty private at all times.",
+      "span": [
+        1070,
+        1146
+      ],
+      "facts": {
+        "mutual": false
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Nonesuch Beauty will pay INR 70,000 within thirty (30) days of delivery.",
+      "span": [
+        507,
+        579
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Sponsored placements of the Assets are covered by the fee.",
+      "span": [
+        865,
+        923
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "\"Processing\" includes storage, resizing, and the use of Assets to teach algorithms that produce new imagery of the Creator.",
+      "span": [
+        274,
+        397
+      ],
+      "facts": {
+        "training": true,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Two sets of corrections are included.",
+      "span": [
+        1012,
+        1049
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "b9c5624ec7c9cfb8b50db96b274b31d1521a4c2f71c718ca0cc0c767c1f2d89d"
+}

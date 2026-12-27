@@ -1,0 +1,19 @@
+title: Friendly email deal with unlimited edits
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber non_disparagement=green uncapped_liability=green expiration_date=amber
+---
+Subject: So excited to work together!
+
+Hi lovely,
+
+Thanks for saying yes to Nowhere Candles. Quick summary of what we discussed on the call.
+
+You will make one home-decor reel for us. <<fee_payment days=10 rating=green>>We will send INR 12,000 over UPI within 10 days of the reel going up.<</>>
+
+<<license_grant days=30 perpetual=no all_media=no rating=green>>We would love to repost the reel on our Instagram for 30 days.<</>> <<paid_ads separate_fee=yes days=null rating=green>>If we ever want to boost it, we will come back to you and pay extra for that.<</>>
+
+<<reshoots rounds=null unlimited=yes paid=no rating=red>>Our founder is a perfectionist, so please keep tweaking the reel until she loves it, and there is no extra budget for this.<</>>
+
+<<ai_use training=no replica=no separate_consent=no editing_only=yes banned=no rating=green>>Our editor uses an AI tool only to add subtitles and fix the lighting.<</>>
+
+Hugs,
+Team Nowhere

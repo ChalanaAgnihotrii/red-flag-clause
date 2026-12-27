@@ -1,0 +1,104 @@
+{
+  "id": "12",
+  "title": "Friendly email deal with unlimited edits",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "We would love to repost the reel on our Instagram for 30 days.",
+      "span": [
+        329,
+        391
+      ],
+      "facts": {
+        "days": 30,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "We will send INR 12,000 over UPI within 10 days of the reel going up.",
+      "span": [
+        258,
+        327
+      ],
+      "facts": {
+        "days": 10
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If we ever want to boost it, we will come back to you and pay extra for that.",
+      "span": [
+        392,
+        469
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Our editor uses an AI tool only to add subtitles and fix the lighting.",
+      "span": [
+        596,
+        666
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": true,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Our founder is a perfectionist, so please keep tweaking the reel until she loves it, and there is no extra budget for this.",
+      "span": [
+        471,
+        594
+      ],
+      "facts": {
+        "rounds": null,
+        "unlimited": true,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "d25ad12f59a9befab743cd416a29deade2dae86921d37b716588f6fe680e9d6f"
+}

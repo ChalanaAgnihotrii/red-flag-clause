@@ -76,6 +76,7 @@ def main() -> None:
     parser.add_argument("--system", choices=SYSTEMS, default="full")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--ids", help="only these creator contracts, such as 11-15")
     parser.add_argument("--open-test", action="store_true", help="only after the code is frozen")
     args = parser.parse_args()
 
@@ -88,10 +89,13 @@ def main() -> None:
             ranker = Ranker.train(load("fit"), terms)
     else:
         items, terms = creator_contracts(), list(load_terms())
+    if args.ids:
+        first, last = args.ids.split("-")
+        items = [i for i in items if first <= i["id"] <= last]
     items = items[:args.limit]
 
     model = client.model.replace("/", "_")
-    split = args.split if args.data == "cuad" else "dev"
+    split = args.split if args.data == "cuad" else f"dev{args.ids or ''}"
     stem = f"{args.data}_{split}_{args.system}_{model}_{PROMPT_VERSION}"
     folder = Path("evals/results")
     rows = run(client, items, terms, args.system, folder / f"{stem}.jsonl", ranker)
