@@ -1,12 +1,12 @@
 # Architecture
 
-**Status: planned design. Nothing described here is implemented yet.**
+**Status:** reading, rating and the second look are written and tested in code. They have not been scored with a real model. OCR, the agent, post check and Salesforce are planned.
 
 ## Reading a contract
 
-1. **Parse.** Docling turns the PDF into sections with page numbers. Scans go through OCR.
+1. **Parse.** Text PDFs are read directly. Docling, with page numbers and OCR for scans, is planned.
 2. **Split.** Each numbered clause stays whole, with its heading and the definitions it relies on.
-3. **Shortlist.** For each key term, keyword and vector search pick the most likely sections.
+3. **Shortlist.** For each key term, a trained search picks the 8 most likely sections. Terms without public labels use keyword search. Vector search is planned as a comparison.
 4. **Extract.** The model answers found, missing or unclear, with an exact quote.
 5. **Verify.** Code looks for the quote in the contract. No match means unclear, never found.
 6. **Second look.** A term reported missing is searched for again with different wording.

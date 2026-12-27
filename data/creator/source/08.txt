@@ -1,0 +1,14 @@
+title: Short message-style deal with many gaps
+missing: perpetual_rights=green ip_assignment=green expiration_date=amber termination_for_convenience=amber non_disparagement=green uncapped_liability=green exclusivity=green ai_use=amber reshoots=amber
+---
+Collaboration confirmation between Testcase Travel and the Creator
+
+Hi! We are so happy to have you on our Goa trip. Here is what we agreed.
+
+You will post one reel and four stories during the trip, and tag our page in each of them.
+
+<<fee_payment days=null rating=red>>We will pay you INR 15,000 for the trip once our finance team has processed it.<</>> We cover your flights and hotel.
+
+<<license_grant days=null perpetual=no all_media=no rating=red>>We can repost your content on our Instagram page.<</>> <<paid_ads separate_fee=no days=14 rating=amber>>We may also run the reel as an ad for 14 days, which is included in your fee.<</>>
+
+Please reply "I agree" to confirm.

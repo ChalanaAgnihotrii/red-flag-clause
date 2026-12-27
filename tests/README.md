@@ -1,5 +1,8 @@
 # tests
 
-Unit, replay and trick-contract tests.
+```bash
+pip install -e ".[dev]"
+pytest
+```
 
-**Status:** planned. No code here yet.
+They cover the quote check, sections, playbook, reply reading, second look, scoring and the contract data. No GPU, key or download is needed. Trick-contract tests with a real model are planned.
