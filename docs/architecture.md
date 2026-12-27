@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** reading, rating and the second look are written and tested in code. They have not been scored with a real model. OCR, the agent, post check and Salesforce are planned.
+**Status:** reading, rating and the second look are written and tested in code. The agent workflow is written and tested. OCR, playbook search, post check and Salesforce are planned.
 
 ## Reading a contract
 
@@ -30,7 +30,7 @@ The playbook says what a creator should accept, question or refuse. The model ex
 
 ## Agent
 
-The LangGraph workflow reads, rates and drafts, then pauses for the creator to approve, ask for a redraft or stop. The agent has no tool for sending email or signing anything.
+The LangGraph workflow reads, rates and drafts, then pauses for the creator to approve, ask for a redraft or stop. The agent has no tool for sending email or signing anything. Code picks the points and the exact wording, and the model writes only the friendly sentences around them: see [decision 0004](decisions/0004-the-drafter-never-sees-the-contract.md). Reviews are saved in SQLite for now. Postgres is planned for deployment.
 
 ## Post check
 
