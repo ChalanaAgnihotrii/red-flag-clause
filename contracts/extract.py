@@ -75,11 +75,13 @@ def _typed(name: str, value):
         if number is not None:
             return number
     elif name in CHOICES:
-        if value in CHOICES[name]:
+        if isinstance(value, list) and sorted(map(str, value)) == ["brand", "creator"]:
+            value = "both"
+        if isinstance(value, str) and value in CHOICES[name]:
             return value
-    elif value in (True, "true"):
+    elif value is True or value == "true":
         return True
-    elif value in (False, "false"):
+    elif value is False or value == "false":
         return False
     raise ValueError(f"{name} was not readable")
 

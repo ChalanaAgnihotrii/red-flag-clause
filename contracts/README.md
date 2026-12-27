@@ -9,7 +9,7 @@ Reads a contract and finds the 12 key terms.
 | `split.py` | Cuts the contract into sections | Working |
 | `shortlist.py` | Keyword search (BM25) | Working |
 | `ranker.py` | Trained search for the 8 terms CUAD labels | Working |
-| `extract.py` | Asks the model, then takes a second look for missing terms | Written and tested with a stand-in model; not yet scored |
+| `extract.py` | Asks the model, then takes a second look for missing terms | Working; first development score with a small model |
 | `verify.py` | Confirms each quote is really in the contract | Working |
 
 See the search work, with no model needed:

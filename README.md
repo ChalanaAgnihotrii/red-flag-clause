@@ -2,7 +2,7 @@
 
 **An AI agent that reads a brand's contract and shows creators the sentences that could cost them.**
 
-> **Status: in development.** The contract search, quote check and playbook work and are tested. No language model has been scored yet, and there is no release. Everything marked *planned* is a design, not a finished feature.
+> **Status: in development.** The contract reader, playbook and review agent work and are tested. A small model has a first development score. The final test has not been run, and there is no release. Everything marked *planned* is a design, not a finished feature.
 
 ## Why "red-flag-clause"
 
@@ -15,9 +15,9 @@ ClauseAI is designed to give a first review: what you are agreeing to, what look
 | Idea | How it works | Status |
 |---|---|---|
 | Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Quote check working |
-| It notices what is missing | No payment date or no usage end date is reported as a risk | Rules working; model not scored |
+| It notices what is missing | No payment date or no usage end date is reported as a risk | Working; first development score |
 | Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Playbook working |
-| A person decides | The agent drafts a reply and saves nothing without approval | Planned, release 1 |
+| A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal |
 | It knows when to hand over | A trained model sends doubtful findings to a person | Planned, release 2 |
 
 ## Architecture (planned)
@@ -43,7 +43,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 ## Technology
 
-In use now: Python, Pydantic, scikit-learn, pytest and GitHub Actions. The rest is planned.
+In use now: Python, Pydantic, scikit-learn, LangGraph, SQLite, pytest and GitHub Actions. The rest is planned.
 
 | Part | Tools |
 |---|---|
@@ -67,7 +67,9 @@ Missing a dangerous clause costs more than a false alarm, so recall on risky ter
 | Keyword search | 93.2% |
 | Trained search | **98.1%** (95% interval 95.6% to 99.2%) |
 
-This is a search result, not the accuracy of the agent. No model has been scored yet. Method and limits: [docs/evaluation.md](docs/evaluation.md).
+This is a search result, not the accuracy of the agent.
+
+**First model score, for development only.** Qwen3.5-4B, running without a GPU, found and quoted 29 of 37 clauses (78%) in five invented contracts it had not been tuned on. It showed 1 of 13 red clauses as less serious than it is. The sample is small and this is not the final test. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
 
 ## Try it
 
@@ -75,12 +77,16 @@ This is a search result, not the accuracy of the agent. No model has been scored
 pip install -e ".[dev]"
 pytest
 python -m contracts.shortlist data/creator/dev/01.txt   # look at the AI use result
+
+# With a model running (see .env.example), review a contract and draft a reply:
+python -m agent.run data/creator/dev/01.txt --brand "Example Glow Skincare" --creator Asha
 ```
 
 ## Roadmap
 
 - [x] Architecture and evaluation plan
 - [x] Contract search, quote check, playbook and test runner
+- [x] Review agent with drafted replies and approval, in the terminal
 - [ ] **Release 1, planned January 2027:** contract review, risk rating, reply drafts, post check, Salesforce approval screen
 - [ ] **Release 2, planned February 2027:** fine-tuned clause finder, trained hand-over model, second negotiation round
 

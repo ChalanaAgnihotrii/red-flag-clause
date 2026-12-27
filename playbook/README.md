@@ -4,4 +4,4 @@
 
 The limits are starting points for creators to edit. They are not legal or industry standards.
 
-**Status:** working for all 12 terms. Safer example clauses are planned.
+**Status:** working for all 12 terms. `clauses.yaml` holds the safer wording that draft replies suggest.

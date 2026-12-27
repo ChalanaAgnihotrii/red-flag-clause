@@ -128,6 +128,12 @@ def test_a_fair_contract_gets_a_reply_that_still_commits_to_nothing():
     assert problem({"opening": text, "closing": "Thanks.", "reasons": {}}, [], "") is None
 
 
+def test_a_sentence_behind_two_points_is_quoted_once(tmp_path):
+    graph, config, _, _ = start(tmp_path, "01")
+    draft = graph.get_state(config).values["draft"]
+    assert draft.count("in perpetuity") == 1 and "quoted in point 1" in draft
+
+
 def test_unclear_terms_are_not_raised_with_the_brand():
     assert pick_points([{"term": "ai_use", "rating": "unclear", "ask": ""}]) == []
 
