@@ -59,8 +59,18 @@ def read_image(image) -> str:
     lost = [t for s, t in zip(result.scores, result.txts) if s < MIN_LINE_CONFIDENCE and len(t) > 3]
     if sure < MIN_CONFIDENCE or lost:
         raise UnreadableScan("The scan is hard to read. Please scan it again in good light, flat and straight.")
-    return join_lines([(float(min(p[0] for p in box)), float(min(p[1] for p in box)), float(max(p[1] for p in box)), text)
-                       for box, text in zip(result.boxes, result.txts)])
+    return join_lines(_pieces(result, 0))
+
+
+def _pieces(result, at_least: float) -> list[tuple[float, float, float, str]]:
+    return [(float(min(p[0] for p in box)), float(min(p[1] for p in box)), float(max(p[1] for p in box)), text)
+            for box, text, score in zip(result.boxes, result.txts, result.scores) if score >= at_least]
+
+
+def read_pieces(image, at_least: float) -> list[tuple[float, float, float, str]]:
+    """The separate bits of text on a photo, leaving out those the reader is unsure of."""
+    result = _engine()(image)
+    return _pieces(result, at_least) if result.txts else []
 
 
 def read_page(path, number: int) -> str:
