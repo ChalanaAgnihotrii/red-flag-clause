@@ -60,7 +60,13 @@ small{font-size:14px;color:var(--soft)}
 </div></section>
 <section class="band" style="padding-top:0"><div class="in">
 <h2>How well does it read?</h2>
-<!--SCORES-->
+<p>Tested once on 20 invented contracts that no model had read, with 240 checks. A small model, Qwen3.5-4B, ran on an ordinary computer without a graphics card.</p>
+<div class="bars">
+<div class="bar"><span>Clauses found and quoted</span><span><i style="width:94.2%"></i></span><b>94%</b></div>
+<div class="bar"><span>Found quotes that were right</span><span><i style="width:96%"></i></span><b>96%</b></div>
+<div class="bar"><span>Ratings that were right</span><span><i style="width:85.8%"></i></span><b>86%</b></div>
+</div>
+<p style="margin-top:20px"><strong>3 of 30 red clauses were shown as less serious than they are.</strong> That is the most dangerous mistake, and the reason a person must still read the contract. Real contracts will be harder than these short, invented ones. <a href="https://github.com/ChalanaAgnihotrii/red-flag-clause/blob/main/docs/evaluation.md">Method, mistakes and limits</a></p>
 </div></section>
 </main>
 <script type="application/json" id="data">/*RUNS*/null</script>
