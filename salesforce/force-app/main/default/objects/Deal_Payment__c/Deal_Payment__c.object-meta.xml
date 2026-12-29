@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Money the brand owes the creator.</description>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <label>Deal Payment</label>
+    <nameField>
+        <label>Deal Payment Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Deal Payments</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

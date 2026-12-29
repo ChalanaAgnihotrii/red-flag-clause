@@ -34,3 +34,19 @@ jobs:
           docker run -d --name api -p 8080:8080 -e API_KEY=ci-only-key-0123456789 -e DATA_FOLDER=/tmp -e MODEL_URL=http://localhost:1/v1 -e MODEL_NAME=none clauseai
           for i in $(seq 20); do curl -sf localhost:8080/samples && exit 0; sleep 1; done
           docker logs api; exit 1
+  salesforce:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: salesforce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Check the Apex code and the objects it uses
+        run: |
+          mvn -q -B -f check/pom.xml dependency:copy-dependencies -DoutputDirectory=lib
+          java -cp 'check/lib/*' io.github.apexdevtools.apexls.CheckForIssues -n -d warnings

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>One point the review found in the contract.</description>
+    <enableActivities>true</enableActivities>
+    <enableReports>true</enableReports>
+    <label>Contract Term</label>
+    <nameField>
+        <label>Contract Term Name</label>
+        <displayFormat>TERM-{00000}</displayFormat>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Contract Terms</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>
