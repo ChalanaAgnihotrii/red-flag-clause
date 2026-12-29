@@ -1,0 +1,18 @@
+title: Wellness brand with fair AI wording in legal style
+missing: perpetual_rights=green ip_assignment=green exclusivity=green non_disparagement=green uncapped_liability=green paid_ads=amber reshoots=amber
+---
+1. Services. The Creator shall produce four posts for Counterfeit Calm, a tea company.
+
+2. Fee. <<fee_payment days=30 rating=green>>The fee of GBP 800 falls due thirty days after the fourth post.<</>>
+
+3. Licence. <<license_grant days=60 perpetual=no all_media=no rating=green>>A licence to repost on Counterfeit Calm's own social channels is granted for sixty days.<</>>
+
+4. Machine learning. <<ai_use training=yes replica=no separate_consent=yes editing_only=no banned=no rating=amber>>Use of the posts in training data is permitted only under a further written consent of the Creator, given for a stated fee.<</>>
+
+5. Claims. The Creator will not say that the tea treats any illness.
+
+6. Liability. The liability of each party is capped at the fee.
+
+7. Exit. <<termination_for_convenience who=both paid=no rating=green>>Either party may leave on ten days' notice and need not explain why.<</>>
+
+8. End. <<expiration_date rating=green>>The agreement comes to an end sixty days after the fourth post.<</>>

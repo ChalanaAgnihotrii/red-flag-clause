@@ -1,0 +1,101 @@
+{
+  "id": "21",
+  "title": "Brand film with an open-ended rival ban",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The film may run on our YouTube channel and in our shops for six months.",
+      "span": [
+        275,
+        347
+      ],
+      "facts": {
+        "days": 180,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "red",
+      "quote": "From today you will not appear for any other watch company.",
+      "span": [
+        349,
+        408
+      ],
+      "facts": {
+        "scope": "category",
+        "days": null
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "We may drop the film at any point without giving a reason, and we will not owe you anything if we do.",
+      "span": [
+        477,
+        578
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "We will transfer INR 1,10,000 within fourteen days of the shoot.",
+      "span": [
+        209,
+        273
+      ],
+      "facts": {
+        "days": 14
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If we need a second shoot day, we will pay you INR 60,000 for it.",
+      "span": [
+        410,
+        475
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": true
+      }
+    }
+  },
+  "sha256": "8cc3b489c694a3a6bc9be933154702c1f553e1b9ba8ded93cbfbad77445aa0f9"
+}

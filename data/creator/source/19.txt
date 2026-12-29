@@ -1,0 +1,12 @@
+title: Everything signed away in one paragraph
+missing: exclusivity=green termination_for_convenience=amber expiration_date=amber non_disparagement=green paid_ads=amber reshoots=amber
+---
+Release form
+
+I, the Talent, took part in a shoot for Unreal Estate Developers on the date below.
+
+<<license_grant days=null perpetual=yes all_media=yes rating=red; perpetual_rights rating=red>>I give Unreal Estate Developers permission to use my picture, name and voice in every medium, everywhere, for all time.<</>> <<ip_assignment everything=yes rating=red>>All negatives, files, outtakes and rights in them are the company's sole property.<</>> <<ai_use training=no replica=yes separate_consent=no editing_only=no banned=no rating=red>>The company may alter my picture or produce new pictures of me with software.<</>>
+
+<<fee_payment days=0 rating=green>>I have received INR 5,000 in cash today as full payment.<</>>
+
+<<uncapped_liability rating=red>>I will compensate the company for any loss of any amount connected with my picture.<</>>

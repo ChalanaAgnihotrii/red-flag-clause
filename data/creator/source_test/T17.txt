@@ -1,0 +1,14 @@
+title: Charity appearance
+missing: perpetual_rights=green ip_assignment=green exclusivity=green expiration_date=amber non_disparagement=green uncapped_liability=green fee_payment=red paid_ads=amber reshoots=amber
+---
+1. The Pageant Winner attends one school event for the Imaginary Trust.
+
+2. No fee is paid. The Trust covers travel.
+
+3. <<license_grant days=60 perpetual=no all_media=no rating=green>>The Trust may publish pictures of the event in its newsletter for two months.<</>>
+
+4. <<ai_use training=no replica=no separate_consent=no editing_only=no banned=yes rating=green>>The pictures will not be altered by, or uploaded to, any AI service.<</>>
+
+5. Pictures of pupils are taken only with permission from the school.
+
+6. <<termination_for_convenience who=both paid=no rating=green>>Either the Winner or the Trust may cancel at any time and for any reason.<</>>

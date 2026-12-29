@@ -1,0 +1,16 @@
+title: Snack brand with numbers in unusual places
+missing: perpetual_rights=green ip_assignment=green termination_for_convenience=amber expiration_date=amber non_disparagement=green uncapped_liability=green ai_use=amber
+---
+Order confirmation 2027/88, Quasi Crisps
+
+Reel count: 3. Reach target: 200,000. Budget code: 365.
+
+<<fee_payment days=30 rating=green>>Amount: INR 48,000. Terms: 30 days from invoice.<</>>
+
+<<license_grant days=100 perpetual=no all_media=no rating=amber>>Reposting on Quasi Crisps social accounts: 100 days.<</>>
+
+<<paid_ads separate_fee=no days=100 rating=amber>>Boosting: allowed for the same 100 days, included in the amount.<</>>
+
+<<reshoots rounds=4 unlimited=no paid=no rating=amber>>Edits: 4 rounds.<</>>
+
+<<exclusivity scope=named days=20 rating=green>>Not to be combined with: Mock Munchies, for 20 days.<</>>

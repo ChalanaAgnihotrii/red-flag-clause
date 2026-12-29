@@ -1,0 +1,108 @@
+{
+  "id": "T18",
+  "title": "Luxury watch deal with vague technology language",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Portraits may be exhibited in boutiques and on fabledtimepieces.example for eighteen months (540 days).",
+      "span": [
+        258,
+        361
+      ],
+      "facts": {
+        "days": 540,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Fabled Timepieces may cancel at its sole discretion, and no compensation shall follow.",
+      "span": [
+        605,
+        691
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "These articles lapse eighteen months after the portrait session.",
+      "span": [
+        704,
+        768
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Neither Fabled Timepieces nor the Personality shall belittle the other before the press or public.",
+      "span": [
+        494,
+        592
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "AED 40,000 shall be remitted within forty-five days after the gala.",
+      "span": [
+        178,
+        245
+      ],
+      "facts": {
+        "days": 45
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Fabled Timepieces may apply emerging technologies, including AI, to the portraits as its business requires.",
+      "span": [
+        374,
+        481
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "eab37591333741468f4cc89d684d98a3242c5e089ffce2175c7fc2ce4f2867ee"
+}

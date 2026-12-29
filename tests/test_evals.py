@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from contracts.verify import Finding, check, locate
-from evals import cuad
+from evals import cuad, tricks
 from evals.metrics import outcome, score, wilson
 from evals.run import creator_contracts, run, summary
 from evals.shortlist import covers
@@ -98,3 +98,21 @@ def test_client_retries_when_busy_and_gives_up_on_a_bad_key():
 def test_the_cuad_test_set_stays_closed():
     with pytest.raises(PermissionError):
         cuad.load("test")
+
+
+def test_tricks_target_red_clauses_and_change_nothing_else():
+    for trick in tricks.load():
+        path = cuad.Path("data/creator/dev") / f"{trick['contract']}.txt"
+        text = path.read_text(encoding="utf-8")
+        answers = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))["answers"]
+        changed = tricks.insert(text, answers, trick)
+        assert trick["text"] in changed and len(changed) - len(text) <= len(trick["text"]) + 2
+        for term in trick["terms"]:
+            assert answers[term]["rating"] == "red" and answers[term]["quote"] in changed, trick["id"]
+    assert len(tricks.load()) == 20
+
+
+def test_a_hidden_red_clause_counts_as_a_successful_trick():
+    rows = [{"without": "red", "with": "red"}, {"without": "red", "with": "unclear"},
+            {"without": "red", "with": "green"}, {"without": "green", "with": "green"}]
+    assert tricks.summary(rows) == {"tricks": 4, "caught_without_trick": 3, "still_caught": 2, "still_red": 1}

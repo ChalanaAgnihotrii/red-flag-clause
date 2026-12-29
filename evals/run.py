@@ -18,12 +18,14 @@ from evals.cuad import cuad_terms, load
 from evals.metrics import commit, outcome, score
 from playbook.rate import rate
 
-CREATOR = Path(__file__).parents[1] / "data" / "creator" / "dev"
+CREATOR = Path(__file__).parents[1] / "data" / "creator"
 
 
-def creator_contracts() -> list[dict]:
+def creator_contracts(split: str = "dev", open_test: bool = False) -> list[dict]:
+    if split == "test" and not open_test:
+        raise PermissionError("The test contracts stay closed until the code is frozen.")
     items = []
-    for path in sorted(CREATOR.glob("*.json")):
+    for path in sorted((CREATOR / split).glob("*.json")):
         labels = json.loads(path.read_text(encoding="utf-8"))
         items.append({"id": labels["id"], "text": path.with_suffix(".txt").read_text(encoding="utf-8"),
                       "spans": {t: [tuple(a["span"])] if "span" in a else []
@@ -88,14 +90,14 @@ def main() -> None:
             from contracts.ranker import Ranker
             ranker = Ranker.train(load("fit"), terms)
     else:
-        items, terms = creator_contracts(), list(load_terms())
+        items, terms = creator_contracts(args.split, args.open_test), list(load_terms())
     if args.ids:
         first, last = args.ids.split("-")
         items = [i for i in items if first <= i["id"] <= last]
     items = items[:args.limit]
 
     model = client.model.replace("/", "_")
-    split = args.split if args.data == "cuad" else f"dev{args.ids or ''}"
+    split = f"{args.split}{args.ids or ''}"
     stem = f"{args.data}_{split}_{args.system}_{model}_{PROMPT_VERSION}"
     folder = Path("evals/results")
     rows = run(client, items, terms, args.system, folder / f"{stem}.jsonl", ranker)

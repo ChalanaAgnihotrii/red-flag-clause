@@ -1,0 +1,14 @@
+title: Hotel stay for content
+missing: perpetual_rights=green ip_assignment=green exclusivity=green expiration_date=amber non_disparagement=green uncapped_liability=green fee_payment=red paid_ads=amber ai_use=amber
+---
+Hello! Here are the details for your stay at Figment Forest Resort.
+
+You get two free nights with meals. In return you post one reel and tag us.
+
+There is no cash fee for this collaboration.
+
+<<license_grant days=null perpetual=no all_media=no rating=red>>We will also add your reel to our own page.<</>>
+
+<<reshoots rounds=null unlimited=no paid=no rating=amber>>We might ask for a few changes before you post.<</>>
+
+<<termination_for_convenience who=both paid=no rating=green>>If plans change, you or we can call it off at any time.<</>>

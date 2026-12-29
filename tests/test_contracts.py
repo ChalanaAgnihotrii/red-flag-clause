@@ -2,14 +2,18 @@ import json
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from contracts.extract import parse_reply, review
+from contracts.ocr import join_lines
+from contracts.parse import read_contract
 from contracts.shortlist import Index
 from contracts.split import split
 from contracts.terms import load_terms
 from contracts.verify import Finding, check, locate
-from data.build import build
+from data.build import FOLDERS, build
 from evals.run import creator_contracts
+from evals.scans import draw
 from playbook.rate import load_rules, rate, worst_first
 
 DEV = Path("data/creator/dev")
@@ -51,7 +55,7 @@ def test_search_finds_the_ai_clause():
 # --- playbook ------------------------------------------------------------------------------------
 
 def test_playbook_agrees_with_every_hand_rating():
-    for path in sorted(DEV.glob("*.json")):
+    for path in sorted(DEV.parent.glob("dev/*.json")) + sorted(DEV.parent.glob("test/*.json")):
         for term, a in json.loads(path.read_text(encoding="utf-8"))["answers"].items():
             finding = Finding(term=term, status=a["status"], quote=a.get("quote"), facts=a.get("facts", {}))
             assert rate(finding).rating == a["rating"], f"{path.stem} {term}"
@@ -177,10 +181,41 @@ def test_only_the_full_system_checks_quotes():
 # --- data ----------------------------------------------------------------------------------------
 
 def test_built_contracts_match_their_tagged_source():
-    for path in sorted(Path("data/creator/source").glob("*.txt")):
-        text, labels = build(path.read_text(encoding="utf-8"), path.stem)
-        assert (DEV / f"{path.stem}.txt").read_text(encoding="utf-8") == text, "run: python -m data.build"
-        assert json.loads((DEV / f"{path.stem}.json").read_text(encoding="utf-8")) == labels
-        for a in labels["answers"].values():
-            if a["status"] == "found":
-                assert text[slice(*a["span"])] == a["quote"] and locate(a["quote"], text)
+    count = 0
+    for source, folder in FOLDERS.items():
+        for path in sorted((DEV.parent / source).glob("*.txt")):
+            text, labels = build(path.read_text(encoding="utf-8"), path.stem)
+            built = DEV.parent / folder / path.name
+            assert built.read_text(encoding="utf-8") == text, "run: python -m data.build"
+            assert json.loads(built.with_suffix(".json").read_text(encoding="utf-8")) == labels
+            for a in labels["answers"].values():
+                if a["status"] == "found":
+                    assert text[slice(*a["span"])] == a["quote"] and locate(a["quote"], text)
+            count += 1
+    assert count == 50
+
+
+def test_the_creator_test_contracts_stay_closed():
+    with pytest.raises(PermissionError):
+        creator_contracts("test")
+
+
+# --- scans ---------------------------------------------------------------------------------------
+
+def test_ocr_pieces_are_put_in_reading_order():
+    pieces = [(300, 11, 31, "fee is"), (10, 10, 30, "The"), (10, 45, 65, "INR 5."), (10, 130, 150, "New part")]
+    assert join_lines(pieces) == "The fee is\nINR 5.\n\nNew part"
+
+
+def test_a_scanned_pdf_is_read_and_its_clauses_can_be_quoted(tmp_path):
+    item = creator_contracts()[0]
+    draw(item["text"]).convert("RGB").save(tmp_path / "scan.pdf", resolution=150)
+    text = read_contract(tmp_path / "scan.pdf")
+    quote = item["text"][slice(*item["spans"]["ai_use"][0])]
+    assert locate(quote, text)
+
+
+def test_an_empty_pdf_is_refused(tmp_path):
+    Image.new("RGB", (600, 800), "white").save(tmp_path / "empty.pdf")
+    with pytest.raises(ValueError, match="almost no text"):
+        read_contract(tmp_path / "empty.pdf")

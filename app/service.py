@@ -12,12 +12,15 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
+from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
 
 from agent.graph import build
 from agent.nodes import Nodes
-from agent.store import DealStore
+from agent.store import DealStore, PostgresDealStore
 from app.schemas import Decision, NewReview, Review, Risk, Sample
 from app.settings import Settings
 from contracts.terms import load_terms
@@ -44,10 +47,16 @@ def draft_id(draft: str) -> str:
 
 class ReviewService:
     def __init__(self, client: ModelClient, settings: Settings):
-        settings.folder.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(settings.folder / "reviews.db", check_same_thread=False)
-        self.store = DealStore(settings.folder / "deals.db")
-        self.graph = build(Nodes(client, self.store), SqliteSaver(self.db))
+        if settings.database_url:
+            self.db = ConnectionPool(settings.database_url, min_size=1, max_size=4, open=True,
+                                     kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row})
+            saver, self.store = PostgresSaver(self.db), PostgresDealStore(settings.database_url)
+            saver.setup()
+        else:
+            settings.folder.mkdir(parents=True, exist_ok=True)
+            self.db = sqlite3.connect(settings.folder / "reviews.db", check_same_thread=False)
+            saver, self.store = SqliteSaver(self.db), DealStore(settings.folder / "deals.db")
+        self.graph = build(Nodes(client, self.store), saver)
         self.max_waiting, self.running, self.lock = settings.max_waiting, set(), threading.Lock()
         self.pool = ThreadPoolExecutor(max_workers=1)  # one model, one review at a time
 

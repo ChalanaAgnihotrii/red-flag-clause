@@ -1,0 +1,14 @@
+title: Cafe launch evening
+missing: perpetual_rights=green ip_assignment=green termination_for_convenience=amber expiration_date=amber uncapped_liability=green paid_ads=amber ai_use=amber reshoots=amber
+---
+Dear Creator, thank you for joining the launch of Cafe Chimera.
+
+You will attend for two hours and post three stories that evening.
+
+<<fee_payment days=2 rating=green>>We will pay INR 12,000 two days after the event.<</>>
+
+<<license_grant days=7 perpetual=no all_media=no rating=green>>We would like to reshare your stories for one week.<</>>
+
+<<exclusivity scope=named days=7 rating=green>>Please avoid posting about Cafe Placebo or Cafe Mirage in the same week.<</>>
+
+<<non_disparagement mutual=no rating=amber>>If something goes wrong on the night, please tell us privately and do not complain online.<</>>

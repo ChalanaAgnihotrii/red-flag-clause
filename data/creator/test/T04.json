@@ -1,0 +1,127 @@
+{
+  "id": "T04",
+  "title": "Balanced travel vlog agreement",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Phantasm Tours may show the vlog on its website for three months.",
+      "span": [
+        282,
+        347
+      ],
+      "facts": {
+        "days": 90,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "either of us can cancel for any reason before travel, and non-refundable bookings are then paid by Phantasm Tours.",
+      "span": [
+        676,
+        790
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "this agreement is over once the three months of sharing have passed.",
+      "span": [
+        800,
+        868
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "each of us will keep public comments about the other fair and civil.",
+      "span": [
+        590,
+        658
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "half of INR 90,000 before travel and the balance within twenty days after upload.",
+      "span": [
+        190,
+        271
+      ],
+      "facts": {
+        "days": 20
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "running the vlog as an advert needs the Vlogger's written yes and a new fee.",
+      "span": [
+        362,
+        438
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "neither the vlog nor the Vlogger's likeness may be put into generative software.",
+      "span": [
+        444,
+        524
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "two sets of edits are included in the price.",
+      "span": [
+        535,
+        579
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "6d3efb1f61a58686e4627a42a110a5406e486032e1048913d9ec869abc1833d5"
+}

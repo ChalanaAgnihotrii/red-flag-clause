@@ -1,0 +1,99 @@
+{
+  "id": "18",
+  "title": "Podcast sponsorship that bans AI",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Pretend Pens may post clips of the message on its LinkedIn page for sixty days.",
+      "span": [
+        231,
+        310
+      ],
+      "facts": {
+        "days": 60,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This arrangement ends when the fourth episode has been broadcast.",
+      "span": [
+        467,
+        532
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Host will not make unfavourable remarks about Pretend Pens on any platform.",
+      "span": [
+        383,
+        462
+      ],
+      "facts": {
+        "mutual": false
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Pretend Pens pays INR 20,000 per episode within 30 days of broadcast.",
+      "span": [
+        157,
+        226
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Cloning the Host's voice by any artificial means is prohibited.",
+      "span": [
+        315,
+        378
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "649ba1710a7bef6a641d3e31977d703fad398a2bbefc9d326a6f953dbf2c1b45"
+}

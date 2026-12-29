@@ -16,6 +16,7 @@ from pathlib import Path
 from contracts.terms import load_terms
 
 ROOT = Path(__file__).parent / "creator"
+FOLDERS = {"source": "dev", "source_test": "test"}  # test stays closed until the code is frozen
 TAG = re.compile(r"<<([a-z_][^>]*)>>(.*?)<</>>", re.DOTALL)
 HEADER = "SAMPLE CONTRACT. The brand and the terms are invented. Not legal advice.\n\n"
 
@@ -59,14 +60,15 @@ def build(source: str, name: str) -> tuple[str, dict]:
 
 
 def main() -> None:
-    out = ROOT / "dev"
-    out.mkdir(exist_ok=True)
-    for path in sorted((ROOT / "source").glob("*.txt")):
-        text, labels = build(path.read_text(encoding="utf-8"), path.stem)
-        (out / f"{path.stem}.txt").write_text(text, encoding="utf-8")
-        (out / f"{path.stem}.json").write_text(
-            json.dumps(labels, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(path.stem, labels["title"])
+    for source, folder in FOLDERS.items():
+        out = ROOT / folder
+        out.mkdir(exist_ok=True)
+        for path in sorted((ROOT / source).glob("*.txt")):
+            text, labels = build(path.read_text(encoding="utf-8"), path.stem)
+            (out / f"{path.stem}.txt").write_text(text, encoding="utf-8")
+            (out / f"{path.stem}.json").write_text(
+                json.dumps(labels, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(path.stem, labels["title"])
 
 
 if __name__ == "__main__":

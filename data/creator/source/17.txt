@@ -1,0 +1,34 @@
+title: Skincare retainer with a slow payer
+missing: perpetual_rights=green ip_assignment=green non_disparagement=green uncapped_liability=green ai_use=amber
+---
+PARTIES
+
+Make-Believe Botanics ("MBB") and the Creator.
+
+SCOPE
+
+Two reels every month for six months.
+
+MONEY
+
+<<fee_payment days=90 rating=red>>Invoices are settled ninety days after the month in which they are received.<</>>
+
+RIGHTS IN THE REELS
+
+<<license_grant days=365 perpetual=no all_media=no rating=amber>>MBB may keep the reels on its Instagram grid for a year after each one is posted.<</>>
+
+<<paid_ads separate_fee=no days=90 rating=amber>>MBB may put advertising money behind any reel for ninety days, and no extra sum is due.<</>>
+
+OTHER BRANDS
+
+<<exclusivity scope=category days=30 rating=amber>>During the retainer and for thirty days after it, the Creator will not appear for another skincare label.<</>>
+
+EDITS
+
+<<reshoots rounds=2 unlimited=no paid=no rating=green>>MBB may ask for changes twice per reel.<</>>
+
+ENDING
+
+<<termination_for_convenience who=both paid=yes rating=green>>Either side may stop the retainer with thirty days' notice for any reason, and finished reels are paid in full.<</>>
+
+<<expiration_date rating=green>>If nobody stops it, the retainer finishes on 31 August 2027.<</>>

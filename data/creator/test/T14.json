@@ -1,0 +1,91 @@
+{
+  "id": "T14",
+  "title": "Newsletter sponsorship by a creator",
+  "answers": {
+    "license_grant": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The same issue and the following month will not carry Unreal Insurers.",
+      "span": [
+        299,
+        369
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 30
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The booking can be cancelled by either side without a reason up to three days before sending, with a full refund.",
+      "span": [
+        374,
+        487
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "INR 9,000 is paid in full before the newsletter is sent.",
+      "span": [
+        174,
+        230
+      ],
+      "facts": {
+        "days": 0
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Invented Insurance Advisers may correct the paragraph once.",
+      "span": [
+        235,
+        294
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "036896f49ba7348dfb25baa5fcb52905e6d2e57d239b41c6cd5543794bf09e78"
+}

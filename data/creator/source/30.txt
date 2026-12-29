@@ -1,0 +1,18 @@
+title: Grocery app deal in plain words
+missing: perpetual_rights=green ip_assignment=green expiration_date=amber non_disparagement=green uncapped_liability=green
+---
+What you do: one recipe reel using Hypothetical Grocers.
+
+What you get: <<fee_payment days=15 rating=green>>INR 18,000, paid within 15 days of posting.<</>>
+
+Where we share it: <<license_grant days=60 perpetual=no all_media=no rating=green>>our app and Instagram, for 60 days.<</>>
+
+If we want to run it as an ad: <<paid_ads separate_fee=yes days=null rating=green>>we ask first and agree another fee.<</>>
+
+Changes: <<reshoots rounds=null unlimited=no paid=no rating=amber>>we may ask for reasonable changes.<</>>
+
+Other apps: <<exclusivity scope=named days=14 rating=green>>please do not post for Mock Mart or Demo Dukaan for two weeks.<</>>
+
+If either of us wants to stop: <<termination_for_convenience who=both paid=yes rating=green>>just tell the other in writing, no reason needed, and we pay for work done.<</>>
+
+AI: <<ai_use training=no replica=no separate_consent=no editing_only=no banned=yes rating=green>>we will never feed your reel, face or voice into an AI system.<</>>
