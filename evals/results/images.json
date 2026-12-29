@@ -1,0 +1,23 @@
+{
+  "code": "488de68",
+  "labels": {
+    "letters 3% of the height": {
+      "pictures": 40,
+      "right": 38,
+      "mistakes": [
+        "coffee: \"Ad\" was read as ''",
+        "chelsea: \"Sponsored\" was read as 'pesosuods'"
+      ]
+    },
+    "letters 5% of the height": {
+      "pictures": 40,
+      "right": 40,
+      "mistakes": []
+    },
+    "letters 8% of the height": {
+      "pictures": 40,
+      "right": 40,
+      "mistakes": []
+    }
+  }
+}
