@@ -44,12 +44,11 @@ def record(client: ModelClient, result: Path, model: str) -> dict:
     return {"model": model, "runs": runs}
 
 
-def build() -> None:
-    data = json.loads((HERE / "runs.json").read_text(encoding="utf-8"))
+def page(data: dict | None = None) -> str:
+    data = data or json.loads((HERE / "runs.json").read_text(encoding="utf-8"))
     # "<" is escaped so that no contract text can close the script tag.
     packed = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    page = (HERE / "page.html").read_text(encoding="utf-8")
-    (HERE / "index.html").write_text(page.replace("/*RUNS*/null", packed), encoding="utf-8")
+    return (HERE / "page.html").read_text(encoding="utf-8").replace("/*RUNS*/null", packed)
 
 
 def main() -> None:
@@ -60,7 +59,7 @@ def main() -> None:
         summary = json.loads(args.record.with_suffix(".json").read_text(encoding="utf-8"))
         data = record(HttpClient(), args.record, summary["model"])
         (HERE / "runs.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    build()
+    (HERE / "index.html").write_text(page(), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
