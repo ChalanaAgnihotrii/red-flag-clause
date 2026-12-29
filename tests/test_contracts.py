@@ -5,7 +5,7 @@ import pytest
 from PIL import Image
 
 from contracts.extract import parse_reply, review
-from contracts.ocr import join_lines
+from contracts.ocr import UnreadableScan, join_lines, read_image
 from contracts.parse import read_contract
 from contracts.shortlist import Index
 from contracts.split import split
@@ -219,3 +219,12 @@ def test_an_empty_pdf_is_refused(tmp_path):
     Image.new("RGB", (600, 800), "white").save(tmp_path / "empty.pdf")
     with pytest.raises(ValueError, match="almost no text"):
         read_contract(tmp_path / "empty.pdf")
+
+
+def test_one_garbled_line_is_enough_to_refuse_a_scan(monkeypatch):
+    class Page:
+        txts, scores = ["The brand may use the photos for 90 days."] * 9 + ["par e s e wng"], [0.99] * 9 + [0.65]
+        boxes = [[(0, y), (9, y), (9, y + 5), (0, y + 5)] for y in range(0, 100, 10)]
+    monkeypatch.setattr("contracts.ocr._engine", lambda: lambda image: Page)
+    with pytest.raises(UnreadableScan):
+        read_image(None)
