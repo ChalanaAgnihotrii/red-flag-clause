@@ -1,0 +1,12 @@
+title: Mall fashion show with a hidden licence in the safety notes
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber expiration_date=amber non_disparagement=green paid_ads=amber ai_use=amber reshoots=amber
+---
+1. The Model walks in one show at Mythic Mall on 5 June 2027.
+
+2. <<fee_payment days=30 rating=green>>Mythic Mall pays INR 25,000 by the thirtieth day after the show.<</>>
+
+3. Safety. The Model will follow the instructions of the stage manager. The floor may be slippery. <<license_grant days=null perpetual=no all_media=yes rating=red>>By walking, the Model allows Mythic Mall to use film and photographs of her for any purpose and on any platform.<</>> Closed shoes must be worn backstage.
+
+4. Food. Meals are provided.
+
+5. <<uncapped_liability rating=red>>The Model will bear the whole of any damage to garments or jewellery, whatever its value.<</>>

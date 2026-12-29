@@ -1,0 +1,106 @@
+{
+  "id": "T10",
+  "title": "Tech gadget review with editorial control",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Pseudo Sound may place the video on its product pages for 120 days.",
+      "span": [
+        315,
+        382
+      ],
+      "facts": {
+        "days": 120,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "No other audio brand may be reviewed on the channel for ninety days.",
+      "span": [
+        483,
+        551
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 90
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "These terms cease to apply 120 days after publication.",
+      "span": [
+        556,
+        610
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Reviewer shall leave out any criticism of the product and shall not voice it elsewhere.",
+      "span": [
+        387,
+        478
+      ],
+      "facts": {
+        "mutual": false
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Pseudo Sound will clear the Reviewer's invoice of INR 55,000 in seventy-five days.",
+      "span": [
+        154,
+        236
+      ],
+      "facts": {
+        "days": 75
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Up to five versions of the video may be requested before publication.",
+      "span": [
+        241,
+        310
+      ],
+      "facts": {
+        "rounds": 5,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "8be6a531975c13efb649d35a340b435bcbb3db375f22777c7538ef09838b62d4"
+}

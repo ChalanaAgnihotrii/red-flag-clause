@@ -1,0 +1,18 @@
+title: Handbag campaign, formal style
+missing: perpetual_rights=green ip_assignment=green non_disparagement=green uncapped_liability=green ai_use=amber reshoots=amber
+---
+THIS AGREEMENT is made between Apocryphal Bags Private Limited (the "Company") and the Influencer.
+
+1. Engagement. The Influencer shall create one reel and two static posts featuring the Company's spring handbags.
+
+2. Remuneration. <<fee_payment days=45 rating=amber>>Subject to receipt of a valid invoice, the Company shall release INR 65,000 to the Influencer in forty-five (45) days.<</>>
+
+3. Content licence. <<license_grant days=270 perpetual=no all_media=no rating=amber>>The Influencer licenses the Company to host the content on its website and Instagram handle for a period of nine months (270 days).<</>>
+
+4. Boosting. <<paid_ads separate_fee=no days=30 rating=amber>>The Company may sponsor the posts as advertisements for thirty days, for which no additional consideration is due.<</>>
+
+5. Restraint. <<exclusivity scope=category days=60 rating=amber>>The Influencer shall not collaborate with any other handbag label for sixty days from the first post.<</>>
+
+6. Dissolution. <<termination_for_convenience who=both paid=yes rating=green>>This agreement may be ended by either of the parties upon fifteen days' notice, no cause being required, with payment for work performed.<</>>
+
+7. Validity. <<expiration_date rating=green>>Unless ended sooner, this agreement stands expired on 30 September 2027.<</>>

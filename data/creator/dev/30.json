@@ -1,0 +1,122 @@
+{
+  "id": "30",
+  "title": "Grocery app deal in plain words",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "our app and Instagram, for 60 days.",
+      "span": [
+        210,
+        245
+      ],
+      "facts": {
+        "days": 60,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "please do not post for Mock Mart or Demo Dukaan for two weeks.",
+      "span": [
+        372,
+        434
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 14
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "just tell the other in writing, no reason needed, and we pay for work done.",
+      "span": [
+        467,
+        542
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "INR 18,000, paid within 15 days of posting.",
+      "span": [
+        146,
+        189
+      ],
+      "facts": {
+        "days": 15
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "we ask first and agree another fee.",
+      "span": [
+        278,
+        313
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "we will never feed your reel, face or voice into an AI system.",
+      "span": [
+        548,
+        610
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "we may ask for reasonable changes.",
+      "span": [
+        324,
+        358
+      ],
+      "facts": {
+        "rounds": null,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "855815c5f1a263a7748badb158c828f88bb255d0d9f99e1b2d3c10281c158d4b"
+}

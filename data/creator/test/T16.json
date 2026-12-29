@@ -1,0 +1,88 @@
+{
+  "id": "T16",
+  "title": "Local shop, handwritten style",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "shop can show reels on the TV in the store for a month",
+      "span": [
+        165,
+        219
+      ],
+      "facts": {
+        "days": 30,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "no other phone shop till January is over",
+      "span": [
+        223,
+        263
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 0
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "deal finishes 31 January 2027",
+      "span": [
+        267,
+        296
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "15,000 when sales pick up",
+      "span": [
+        136,
+        161
+      ],
+      "facts": {
+        "days": null
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "ae58327254e2ec0811e7655127c42fd70234423bfe0b41196a006bbdc91a85b4"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "T12",
+  "title": "Wellness brand with fair AI wording in legal style",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "A licence to repost on Counterfeit Calm's own social channels is granted for sixty days.",
+      "span": [
+        247,
+        335
+      ],
+      "facts": {
+        "days": 60,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either party may leave on ten days' notice and need not explain why.",
+      "span": [
+        627,
+        695
+      ],
+      "facts": {
+        "who": "both",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The agreement comes to an end sixty days after the fourth post.",
+      "span": [
+        705,
+        768
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The fee of GBP 800 falls due thirty days after the fourth post.",
+      "span": [
+        170,
+        233
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Use of the posts in training data is permitted only under a further written consent of the Creator, given for a stated fee.",
+      "span": [
+        358,
+        481
+      ],
+      "facts": {
+        "training": true,
+        "replica": false,
+        "separate_consent": true,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "a0ea6dca6227582c35c485e6a0ae2246b0eeeab499379f850575c792490a6cb1"
+}

@@ -1,0 +1,16 @@
+title: Music video with stacked usage
+missing: ip_assignment=green exclusivity=green termination_for_convenience=amber expiration_date=amber uncapped_liability=green reshoots=amber
+---
+Agreement between Conjectural Records and the Dancer
+
+1. The Dancer performs in one music video.
+
+2. <<fee_payment days=30 rating=green>>Conjectural Records pays INR 50,000 within thirty days of the shoot.<</>>
+
+3. <<license_grant days=null perpetual=yes all_media=yes rating=red; perpetual_rights rating=red>>Conjectural Records may exploit the video by all means and in all formats for the full life of copyright and any renewal, without end.<</>>
+
+4. <<paid_ads separate_fee=no days=null rating=red>>Clips may be used to advertise the song or any product partner, with no more to pay.<</>>
+
+5. <<ai_use training=no replica=yes separate_consent=no editing_only=no banned=no rating=red>>Conjectural Records may create digital doubles of the Dancer for later videos.<</>>
+
+6. <<non_disparagement mutual=yes rating=green>>The Dancer and Conjectural Records will each speak of the other only with respect.<</>>

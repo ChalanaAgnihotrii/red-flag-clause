@@ -1,0 +1,18 @@
+title: Jewellery lookbook, short form
+missing: perpetual_rights=green ip_assignment=green exclusivity=green expiration_date=amber non_disparagement=green uncapped_liability=green ai_use=amber reshoots=amber
+---
+Job sheet
+
+Brand: Sham Stones. Model call: 6 hours, Kolkata.
+
+Rate: <<fee_payment days=15 rating=green>>INR 40,000, paid in 15 days.<</>>
+
+Use: <<license_grant days=180 perpetual=no all_media=no rating=amber>>lookbook and brand website, 6 months.<</>>
+
+Outdoor hoardings: extra INR 50,000.
+
+Paid social: <<paid_ads separate_fee=yes days=null rating=green>>extra INR 20,000 a month.<</>>
+
+Overtime: INR 5,000 an hour.
+
+Cancellation: <<termination_for_convenience who=brand paid=yes rating=amber>>brand can cancel for any reason; full fee is due if it does so within 24 hours of the shoot.<</>>

@@ -1,0 +1,109 @@
+{
+  "id": "20",
+  "title": "Festival campaign with named rivals",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Mirage Sweets may reshare the stories on Facebook and Instagram for forty-five days.",
+      "span": [
+        240,
+        324
+      ],
+      "facts": {
+        "days": 45,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "For 120 days the Creator will not work with Sample Sweets or Test Treats.",
+      "span": [
+        420,
+        493
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 120
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Both parties agree not to speak badly of each other in public.",
+      "span": [
+        567,
+        629
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "INR 30,000 is payable within forty-five days of the last story.",
+      "span": [
+        165,
+        228
+      ],
+      "facts": {
+        "days": 45
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Turning a story into an advertisement costs a further INR 8,000 per week.",
+      "span": [
+        334,
+        407
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "One correction to each story is allowed.",
+      "span": [
+        511,
+        551
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "cd330d85365f9d2fbc42d0c5b2d324c166086aeecbceee1c4816a15db33122dd"
+}

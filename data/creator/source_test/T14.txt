@@ -1,0 +1,12 @@
+title: Newsletter sponsorship by a creator
+missing: license_grant=amber perpetual_rights=green ip_assignment=green expiration_date=amber non_disparagement=green uncapped_liability=green paid_ads=amber ai_use=amber
+---
+1. One sponsored paragraph for Invented Insurance Advisers appears in the Creator's newsletter.
+
+2. <<fee_payment days=0 rating=green>>INR 9,000 is paid in full before the newsletter is sent.<</>>
+
+3. <<reshoots rounds=1 unlimited=no paid=no rating=green>>Invented Insurance Advisers may correct the paragraph once.<</>>
+
+4. <<exclusivity scope=named days=30 rating=green>>The same issue and the following month will not carry Unreal Insurers.<</>>
+
+5. <<termination_for_convenience who=both paid=yes rating=green>>The booking can be cancelled by either side without a reason up to three days before sending, with a full refund.<</>>

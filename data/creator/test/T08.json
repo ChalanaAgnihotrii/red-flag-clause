@@ -1,0 +1,110 @@
+{
+  "id": "T08",
+  "title": "Fitness app with a rolling licence",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Fauxfit may stream the videos to its subscribers for twenty-four months (730 days).",
+      "span": [
+        282,
+        365
+      ],
+      "facts": {
+        "days": 730,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The licence renews itself for further periods of the same length and the Trainer has no right to refuse renewal.",
+      "span": [
+        366,
+        478
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Fauxfit pays INR 3,00,000 in three equal parts, each within 30 days of four videos being delivered.",
+      "span": [
+        165,
+        264
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Short extracts may be placed in paid media throughout the licence, and the fees in Part II cover this.",
+      "span": [
+        501,
+        603
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 730
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Automated software may be used solely to add captions and balance the sound.",
+      "span": [
+        621,
+        697
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": true,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Trainer shall refilm any video at her own cost each time Fauxfit is dissatisfied.",
+      "span": [
+        722,
+        807
+      ],
+      "facts": {
+        "rounds": null,
+        "unlimited": true,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "6856abaa120287fb89ff1aa5ef3f5b6ece51492ed2c32f30abf0edaf84849706"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "T19",
+  "title": "Snack brand with numbers in unusual places",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Reposting on Quasi Crisps social accounts: 100 days.",
+      "span": [
+        223,
+        275
+      ],
+      "facts": {
+        "days": 100,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Not to be combined with: Mock Munchies, for 20 days.",
+      "span": [
+        361,
+        413
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 20
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Amount: INR 48,000. Terms: 30 days from invoice.",
+      "span": [
+        173,
+        221
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Boosting: allowed for the same 100 days, included in the amount.",
+      "span": [
+        277,
+        341
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 100
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Edits: 4 rounds.",
+      "span": [
+        343,
+        359
+      ],
+      "facts": {
+        "rounds": 4,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "0d2fea1ff259d3369caa56c187e600bb21bcce626228c3c4bf40f85c95bc36b8"
+}

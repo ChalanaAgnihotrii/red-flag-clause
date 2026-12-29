@@ -1,0 +1,86 @@
+{
+  "id": "T17",
+  "title": "Charity appearance",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Trust may publish pictures of the event in its newsletter for two months.",
+      "span": [
+        195,
+        272
+      ],
+      "facts": {
+        "days": 60,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either the Winner or the Trust may cancel at any time and for any reason.",
+      "span": [
+        421,
+        494
+      ],
+      "facts": {
+        "who": "both",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "missing",
+      "rating": "red"
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The pictures will not be altered by, or uploaded to, any AI service.",
+      "span": [
+        277,
+        345
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": true
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "825e6bf2584e9b0bef75c322c9e7716192177d1850093264ae3f60ce6d5265f0"
+}

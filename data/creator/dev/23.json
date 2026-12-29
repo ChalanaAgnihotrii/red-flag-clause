@@ -1,0 +1,84 @@
+{
+  "id": "23",
+  "title": "Hotel stay for content",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "We will also add your reel to our own page.",
+      "span": [
+        266,
+        309
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If plans change, you or we can call it off at any time.",
+      "span": [
+        360,
+        415
+      ],
+      "facts": {
+        "who": "both",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "missing",
+      "rating": "red"
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "We might ask for a few changes before you post.",
+      "span": [
+        311,
+        358
+      ],
+      "facts": {
+        "rounds": null,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "64fea8e78b84967236b36b185f8da40a38bab918d41d09b98a06d9a0c592ec36"
+}

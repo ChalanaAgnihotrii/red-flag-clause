@@ -1,0 +1,83 @@
+{
+  "id": "T02",
+  "title": "Chat message deal",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "We will repost on our page also.",
+      "span": [
+        189,
+        221
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "7k by GPay within 5 days of posting.",
+      "span": [
+        151,
+        187
+      ],
+      "facts": {
+        "days": 5
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "One change max from our side, promise.",
+      "span": [
+        223,
+        261
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "79d7712f9cb47530ef461e63220011c2a3807cf3786d7ba428f66c93f27fda90"
+}
