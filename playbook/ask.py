@@ -14,7 +14,13 @@ Rules:
 - Use two or three short sentences in plain English.
 - "sources" lists the ids of the notes you used.
 - If the notes do not answer the question, reply {"answer": "", "sources": []}.
+- You have not seen the creator's contract. Never say what it contains, allows or forbids.
 - Never say that a contract is safe to sign, and never give legal advice."""
+
+
+# The notes are advice. A sentence about "the contract" would be a guess, and could be dangerously wrong.
+CLAIMS = re.compile(r"\bsafe to sign\b|\b(the|your|this) (contract|agreement|brand) (already )?"
+                    r"(does|do|says|states|allows|permits|forbids|prohibits|contains|includes|cannot|can't|may not)\b", re.IGNORECASE)
 
 
 class Answer(BaseModel):
@@ -34,6 +40,6 @@ def ask(client: ModelClient, guide: Guide, question: str) -> Answer:
         return Answer(answer=NOT_COVERED)
     used = [n for n in notes if n.id in sources]
     # No source, or a source that was never shown to the model, means the answer cannot be trusted.
-    if not answer or not used or len(used) != len(sources) or re.search(r"\bsafe to sign\b", answer, re.IGNORECASE):
+    if not answer or not used or len(used) != len(sources) or CLAIMS.search(answer):
         return Answer(answer=NOT_COVERED)
     return Answer(answer=answer, sources=used)
