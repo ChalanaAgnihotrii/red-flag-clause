@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 header{background:var(--field);color:#fff}header a{color:#fff}
-h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 14px;font-weight:600;max-width:19ch}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 14px;font-weight:600;max-width:28ch}
 h2{font-size:26px;line-height:1.2;margin:0 0 14px;font-weight:600}h3{font-size:18px;margin:0;font-weight:600}
 p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
@@ -24,7 +24,7 @@ button{font:inherit;font-size:16px;line-height:1.3;color:inherit;background:none
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-#text{white-space:pre-wrap;border:1px solid var(--line);padding:clamp(18px,3vw,40px);box-shadow:6px 6px 0 var(--line)}
+#text{white-space:pre-wrap;line-height:1.85;border:1px solid var(--line);padding:clamp(18px,3vw,40px);box-shadow:6px 6px 0 var(--line)}
 mark{color:inherit;padding:2px 0;cursor:pointer;border-bottom:2px solid;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .red{--c:var(--red);--b:var(--redbg)}.amber{--c:var(--amber);--b:var(--amberbg)}.green{--c:var(--green);--b:var(--greenbg)}.unclear{--c:var(--unclear);--b:var(--unclearbg)}
 mark{background:var(--b);border-color:var(--c)}mark.on{outline:2px solid var(--c);outline-offset:1px}
@@ -95,7 +95,7 @@ function choose(run){
     b.id='risk-'+i;b.setAttribute('aria-expanded','false');b.append(el('span',WORD[r.rating],'tag '+r.rating),el('span',r.label));
     b.onclick=()=>show(run,open===i?-1:i,false);
     more.hidden=true;more.append(el('p',r.why));
-    if(r.ask)more.append(el('p','Ask for: '+r.ask));
+    if(r.ask)more.append(el('p','Suggestion: '+r.ask));
     if(r.person)more.append(el('p','Show this to a qualified person before signing.'));
     if(!r.span)more.append(el('p',r.rating==='unclear'?'No reliable quote was found.':'No sentence about this was found.'));
     if(r.rating!==r.expected)more.append(el('p',`The model got this wrong. The right answer is ${r.expected}.`,'miss'));
