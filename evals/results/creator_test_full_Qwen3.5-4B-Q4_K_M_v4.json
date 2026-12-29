@@ -15,8 +15,8 @@
     "recall": 0.942,
     "recall_low": 0.879,
     "recall_high": 0.973,
-    "precision": 0.96,
-    "f2": 0.945,
+    "precision": 0.931,
+    "f2": 0.94,
     "wrongly_missing": 0.029,
     "sent_to_person": 0.092,
     "quotes_real": 1.0
@@ -64,8 +64,8 @@
       "recall": 0.778,
       "recall_low": 0.453,
       "recall_high": 0.937,
-      "precision": 1.0,
-      "f2": 0.814,
+      "precision": 0.857,
+      "f2": 0.792,
       "wrongly_missing": 0.111,
       "sent_to_person": 0.25,
       "quotes_real": 1.0
@@ -100,8 +100,8 @@
       "recall": 1.0,
       "recall_low": 0.61,
       "recall_high": 1.0,
-      "precision": 1.5,
-      "f2": 1.071,
+      "precision": 1.0,
+      "f2": 1.0,
       "wrongly_missing": 0.0,
       "sent_to_person": 0.25,
       "quotes_real": 1.0
@@ -169,5 +169,6 @@
   },
   "rating_correct": 0.858,
   "red_shown_as_safer": 3,
-  "red_total": 30
+  "red_total": 30,
+  "note": "Precision and F2 were recalculated from the saved rows after a counting mistake was fixed. No model run was repeated."
 }

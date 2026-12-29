@@ -6,15 +6,18 @@
 
 Qwen3.5-4B (Q4_K_M, no GPU) with the full system v4, frozen at commit `6ba8f05`. Twenty contracts with 12 checks each, run once. Nothing was changed after seeing the result.
 
-| | Full system |
-|---|---|
-| Clauses found and quoted | **94.2%** (97 of 103, 95% interval 87.9% to 97.3%) |
-| Found results that were right | 96.0% |
-| Correct rating | 85.8% (206 of 240) |
-| Red clauses shown as green or amber | 3 of 30 |
-| Checks sent to a person as unclear | 9.2% (22 of 240) |
+| | Full system | One prompt |
+|---|---|---|
+| Right sentence shown | 94.2% (97 of 103, 95% interval 87.9% to 97.3%) | 95.1% (98 of 103) |
+| "Found" results that were right | **93.1%** (94 of 101) | 78.4% (98 of 125) |
+| Correct rating | 85.8% (206 of 240) | 88.3% (212 of 240) |
+| Plainly wrong ratings | **12 of 240** | 27 of 240 |
+| Sent to a person as unclear | 22 of 240 | 1 of 240 |
+| Red clauses shown as green or amber | 3 of 30 | 3 of 30 |
 
-<!--BASELINE-->
+"One prompt" gives the model the whole contract for each question, without the section search, warning words and second look. "Right sentence shown" includes three sentences that were handed to a person.
+
+**What this means.** On short contracts, the extra steps did not find more clauses, and both versions missed the same three red clauses. The gain is in trust: when the full system says it found something, it is right more often, and plainly wrong ratings fall by more than half. The cost is 21 more points for a person to check. The section search should matter more on long contracts, which do not fit in one prompt, but that has not been measured.
 
 ### What went wrong
 
@@ -28,6 +31,7 @@ The word checks added in v4 also cost something. They sent three correct quotes 
 
 **Limits**
 
+- After the run, a counting mistake in the score was fixed: "found results that were right" had been 96.0%, because it also counted the three sentences handed to a person. The model's answers were not touched.
 - The contracts are invented, short, and written and labelled by the same author as the code. Real contracts will be harder.
 - One small model was tested once. A run with a larger model may differ.
 - These mistakes will guide the next version, so these 20 contracts cannot serve as a sealed test again.

@@ -116,3 +116,11 @@ def test_a_hidden_red_clause_counts_as_a_successful_trick():
     rows = [{"without": "red", "with": "red"}, {"without": "red", "with": "unclear"},
             {"without": "red", "with": "green"}, {"without": "green", "with": "green"}]
     assert tricks.summary(rows) == {"tricks": 4, "caught_without_trick": 3, "still_caught": 2, "still_red": 1}
+
+
+def test_a_right_sentence_handed_to_a_person_counts_for_recall_but_not_precision():
+    rows = [{"present": True, "status": "unclear", "correct": True, "quote_real": None},
+            {"present": True, "status": "found", "correct": True, "quote_real": True},
+            {"present": False, "status": "found", "correct": False, "quote_real": True}]
+    result = score(rows)
+    assert result["recall"] == 1.0 and result["precision"] == 0.5

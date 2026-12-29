@@ -28,8 +28,9 @@ def outcome(finding, contract: str, spans: list[tuple[int, int]], locate) -> dic
 def score(rows: list[dict]) -> dict:
     present = [r for r in rows if r["present"]]
     said_found = [r for r in rows if r["status"] == "found"]
+    # The right sentence counts for recall even if it was handed to a person. Precision looks only at "found".
     right = sum(r["correct"] for r in rows)
-    precision = right / len(said_found) if said_found else 0.0
+    precision = sum(r["correct"] for r in said_found) / len(said_found) if said_found else 0.0
     recall = right / len(present) if present else 0.0
     f2 = 5 * precision * recall / (4 * precision + recall) if precision + recall else 0.0
     low, high = wilson(right, len(present))

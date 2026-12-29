@@ -5,7 +5,7 @@
    "id": "11",
    "title": "Festival styling deal in long legal sentences",
    "text": "SAMPLE CONTRACT. The brand and the terms are invented. Not legal advice.\n\n1. APPOINTMENT AND SERVICES\nWhereas Imaginary Ethnic Wear LLP (\"IEW\") desires to promote its festive line, the Influencer agrees to style and publish four looks on her Instagram profile.\n\n2. CONSIDERATION\nIn consideration of the services, IEW shall remit a sum of INR 1,50,000 no later than seventy-five days from the date on which the last look is published.\n\n3. GRANT\nThe Influencer permits IEW to reproduce the four looks on the IEW website and in its stores for one hundred and twenty days following publication. Copies already placed in printed catalogues may remain in circulation indefinitely, and the permission for those copies may not be withdrawn.\n\n4. AMPLIFICATION\nIEW may put media spend behind the looks from its own handle for sixty days, the consideration above being inclusive of such use.\n\n5. SYNTHETIC MEDIA\nNo party shall generate a synthetic likeness of the Influencer, nor submit the looks to any generative model.\n\n6. COMPETING ENGAGEMENTS\nThe Influencer shall not appear for any other ethnic wear label until forty-five days after the last look is published.\n\n7. DURATION AND EXIT\nThis agreement stands concluded on 30 November 2027. Either party may walk away on seven days' notice without assigning any reason, and looks already published shall be paid for pro rata.\n",
-   "draft": "Hi Imaginary Ethnic Wear team,\n\nThank you for reaching out with the contract proposal; I'd like to discuss a few terms before we proceed.\n\n1. Perpetual or irrevocable rights\nThe contract says: \"Copies already placed in printed catalogues may remain in circulation indefinitely, and the permission for those copies may not be withdrawn.\"\nI prefer to limit my rights to a fixed end date rather than having them last indefinitely.\nSuggested wording: \"All rights granted to the Brand end when the agreed usage period ends.\"\n\n2. Fee and payment date\nThe contract says: \"In consideration of the services, IEW shall remit a sum of INR 1,50,000 no later than seventy-five days from the date on which the last look is published.\"\nTo ensure timely delivery, I would like to request that the payment be due within 30 days instead of 60.\nSuggested wording: \"The Brand will pay the agreed fee within 30 days of the content being delivered.\"\n\n3. Usage rights\nThe contract says: \"The Influencer permits IEW to reproduce the four looks on the IEW website and in its stores for one hundred and twenty days following publication.\"\nExtending the license beyond 90 days would require a higher fee or a reduction in the duration to 90 days.\nSuggested wording: \"The Brand may use the content only on the channels named in this agreement, for 90 days from the posting date.\"\n\nPlease let me know your thoughts on these adjustments so we can move forward.\n\nBest wishes,\nAsha",
+   "draft": "Hi Imaginary Ethnic Wear team,\n\nThank you for sending over the contract; I have a few terms I'd like to discuss before we proceed.\n\n1. Perpetual or irrevocable rights\nThe contract says: \"Copies already placed in printed catalogues may remain in circulation indefinitely, and the permission for those copies may not be withdrawn.\"\nI prefer to limit the duration of these rights to ensure they do not extend indefinitely.\nSuggested wording: \"All rights granted to the Brand end when the agreed usage period ends.\"\n\n2. Fee and payment date\nThe contract says: \"In consideration of the services, IEW shall remit a sum of INR 1,50,000 no later than seventy-five days from the date on which the last look is published.\"\nI would like to adjust the payment timeline to align with a standard 30-day period.\nSuggested wording: \"The Brand will pay the agreed fee within 30 days of the content being delivered.\"\n\n3. Usage rights\nThe contract says: \"The Influencer permits IEW to reproduce the four looks on the IEW website and in its stores for one hundred and twenty days following publication.\"\nTo reflect the scope of usage, I would prefer the license duration be capped at 90 days or the fee adjusted accordingly.\nSuggested wording: \"The Brand may use the content only on the channels named in this agreement, for 90 days from the posting date.\"\n\nPlease let me know your thoughts on these points so we can move forward.\n\nBest wishes,\nAsha",
    "risks": [
     {
      "rating": "red",
@@ -346,19 +346,6 @@
     },
     {
      "rating": "red",
-     "why": "Exclusivity has no end date.",
-     "ask": "Limit it to the campaign.",
-     "person": false,
-     "quote": "The Creator will keep any criticism of Nonesuch Beauty private at all times.",
-     "label": "Exclusivity",
-     "expected": "green",
-     "span": [
-      1070,
-      1146
-     ]
-    },
-    {
-     "rating": "red",
      "why": "Ads can run with no extra fee and no end date.",
      "ask": "Add a fee and an end date.",
      "person": false,
@@ -368,6 +355,19 @@
      "span": [
       865,
       923
+     ]
+    },
+    {
+     "rating": "unclear",
+     "why": "The agent could not confirm this. Please check it yourself.",
+     "ask": "",
+     "person": true,
+     "quote": "The Creator will keep any criticism of Nonesuch Beauty private at all times.",
+     "label": "Exclusivity",
+     "expected": "green",
+     "span": [
+      1070,
+      1146
      ]
     },
     {
