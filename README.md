@@ -101,7 +101,7 @@ app/          FastAPI routes and settings
 contracts/    parsing, section shortlist, extraction and quote check
 playbook/     rules, safer clauses and rating code
 agent/        LangGraph workflow, nodes and prompts
-postcheck/    caption rules, image check and country rules
+postcheck/    caption check with dated country rules; image check planned
 models/       one client interface for every model
 data/         invented contracts and posts, with labels
 evals/        runner, metrics and results

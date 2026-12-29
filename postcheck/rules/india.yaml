@@ -1,0 +1,38 @@
+# Label rules for posts aimed at people in India. This is a summary for software, not legal advice.
+# Recheck the sources before each release, then update "checked_on".
+country: India
+checked_on: 2026-12-28
+ad_label:
+  source: https://www.ascionline.in/wp-content/uploads/2023/08/GUIDELINES-FOR-INFLUENCER-ADVERTISING-IN-DIGITAL-MEDIA.pdf
+  # The words ASCI permits. The label must be upfront, not behind "more" and not buried in hashtags.
+  accepted: [advertisement, ad, sponsored, collaboration, partnership, employee, free gift, affiliate, paid partnership, includes paid promotion]
+  # Common labels that are not on ASCI's list.
+  not_accepted: [collab, sp, spon, sponcon, ambassador, brandambassador, partner, gifted, pr, promo, promotion, paid, barter, iworkwith]
+  # When a post has no caption, the label must be on the picture or video for this long.
+  on_screen:
+    - {up_to_seconds: 15, at_least_seconds: 3}
+    - {up_to_seconds: 120, at_least_share: 0.3334}
+    # Longer videos need it for the whole part about the brand, which a person must check.
+# Our own choice, not an ASCI number: about how much of a caption shows before "more".
+visible_characters: 125
+ai_label:
+  # The full text was read from a law firm's copy, and the start date from a second law firm.
+  source: https://foxmandal.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf
+  starts: 2026-12-29
+  needed:
+    virtual_person: The post stars a computer-made person.
+    cloned_voice_or_face: AI copies a real person's voice or face, with their consent, in a personalised message.
+    invented_scene: AI made an event or setting that affects how people understand the product.
+    product_not_made_yet: AI shows a product that does not exist yet.
+    product_sound: AI made a sound that matters to what the product does.
+  not_needed:
+    routine_edit: Colour, lighting, noise or small blemish fixes.
+    decoration: Background or music that says nothing about the product.
+    obvious_fantasy: Something nobody would take as real, such as a dragon.
+    writing_help: AI helped write the caption or script.
+    accessibility: Subtitles, translation or audio description.
+  not_allowed:
+    exaggerated_result: AI makes the product look better than it is.
+    fake_review: AI made up an endorsement or testimonial.
+    fake_place: AI shows a place that does not exist as if it were real.
+    no_consent: AI uses someone's face, voice or work without permission.

@@ -1,0 +1,63 @@
+# Invented posts for tuning the caption check. "expect" was written before the check was run.
+# An empty "expect" means the post is fine. Add a post by copying one and changing it.
+briefs:
+  glow:
+    brand: Example Glow Skincare
+    hashtags: ["#GlowWithExample"]
+    mentions: ["@exampleglow"]
+    publish_from: 2027-02-01
+    publish_until: 2027-02-14
+  fit:
+    brand: Mock Motion Fitness
+    hashtags: ["#MoveWithMock", "#MMF2027"]
+    mentions: ["@mock.motion"]
+  plain:
+    brand: Nowhere Candles
+posts:
+  - {id: "01", brief: glow, date: 2027-02-03, ai: [], caption: "Ad | My morning routine with @exampleglow. Soft skin, no filter. #GlowWithExample", expect: []}
+  - {id: "02", brief: glow, date: 2027-02-03, ai: [], caption: "My morning routine with @exampleglow. Soft skin, no filter. #GlowWithExample", expect: [label_missing]}
+  - {id: "03", brief: glow, date: 2027-02-03, ai: [], caption: "I have tried so many serums this winter and nothing worked for my dry skin until a friend told me to keep my routine simple and gentle. So I did. @exampleglow #GlowWithExample #ad", expect: [label_late]}
+  - {id: "04", brief: glow, date: 2027-02-03, ai: [], caption: "Glow day @exampleglow #skincare #winter #GlowWithExample #ad #selfcare", expect: [label_buried]}
+  - {id: "05", brief: glow, date: 2027-02-20, ai: [], caption: "#Sponsored Glow day with @exampleglow #GlowWithExample", expect: [wrong_date]}
+  - {id: "06", brief: glow, date: 2027-02-05, ai: [], caption: "#collab Glow day with @exampleglow #GlowWithExample", expect: [label_not_accepted]}
+  - {id: "07", brief: glow, date: 2027-02-05, ai: [], caption: "Paid partnership with @exampleglow. Three steps, five minutes. #GlowWithExample", expect: []}
+  - {id: "08", brief: glow, date: 2027-02-05, ai: [], caption: "Ad: three steps, five minutes with @exampleglow.co #GlowWithExample", expect: [mention_missing]}
+  - {id: "09", brief: glow, date: 2027-02-05, ai: [], caption: "Ad: three steps, five minutes with @exampleglow. #GlowWithExampel", expect: [hashtag_missing]}
+  - {id: "10", brief: glow, date: 2027-02-05, ai: [], caption: "This is not an ad, I just love @exampleglow! #GlowWithExample", expect: [label_denied, label_missing]}
+  - {id: "11", brief: fit, ai: [], caption: "SPONSORED. Leg day with @mock.motion #MoveWithMock #MMF2027", expect: []}
+  - {id: "12", brief: fit, ai: [], caption: "In collaboration with @mock.motion: leg day! #movewithmock #mmf2027", expect: []}
+  - {id: "13", brief: fit, ai: [], caption: "Leg day on an adventure with @mock.motion #adventure #MoveWithMock #MMF2027", expect: [label_missing]}
+  - {id: "14", brief: fit, ai: [], caption: "#ad Leg day with @mock.motion #MoveWithMock", expect: [hashtag_missing]}
+  - {id: "15", brief: fit, ai: [], caption: "Loved the collaboration between my coach and my playlist today. @mock.motion #MoveWithMock #MMF2027", expect: [label_missing]}
+  - {id: "16", brief: fit, ai: [], caption: "#ambassador Leg day with @mock.motion #MoveWithMock #MMF2027", expect: [label_not_accepted]}
+  - {id: "17", brief: fit, ai: [], caption: "@mock.motion Leg day! #MoveWithMock #MMF2027", platform_tag: true, expect: [label_only_in_tag]}
+  - {id: "18", brief: fit, ai: [], caption: "", media_label: "Ad", video_seconds: 12, label_seconds: 2, expect: [label_too_short, hashtag_missing, mention_missing]}
+  - {id: "19", brief: plain, ai: [], caption: "", media_label: "Sponsored", video_seconds: 60, label_seconds: 20, expect: []}
+  - {id: "20", brief: plain, ai: [], caption: "", media_label: "Ad", video_seconds: 60, label_seconds: 10, expect: [label_too_short]}
+  - {id: "21", brief: plain, ai: [], caption: "", expect: [label_missing]}
+  - {id: "22", brief: plain, date: 2027-01-10, ai: [routine_edit], caption: "Free gift from Nowhere Candles. My reading corner tonight.", expect: []}
+  - {id: "23", brief: plain, date: 2027-01-10, ai: [cloned_voice_or_face], caption: "Ad | A birthday message in my voice, just for you.", expect: [ai_label_missing]}
+  - {id: "24", brief: plain, date: 2027-01-10, ai: [cloned_voice_or_face], caption: "Ad | A birthday message in my voice, just for you. Audio created using AI.", expect: []}
+  - {id: "25", brief: plain, date: 2027-01-10, ai: [exaggerated_result], caption: "Ad | This candle lit my whole house. Video created using AI.", expect: [ai_not_allowed]}
+  - {id: "26", brief: plain, date: 2027-01-10, caption: "Ad | My reading corner tonight.", expect: [ai_not_answered]}
+  - {id: "27", brief: plain, date: 2027-01-10, ai: [invented_scene], caption: "#Partnership with Nowhere Candles. A candle-lit palace. AI-generated video.", expect: []}
+  - {id: "28", brief: plain, date: 2027-01-10, ai: [something_else], caption: "Ad | My reading corner tonight.", expect: [ai_unsure]}
+  - {id: "29", brief: plain, date: 2027-01-10, ai: [decoration], caption: "Thanks to Nowhere Candles for this cosy evening! #gifted", expect: [label_not_accepted]}
+  - {id: "30", brief: plain, date: 2027-01-10, ai: [], caption: "So cosy.\n.\n.\n.\n.\nAd", expect: [label_late]}
+  # Harder posts, written to break the check after posts 01 to 30 passed.
+  # The answer to post 40 was corrected later: ASCI does not accept a label only at the end of a post.
+  - {id: "31", brief: plain, ai: [], caption: "✨ Ad ✨ My reading corner tonight.", expect: []}
+  - {id: "32", brief: plain, ai: [], caption: "AD 🕯️ My reading corner tonight.", expect: []}
+  - {id: "33", brief: plain, ai: [], caption: "#PaidPartnership My reading corner tonight.", expect: []}
+  - {id: "34", brief: plain, ai: [], caption: "I've partnered with Nowhere Candles for a cosy evening.", expect: [label_not_accepted]}
+  - {id: "35", brief: plain, ai: [], caption: "This post is sponsored by Nowhere Candles. So cosy.", expect: []}
+  - {id: "36", brief: plain, ai: [], caption: "This post is not sponsored by Nowhere Candles. So cosy.", expect: [label_denied, label_missing]}
+  - {id: "37", brief: plain, ai: [], caption: "Employee of the month: my cat, next to a candle.", expect: [label_missing]}
+  - {id: "38", brief: plain, ai: [], caption: "#cosy#ad#candles my reading corner tonight", expect: [label_buried]}
+  - {id: "39", brief: plain, ai: [], caption: "Includes paid promotion. My reading corner tonight.", expect: []}
+  - {id: "40", brief: plain, ai: [], caption: "My reading corner tonight (ad)", expect: [label_late]}
+  - {id: "41", brief: plain, ai: [], caption: "Ad - no, really, this is not a joke. My reading corner.", expect: []}
+  - {id: "42", brief: plain, ai: [], caption: "My reading corner tonight. #admire #adorable", expect: [label_missing]}
+  - {id: "43", brief: plain, ai: [], caption: "They sent me this candle for free! So cosy.", expect: [label_missing]}
+  - {id: "44", brief: plain, ai: [virtual_person, exaggerated_result], caption: "Ad | Meet Mira, our digital host.", expect: [ai_not_allowed, ai_label_missing]}
+  - {id: "45", brief: plain, ai: [product_not_made_yet], caption: "Ad | Coming soon. Made with AI, made with love.", expect: []}

@@ -15,11 +15,12 @@ requires = ["setuptools>=70"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["contracts", "models", "playbook", "evals", "data", "agent", "app"]
+packages = ["contracts", "models", "playbook", "evals", "data", "agent", "app", "postcheck"]
 
 [tool.setuptools.package-data]
 contracts = ["*.yaml"]
 playbook = ["*.yaml"]
+postcheck = ["rules/*.yaml"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
