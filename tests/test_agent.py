@@ -24,9 +24,9 @@ class Model:
         self.sentence, self.drafts, self.reads = sentence, [], 0
 
     def ask(self, system, user):
-        if user.startswith("Question: "):
+        if "\nQuestion: " in user:
             self.reads += 1
-            question = user.split("\n")[0].removeprefix("Question: ")
+            question = user.rsplit("\nQuestion: ", 1)[1].split("\n")[0]
             answer = self.answers[next(t for t, s in load_terms().items() if s["question"] == question)]
             return json.dumps({k: answer.get(k) for k in ("status", "quote", "facts")})
         self.drafts.append(user)
