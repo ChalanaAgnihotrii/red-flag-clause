@@ -1,0 +1,105 @@
+{
+  "id": "T11",
+  "title": "Regional film promotion",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Simulated Studios may reuse the reels anywhere and at any time in the future, with no expiry.",
+      "span": [
+        252,
+        345
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": true,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Simulated Studios may reuse the reels anywhere and at any time in the future, with no expiry.",
+      "span": [
+        252,
+        345
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Title in the two finished reels passes to Simulated Studios.",
+      "span": [
+        433,
+        493
+      ],
+      "facts": {
+        "everything": false
+      }
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "If the release is postponed or for any other reason of its own, Simulated Studios may withdraw without paying.",
+      "span": [
+        498,
+        608
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "INR 35,000 will be credited within ten days of both reels going live.",
+      "span": [
+        178,
+        247
+      ],
+      "facts": {
+        "days": 10
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "red",
+      "quote": "This covers trailers, television spots and online adverts, at no further cost.",
+      "span": [
+        350,
+        428
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "a09d352b7b39a20069bbcfd0f658433ea466480a07c9e8cbec0976cf43f67aac"
+}

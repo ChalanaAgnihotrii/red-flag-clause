@@ -127,7 +127,7 @@ def test_reviews_need_the_key_but_samples_do_not(tmp_path, key):
         headers = {} if key is None else {"X-API-Key": key}
         assert client.post("/reviews", json=NEW, headers=headers).status_code == 401
         assert client.get("/reviews/any", headers=headers).status_code == 401
-        assert client.get("/health").status_code == 200 and len(client.get("/samples").json()) == 15
+        assert client.get("/health").status_code == 200 and len(client.get("/samples").json()) == 30
 
 
 @pytest.mark.parametrize("change", [{"brand": ""}, {"brand": "x" * 81}, {"creator": "A\nB"}, {"contract": "my own text"}])

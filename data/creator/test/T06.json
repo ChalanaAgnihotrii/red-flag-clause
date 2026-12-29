@@ -1,0 +1,101 @@
+{
+  "id": "T06",
+  "title": "Audiobook narration",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Spurious Stories may publish the recording in audio form in all media and territories.",
+      "span": [
+        244,
+        330
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Narrator accepts liability without any ceiling for defamatory words added by her.",
+      "span": [
+        589,
+        674
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Spurious Stories pays INR 1,40,000 sixty days after approving the final files.",
+      "span": [
+        143,
+        221
+      ],
+      "facts": {
+        "days": 60
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Spurious Stories shall not build a synthetic version of the Narrator's voice without a signed rider that fixes the scope and the price.",
+      "span": [
+        356,
+        491
+      ],
+      "facts": {
+        "training": true,
+        "replica": true,
+        "separate_consent": true,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Two pick-up sessions are included, and more are charged by the hour.",
+      "span": [
+        506,
+        574
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": true
+      }
+    }
+  },
+  "sha256": "4412385f9a4b3e543259b27c195d78d63f5ba200c6d7c4297ed5a775a2c72e78"
+}

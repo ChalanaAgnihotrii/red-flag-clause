@@ -1,0 +1,14 @@
+title: Local shop, handwritten style
+missing: perpetual_rights=green ip_assignment=green termination_for_convenience=amber non_disparagement=green uncapped_liability=green paid_ads=amber ai_use=amber reshoots=amber
+---
+Deal with Make Believe Mobiles, Pune
+
+- 2 reels in January
+
+- <<fee_payment days=null rating=red>>15,000 when sales pick up<</>>
+
+- <<license_grant days=30 perpetual=no all_media=no rating=green>>shop can show reels on the TV in the store for a month<</>>
+
+- <<exclusivity scope=category days=0 rating=amber>>no other phone shop till January is over<</>>
+
+- <<expiration_date rating=green>>deal finishes 31 January 2027<</>>

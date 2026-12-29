@@ -1,0 +1,39 @@
+# Questions in a creator's own words, with the playbook note that should be found first.
+# They avoid the note's own words where possible, because that is how people ask.
+- {q: "the brand never said how long they can keep using my reel", id: usage-end-date}
+- {q: "can they put my face on a billboard if I only agreed to instagram", id: usage-channels}
+- {q: "they want to extend the campaign for another three months for free", id: usage-renewal}
+- {q: "my photos showed up on a different company's page", id: usage-partners}
+- {q: "what does in perpetuity mean", id: forever-perpetuity}
+- {q: "do they have to delete the posts once we are done", id: forever-old-posts}
+- {q: "they still have brochures with my picture on them", id: forever-print}
+- {q: "they say the copyright will belong to them", id: owner-licence}
+- {q: "brand is asking for all the clips I did not use", id: owner-raw-files}
+- {q: "am I allowed to put this shoot on my own website", id: owner-portfolio}
+- {q: "I can't work with any other makeup company", id: exclusive-category}
+- {q: "six months of no rivals after we finish, is that normal", id: exclusive-length}
+- {q: "I already have a deal with a competitor", id: exclusive-existing}
+- {q: "they dropped me and paid nothing", id: cancel-unpaid}
+- {q: "I want to quit but the contract only lets them quit", id: cancel-both}
+- {q: "shoot got called off the night before", id: cancel-shoot-day}
+- {q: "when does this agreement stop", id: end-date-missing}
+- {q: "it rolls over every year unless I email them", id: end-auto-renew}
+- {q: "they can trash me but I can't say anything about them", id: comments-one-sided}
+- {q: "can I tell my followers I did not like the product", id: comments-honest-review}
+- {q: "could I owe them more than I earned", id: liability-cap}
+- {q: "someone sued the brand and they want me to pay", id: liability-indemnity}
+- {q: "I tore a designer gown at the shoot", id: liability-damage}
+- {q: "they will pay when the marketing head is happy", id: pay-date}
+- {q: "can I ask for money upfront", id: pay-advance}
+- {q: "it has been two months and still no money", id: pay-late}
+- {q: "they only want to send me free clothes", id: pay-barter}
+- {q: "they put money behind my reel and I got nothing extra", id: ads-fee}
+- {q: "brand wants access to run promotions from my profile", id: ads-handle}
+- {q: "they edited my video so it sounds like I said something else", id: ads-edits}
+- {q: "can they feed my pictures to a machine learning model", id: ai-training}
+- {q: "they want to clone my voice", id: ai-replica}
+- {q: "they use an app to fix lighting and add subtitles", id: ai-editing}
+- {q: "there is no mention of artificial intelligence anywhere", id: ai-silent}
+- {q: "they keep asking me to redo it again and again", id: changes-limit}
+- {q: "after I filmed they came up with a totally new concept", id: changes-new-idea}
+- {q: "they have not replied to my draft for two weeks", id: changes-silence}

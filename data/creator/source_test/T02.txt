@@ -1,0 +1,14 @@
+title: Chat message deal
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber expiration_date=amber non_disparagement=green uncapped_liability=green paid_ads=amber ai_use=amber
+---
+Hi dear, confirming our chat.
+
+1 reel for Bogus Bakes, you keep the hamper.
+
+<<fee_payment days=5 rating=green>>7k by GPay within 5 days of posting.<</>>
+
+<<license_grant days=null perpetual=no all_media=no rating=red>>We will repost on our page also.<</>>
+
+<<reshoots rounds=1 unlimited=no paid=no rating=green>>One change max from our side, promise.<</>>
+
+Reply OK to confirm.

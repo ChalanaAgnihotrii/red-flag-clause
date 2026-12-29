@@ -1,0 +1,91 @@
+{
+  "id": "26",
+  "title": "Pageant sponsor with careful limits",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The sponsor may post up to five pictures of the gown on its Instagram page during the thirty days after the final.",
+      "span": [
+        269,
+        383
+      ],
+      "facts": {
+        "days": 30,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The sponsorship ends thirty days after the final.",
+      "span": [
+        481,
+        530
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The sponsor pays the designer INR 75,000 on the Contestant's behalf within seven days of signing.",
+      "span": [
+        157,
+        254
+      ],
+      "facts": {
+        "days": 7
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Software may be used only to crop the pictures or correct their colour.",
+      "span": [
+        400,
+        471
+      ],
+      "facts": {
+        "training": false,
+        "replica": false,
+        "separate_consent": false,
+        "editing_only": true,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "34a3275e2c594b0220ac8f6f57bc8a4a1865d781bd65c0c2a577c2a273e6aa0f"
+}

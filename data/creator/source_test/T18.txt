@@ -1,0 +1,16 @@
+title: Luxury watch deal with vague technology language
+missing: perpetual_rights=green ip_assignment=green exclusivity=green uncapped_liability=green paid_ads=amber reshoots=amber
+---
+ARTICLE 1. Fabled Timepieces retains the Personality for one gala and one portrait session.
+
+ARTICLE 2. <<fee_payment days=45 rating=amber>>AED 40,000 shall be remitted within forty-five days after the gala.<</>>
+
+ARTICLE 3. <<license_grant days=540 perpetual=no all_media=no rating=red>>Portraits may be exhibited in boutiques and on fabledtimepieces.example for eighteen months (540 days).<</>>
+
+ARTICLE 4. <<ai_use training=no replica=no separate_consent=no editing_only=no banned=no rating=amber>>Fabled Timepieces may apply emerging technologies, including AI, to the portraits as its business requires.<</>>
+
+ARTICLE 5. <<non_disparagement mutual=yes rating=green>>Neither Fabled Timepieces nor the Personality shall belittle the other before the press or public.<</>>
+
+ARTICLE 6. <<termination_for_convenience who=brand paid=no rating=red>>Fabled Timepieces may cancel at its sole discretion, and no compensation shall follow.<</>>
+
+ARTICLE 7. <<expiration_date rating=green>>These articles lapse eighteen months after the portrait session.<</>>

@@ -1,6 +1,6 @@
 # postcheck
 
-Checks a finished post before it goes live. Plain code reads the caption, so no model is needed and the same post always gets the same answer.
+Checks a finished post before it goes live. Plain code reads the caption, so the same post always gets the same answer. The words on a picture are read with OCR, and a vision model answers only yes or no questions from the brief.
 
 ```python
 from postcheck.caption import Brief, Post, check
@@ -19,6 +19,19 @@ for problem in check(post, brief):
 | Publishing date | Inside the brief's dates |
 | AI use | The creator says what AI was used, and the rules say if it needs a label or is not allowed |
 
+## Check the picture
+
+```python
+from models.client import HttpClient
+from postcheck.image import check_image, open_image, read_text
+
+picture = open_image(open("post.jpg", "rb").read())
+post = Post(media_label=read_text(picture), ai_uses=[])     # then check(post, brief) as above
+check_image(HttpClient(), picture, ["the candle", "a lit flame"])
+```
+
+Install the reader with `pip install -e ".[ocr]"`. The model must be able to see: `ollama pull qwen3.5:4b` includes that. It never judges who is in a picture or whether AI made it, and anything but a clear yes goes to a person.
+
 `fix` means the post breaks a rule or the brief. `check` means a person must decide.
 
 ## Rules
@@ -30,10 +43,11 @@ for problem in check(post, brief):
 
 **Limits**
 
-- It has not looked at the picture or video. It trusts what the creator says about the label on screen and the AI used.
+- It does not look at videos. It trusts what the creator says about the AI used.
+- Very small labels on a picture may be missed. The check then asks for a label, which is the safe mistake.
 - It treats the first 125 characters or three lines as visible before "more". That is our estimate, not an ASCI number.
 - It reads English labels only. ASCI also allows the language of the ad.
 - It does not judge product claims, or the extra rules for health and finance advice.
 - An empty result is not legal clearance.
 
-**Status:** working for captions in India. The image check, UAE rules and an API route are planned.
+**Status:** working for captions and pictures in India. Video, UAE rules and an API route are planned.

@@ -21,6 +21,10 @@ class Decision(Strict):
     ask_about: list[str] | None = Field(default=None, max_length=3)
 
 
+class Question(Strict):
+    question: str = Field(min_length=3, max_length=300)
+
+
 class Sample(BaseModel):
     id: str
     title: str

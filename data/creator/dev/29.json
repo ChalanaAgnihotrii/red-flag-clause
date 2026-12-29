@@ -1,0 +1,108 @@
+{
+  "id": "29",
+  "title": "Music video with stacked usage",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Conjectural Records may exploit the video by all means and in all formats for the full life of copyright and any renewal, without end.",
+      "span": [
+        248,
+        382
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": true,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Conjectural Records may exploit the video by all means and in all formats for the full life of copyright and any renewal, without end.",
+      "span": [
+        248,
+        382
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Dancer and Conjectural Records will each speak of the other only with respect.",
+      "span": [
+        559,
+        641
+      ],
+      "facts": {
+        "mutual": true
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Conjectural Records pays INR 50,000 within thirty days of the shoot.",
+      "span": [
+        175,
+        243
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Clips may be used to advertise the song or any product partner, with no more to pay.",
+      "span": [
+        387,
+        471
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Conjectural Records may create digital doubles of the Dancer for later videos.",
+      "span": [
+        476,
+        554
+      ],
+      "facts": {
+        "training": false,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "b51cd48aeece76b45fe20653f0ce4a9732e48e50fd515cd18e71ad523cc349c8"
+}

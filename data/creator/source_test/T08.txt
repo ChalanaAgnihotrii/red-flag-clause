@@ -1,0 +1,14 @@
+title: Fitness app with a rolling licence
+missing: ip_assignment=green exclusivity=green termination_for_convenience=amber expiration_date=amber non_disparagement=green uncapped_liability=green
+---
+PART I - SERVICES. The Trainer records twelve workout videos for Fauxfit.
+
+PART II - FEES. <<fee_payment days=30 rating=green>>Fauxfit pays INR 3,00,000 in three equal parts, each within 30 days of four videos being delivered.<</>>
+
+PART III - USE. <<license_grant days=730 perpetual=no all_media=no rating=red>>Fauxfit may stream the videos to its subscribers for twenty-four months (730 days).<</>> <<perpetual_rights rating=red>>The licence renews itself for further periods of the same length and the Trainer has no right to refuse renewal.<</>>
+
+PART IV - PROMOTION. <<paid_ads separate_fee=no days=730 rating=amber>>Short extracts may be placed in paid media throughout the licence, and the fees in Part II cover this.<</>>
+
+PART V - TOOLS. <<ai_use training=no replica=no separate_consent=no editing_only=yes banned=no rating=green>>Automated software may be used solely to add captions and balance the sound.<</>>
+
+PART VI - CORRECTIONS. <<reshoots rounds=null unlimited=yes paid=no rating=red>>The Trainer shall refilm any video at her own cost each time Fauxfit is dissatisfied.<</>>

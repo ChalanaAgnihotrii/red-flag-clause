@@ -1,12 +1,12 @@
 # Architecture
 
-**Status:** reading, rating and the second look are written and tested in code. The agent workflow is written and tested. The caption check is written and tested. OCR, playbook search, the image check and Salesforce are planned.
+**Status:** every part below is written and tested on one computer, except that the Salesforce part has not been deployed to an org yet.
 
 ## Reading a contract
 
-1. **Parse.** Text PDFs are read directly. Docling, with page numbers and OCR for scans, is planned.
+1. **Parse.** Text PDFs are read directly. Scanned pages are read with RapidOCR, which is small and needs no GPU. A scan with an unreadable line is refused, because a lost line could hide a dangerous clause.
 2. **Split.** Each numbered clause stays whole, with its heading and the definitions it relies on.
-3. **Shortlist.** For each key term, a trained search picks the 8 most likely sections. Terms without public labels use keyword search. Vector search is planned as a comparison.
+3. **Shortlist.** For each key term, a trained search picks the 8 most likely sections. Terms without public labels use keyword search.
 4. **Extract.** The model answers found, missing or unclear, with an exact quote.
 5. **Verify.** Code looks for the quote in the contract. No match means unclear, never found.
 6. **Second look.** A term reported missing is searched for again with different wording.
@@ -26,15 +26,15 @@
 
 ## Rating
 
-The playbook says what a creator should accept, question or refuse. The model extracts facts, such as "usage: perpetual", and plain code turns them into red, amber or green. The same facts always get the same rating. Retrieval supplies the matching rule, a plain explanation and a safer example clause.
+The playbook says what a creator should accept, question or refuse. The model extracts facts, such as "usage: perpetual", and plain code turns them into red, amber or green. The same facts always get the same rating. A creator can also ask the playbook a question. Vector search finds the right notes and the answer names them: see [decision 0005](decisions/0005-vector-search-for-the-playbook.md).
 
 ## Agent
 
-The LangGraph workflow reads, rates and drafts, then pauses for the creator to approve, ask for a redraft or stop. The agent has no tool for sending email or signing anything. Code picks the points and the exact wording, and the model writes only the friendly sentences around them: see [decision 0004](decisions/0004-the-drafter-never-sees-the-contract.md). Reviews are saved in SQLite for now. Postgres is planned for deployment.
+The LangGraph workflow reads, rates and drafts, then pauses for the creator to approve, ask for a redraft or stop. The agent has no tool for sending email or signing anything. Code picks the points and the exact wording, and the model writes only the friendly sentences around them: see [decision 0004](decisions/0004-the-drafter-never-sees-the-contract.md). Reviews are saved in SQLite, or in Postgres when `DATABASE_URL` is set.
 
 ## Post check
 
-Before a creator publishes, code checks the caption for the ad label, hashtags, mentions and dates. An image model checks only what must be seen. It will not guess who is in a picture or whether the picture was made with AI.
+Before a creator publishes, code checks the caption for the ad label, hashtags, mentions and dates. OCR reads the label on a picture, and a vision model checks only what the brief says must be seen. It will not guess who is in a picture or whether the picture was made with AI.
 
 ## Salesforce
 

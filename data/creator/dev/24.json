@@ -1,0 +1,100 @@
+{
+  "id": "24",
+  "title": "Perfume launch with AI consent done right",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Fictive Fragrances may use the images in magazines and on its website in the UAE for six (6) months.",
+      "span": [
+        239,
+        339
+      ],
+      "facts": {
+        "days": 180,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The contract ends six months after the shoot.",
+      "span": [
+        691,
+        736
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "AED 9,000 is payable within thirty days of the shoot.",
+      "span": [
+        174,
+        227
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Paid online advertisements during the six months are part of the fee.",
+      "span": [
+        551,
+        620
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 180
+      }
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Training a model on the images, or making a digital copy of the Model, needs a second contract signed by her with its own fee.",
+      "span": [
+        407,
+        533
+      ],
+      "facts": {
+        "training": true,
+        "replica": true,
+        "separate_consent": true,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "ea18592d07690fa1cf1e71b4020a0f8a0f1a409abed6b38011dc42f11a624e4b"
+}

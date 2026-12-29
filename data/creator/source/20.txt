@@ -1,0 +1,16 @@
+title: Festival campaign with named rivals
+missing: perpetual_rights=green ip_assignment=green termination_for_convenience=amber expiration_date=amber uncapped_liability=green ai_use=amber
+---
+A. Campaign. The Creator will post three stories for Mirage Sweets during Diwali.
+
+B. Fee. <<fee_payment days=45 rating=amber>>INR 30,000 is payable within forty-five days of the last story.<</>>
+
+C. Reuse. <<license_grant days=45 perpetual=no all_media=no rating=green>>Mirage Sweets may reshare the stories on Facebook and Instagram for forty-five days.<</>>
+
+D. Ads. <<paid_ads separate_fee=yes days=null rating=green>>Turning a story into an advertisement costs a further INR 8,000 per week.<</>>
+
+E. Rivals. <<exclusivity scope=named days=120 rating=amber>>For 120 days the Creator will not work with Sample Sweets or Test Treats.<</>>
+
+F. Corrections. <<reshoots rounds=1 unlimited=no paid=no rating=green>>One correction to each story is allowed.<</>>
+
+G. Good name. <<non_disparagement mutual=yes rating=green>>Both parties agree not to speak badly of each other in public.<</>>

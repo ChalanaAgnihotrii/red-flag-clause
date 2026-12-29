@@ -1,0 +1,56 @@
+{
+  "questions": 37,
+  "embedding": "nomic-embed-text",
+  "code": "cd37b6f",
+  "keyword": {
+    "first": 0.324,
+    "top_4": 0.595,
+    "mean_reciprocal_rank": 0.472,
+    "not_in_top_4": [
+      "they still have brochures with my picture on them",
+      "brand is asking for all the clips I did not use",
+      "am I allowed to put this shoot on my own website",
+      "I can't work with any other makeup company",
+      "they dropped me and paid nothing",
+      "I want to quit but the contract only lets them quit",
+      "when does this agreement stop",
+      "they can trash me but I can't say anything about them",
+      "can I tell my followers I did not like the product",
+      "someone sued the brand and they want me to pay",
+      "I tore a designer gown at the shoot",
+      "they will pay when the marketing head is happy",
+      "it has been two months and still no money",
+      "there is no mention of artificial intelligence anywhere",
+      "they keep asking me to redo it again and again"
+    ]
+  },
+  "vector": {
+    "first": 0.595,
+    "top_4": 0.811,
+    "mean_reciprocal_rank": 0.712,
+    "not_in_top_4": [
+      "can they put my face on a billboard if I only agreed to instagram",
+      "my photos showed up on a different company's page",
+      "brand is asking for all the clips I did not use",
+      "can I tell my followers I did not like the product",
+      "someone sued the brand and they want me to pay",
+      "they will pay when the marketing head is happy",
+      "it has been two months and still no money"
+    ]
+  },
+  "hybrid": {
+    "first": 0.514,
+    "top_4": 0.784,
+    "mean_reciprocal_rank": 0.643,
+    "not_in_top_4": [
+      "brand is asking for all the clips I did not use",
+      "I can't work with any other makeup company",
+      "they dropped me and paid nothing",
+      "can I tell my followers I did not like the product",
+      "someone sued the brand and they want me to pay",
+      "they will pay when the marketing head is happy",
+      "it has been two months and still no money",
+      "they keep asking me to redo it again and again"
+    ]
+  }
+}

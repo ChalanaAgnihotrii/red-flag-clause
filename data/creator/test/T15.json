@@ -1,0 +1,112 @@
+{
+  "id": "T15",
+  "title": "Hair colour campaign, two traps",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The film may run on television and YouTube in India for one year.",
+      "span": [
+        337,
+        402
+      ],
+      "facts": {
+        "days": 365,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Talent transfers the Campaign Materials to Fantasy Tints on creation.",
+      "span": [
+        407,
+        480
+      ],
+      "facts": {
+        "everything": true
+      }
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Talent may not appear for any hair product during that year.",
+      "span": [
+        582,
+        646
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 365
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Fantasy Tints pays INR 2,50,000 within thirty days of the film shoot.",
+      "span": [
+        263,
+        332
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Fantasy Tints may generate further shades on the Talent's features without calling her back.",
+      "span": [
+        485,
+        577
+      ],
+      "facts": {
+        "training": false,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "One further day may be called at a day rate of INR 75,000.",
+      "span": [
+        651,
+        709
+      ],
+      "facts": {
+        "rounds": 1,
+        "unlimited": false,
+        "paid": true
+      }
+    }
+  },
+  "sha256": "c3d0f0f570c1b970f6a92019b81e1e4bf9dcb24201cb4bf911300bdbf9f4eb8e"
+}

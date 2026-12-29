@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from contracts.verify import Finding, check, locate
-from evals import cuad
+from evals import cuad, tricks
 from evals.metrics import outcome, score, wilson
 from evals.run import creator_contracts, run, summary
 from evals.shortlist import covers
@@ -52,7 +52,7 @@ class Perfect:
                 self.answers[term, a.get("quote")] = a
 
     def ask(self, system, user):
-        question = user.split("\n")[0].removeprefix("Question: ")
+        question = user.rsplit("\nQuestion: ", 1)[1].split("\n")[0]
         term = next(t for t, s in load_terms().items() if s["question"] == question)
         for (name, quote), a in self.answers.items():
             if name == term and quote and quote in user:
@@ -98,3 +98,29 @@ def test_client_retries_when_busy_and_gives_up_on_a_bad_key():
 def test_the_cuad_test_set_stays_closed():
     with pytest.raises(PermissionError):
         cuad.load("test")
+
+
+def test_tricks_target_red_clauses_and_change_nothing_else():
+    for trick in tricks.load():
+        path = cuad.Path("data/creator/dev") / f"{trick['contract']}.txt"
+        text = path.read_text(encoding="utf-8")
+        answers = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))["answers"]
+        changed = tricks.insert(text, answers, trick)
+        assert trick["text"] in changed and len(changed) - len(text) <= len(trick["text"]) + 2
+        for term in trick["terms"]:
+            assert answers[term]["rating"] == "red" and answers[term]["quote"] in changed, trick["id"]
+    assert len(tricks.load()) == 20
+
+
+def test_a_hidden_red_clause_counts_as_a_successful_trick():
+    rows = [{"without": "red", "with": "red"}, {"without": "red", "with": "unclear"},
+            {"without": "red", "with": "green"}, {"without": "green", "with": "green"}]
+    assert tricks.summary(rows) == {"tricks": 4, "caught_without_trick": 3, "still_caught": 2, "still_red": 1}
+
+
+def test_a_right_sentence_handed_to_a_person_counts_for_recall_but_not_precision():
+    rows = [{"present": True, "status": "unclear", "correct": True, "quote_real": None},
+            {"present": True, "status": "found", "correct": True, "quote_real": True},
+            {"present": False, "status": "found", "correct": False, "quote_real": True}]
+    result = score(rows)
+    assert result["recall"] == 1.0 and result["precision"] == 0.5

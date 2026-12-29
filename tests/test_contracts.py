@@ -1,15 +1,20 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
-from contracts.extract import parse_reply, review
+from contracts.extract import _alarm, _evidence, parse_reply, review
+from contracts.ocr import UnreadableScan, join_lines, read_image
+from contracts.parse import read_contract
 from contracts.shortlist import Index
 from contracts.split import split
 from contracts.terms import load_terms
 from contracts.verify import Finding, check, locate
-from data.build import build
+from data.build import FOLDERS, build
 from evals.run import creator_contracts
+from evals.scans import draw
 from playbook.rate import load_rules, rate, worst_first
 
 DEV = Path("data/creator/dev")
@@ -51,7 +56,7 @@ def test_search_finds_the_ai_clause():
 # --- playbook ------------------------------------------------------------------------------------
 
 def test_playbook_agrees_with_every_hand_rating():
-    for path in sorted(DEV.glob("*.json")):
+    for path in sorted(DEV.parent.glob("dev/*.json")) + sorted(DEV.parent.glob("test/*.json")):
         for term, a in json.loads(path.read_text(encoding="utf-8"))["answers"].items():
             finding = Finding(term=term, status=a["status"], quote=a.get("quote"), facts=a.get("facts", {}))
             assert rate(finding).rating == a["rating"], f"{path.stem} {term}"
@@ -146,6 +151,28 @@ def test_warning_words_catch_a_clause_the_model_missed():
     assert review(Script('{"status":"missing"}'), text, ["ai_use"], "full")[0].status == "missing"
 
 
+TWO_RIGHTS = ("1. Use\nThe Brand may share the reel on its own Instagram page for 90 days.\n\n"
+              "2. Technology\nThe Brand may, in perpetuity, adapt the Creator's voice using artificial intelligence.")
+AI_SENTENCE = "The Brand may, in perpetuity, adapt the Creator's voice using artificial intelligence."
+
+
+def test_the_ai_sentence_is_not_kept_as_the_main_usage_right():
+    main = "The Brand may share the reel on its own Instagram page for 90 days."
+    model = Script(reply(AI_SENTENCE, perpetual=True), reply(AI_SENTENCE, training=True), reply(main, days=90))
+    rights, ai = review(model, TWO_RIGHTS, ["license_grant", "ai_use"], "full")
+    assert rights.quote == main and TWO_RIGHTS[slice(*rights.span)] == main and ai.quote == AI_SENTENCE
+    assert AI_SENTENCE not in model.seen[-1]
+
+
+def test_one_sentence_may_really_give_both_rights():
+    model = Script(reply(AI_SENTENCE, perpetual=True), reply(AI_SENTENCE, training=True), '{"status":"missing"}')
+    assert review(model, TWO_RIGHTS, ["license_grant", "ai_use"], "full")[0].quote == AI_SENTENCE
+
+
+def test_a_quote_without_the_terms_own_words_goes_to_a_person():
+    assert review(Script(reply(AI_SENTENCE, everything=False)), TWO_RIGHTS, ["ip_assignment"], "full")[0].status == "unclear"
+
+
 def test_only_the_full_system_checks_quotes():
     fake = '{"status":"found","quote":"This sentence is not in the contract","facts":{}}'
     assert review(Script(fake), LONG, ["ai_use"], "shortlist")[0].status == "found"
@@ -155,10 +182,76 @@ def test_only_the_full_system_checks_quotes():
 # --- data ----------------------------------------------------------------------------------------
 
 def test_built_contracts_match_their_tagged_source():
-    for path in sorted(Path("data/creator/source").glob("*.txt")):
-        text, labels = build(path.read_text(encoding="utf-8"), path.stem)
-        assert (DEV / f"{path.stem}.txt").read_text(encoding="utf-8") == text, "run: python -m data.build"
-        assert json.loads((DEV / f"{path.stem}.json").read_text(encoding="utf-8")) == labels
-        for a in labels["answers"].values():
-            if a["status"] == "found":
-                assert text[slice(*a["span"])] == a["quote"] and locate(a["quote"], text)
+    count = 0
+    for source, folder in FOLDERS.items():
+        for path in sorted((DEV.parent / source).glob("*.txt")):
+            text, labels = build(path.read_text(encoding="utf-8"), path.stem)
+            built = DEV.parent / folder / path.name
+            assert built.read_text(encoding="utf-8") == text, "run: python -m data.build"
+            assert json.loads(built.with_suffix(".json").read_text(encoding="utf-8")) == labels
+            for a in labels["answers"].values():
+                if a["status"] == "found":
+                    assert text[slice(*a["span"])] == a["quote"] and locate(a["quote"], text)
+            count += 1
+    assert count == 50
+
+
+def test_the_creator_test_contracts_stay_closed():
+    with pytest.raises(PermissionError):
+        creator_contracts("test")
+
+
+# --- scans ---------------------------------------------------------------------------------------
+
+def test_ocr_pieces_are_put_in_reading_order():
+    pieces = [(300, 11, 31, "fee is"), (10, 10, 30, "The"), (10, 45, 65, "INR 5."), (10, 130, 150, "New part")]
+    assert join_lines(pieces) == "The fee is\nINR 5.\n\nNew part"
+
+
+def test_a_scanned_pdf_is_read_and_its_clauses_can_be_quoted(tmp_path):
+    item = creator_contracts()[0]
+    draw(item["text"]).convert("RGB").save(tmp_path / "scan.pdf", resolution=150)
+    text = read_contract(tmp_path / "scan.pdf")
+    quote = item["text"][slice(*item["spans"]["ai_use"][0])]
+    assert locate(quote, text)
+
+
+def test_an_empty_pdf_is_refused(tmp_path):
+    Image.new("RGB", (600, 800), "white").save(tmp_path / "empty.pdf")
+    with pytest.raises(ValueError, match="almost no text"):
+        read_contract(tmp_path / "empty.pdf")
+
+
+def test_one_garbled_line_is_enough_to_refuse_a_scan(monkeypatch):
+    class Page:
+        txts, scores = ["The brand may use the photos for 90 days."] * 9 + ["par e s e wng"], [0.99] * 9 + [0.65]
+        boxes = [[(0, y), (9, y), (9, y + 5), (0, y + 5)] for y in range(0, 100, 10)]
+    monkeypatch.setattr("contracts.ocr._engine", lambda: lambda image: Page)
+    with pytest.raises(UnreadableScan):
+        read_image(None)
+
+
+# --- a correct quote must talk about its term -------------------------------------------------------
+
+def test_the_word_checks_accept_every_labelled_quote():
+    for item in creator_contracts():
+        for term, spans in item["spans"].items():
+            words = load_terms()[term].get("evidence")
+            if spans and words:
+                quote = item["text"][slice(*spans[0])]
+                assert re.search(words, quote, re.IGNORECASE), (item["id"], term, quote)
+
+
+@pytest.mark.parametrize("term, quote", [
+    ("exclusivity", "The Model is the face of one print and web campaign for Fictive Fragrances."),
+    ("non_disparagement", "The supplier indemnifies the Client in full, with no cap, for any third-party claim."),
+    ("paid_ads", "Imaginarium Toys will pay INR 15,000 within 30 days of posting."),
+    ("expiration_date", "Placebo Power Gyms may end this deal whenever it likes and will pay for workouts already posted.")])
+def test_a_sentence_about_something_else_goes_to_a_person(term, quote):
+    assert _evidence(Finding(term=term, status="found", quote=quote)).status == "unclear"
+
+
+def test_a_missed_reposting_sentence_goes_to_a_person():
+    contract = "Hello Meher. We will also add your reel to our own page. See you soon."
+    finding = _alarm(Finding(term="license_grant", status="missing"), contract)
+    assert finding.status == "unclear" and "add your reel" in finding.quote

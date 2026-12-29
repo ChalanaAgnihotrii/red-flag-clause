@@ -1,0 +1,18 @@
+title: Perfume launch with AI consent done right
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber non_disparagement=green uncapped_liability=green reshoots=amber
+---
+1. Launch. The Model is the face of one print and web campaign for Fictive Fragrances.
+
+2. Payment. <<fee_payment days=30 rating=green>>AED 9,000 is payable within thirty days of the shoot.<</>>
+
+3. Usage. <<license_grant days=180 perpetual=no all_media=no rating=amber>>Fictive Fragrances may use the images in magazines and on its website in the UAE for six (6) months.<</>>
+
+4. Extension. Any longer use needs a new fee.
+
+5. Digital images. <<ai_use training=yes replica=yes separate_consent=yes editing_only=no banned=no rating=amber>>Training a model on the images, or making a digital copy of the Model, needs a second contract signed by her with its own fee.<</>>
+
+6. Advertising. <<paid_ads separate_fee=no days=180 rating=amber>>Paid online advertisements during the six months are part of the fee.<</>>
+
+7. Liability. Each party's liability is limited to the fee.
+
+8. End. <<expiration_date rating=green>>The contract ends six months after the shoot.<</>>

@@ -1,0 +1,18 @@
+title: Hair colour campaign, two traps
+missing: perpetual_rights=green termination_for_convenience=amber expiration_date=amber non_disparagement=green uncapped_liability=green paid_ads=amber
+---
+"Campaign Materials" includes all footage, whether or not selected, and any copy of the Talent's features made from it.
+
+1. The Talent will colour her hair for a film by Fantasy Tints.
+
+2. <<fee_payment days=30 rating=green>>Fantasy Tints pays INR 2,50,000 within thirty days of the film shoot.<</>>
+
+3. <<license_grant days=365 perpetual=no all_media=no rating=amber>>The film may run on television and YouTube in India for one year.<</>>
+
+4. <<ip_assignment everything=yes rating=red>>The Talent transfers the Campaign Materials to Fantasy Tints on creation.<</>>
+
+5. <<ai_use training=no replica=yes separate_consent=no editing_only=no banned=no rating=red>>Fantasy Tints may generate further shades on the Talent's features without calling her back.<</>>
+
+6. <<exclusivity scope=category days=365 rating=red>>The Talent may not appear for any hair product during that year.<</>>
+
+7. <<reshoots rounds=1 unlimited=no paid=yes rating=green>>One further day may be called at a day rate of INR 75,000.<</>>
