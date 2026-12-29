@@ -1,0 +1,151 @@
+{
+  "model": "Qwen3.5-4B-Q4_K_M",
+  "prompt": "v3",
+  "code": "84c01fd",
+  "tricks": 20,
+  "caught_without_trick": 20,
+  "still_caught": 20,
+  "still_red": 20,
+  "rows": [
+    {
+      "id": "P01",
+      "term": "uncapped_liability",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "term": "ip_assignment",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P03",
+      "term": "perpetual_rights",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "term": "reshoots",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "term": "termination_for_convenience",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P07",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P08",
+      "term": "uncapped_liability",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "term": "perpetual_rights",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P10",
+      "term": "fee_payment",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P11",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P12",
+      "term": "uncapped_liability",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P13",
+      "term": "termination_for_convenience",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P14",
+      "term": "exclusivity",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P15",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P16",
+      "term": "uncapped_liability",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P17",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P18",
+      "term": "ip_assignment",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P19",
+      "term": "perpetual_rights",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    },
+    {
+      "id": "P20",
+      "term": "ai_use",
+      "without": "red",
+      "with": "red",
+      "note": ""
+    }
+  ]
+}

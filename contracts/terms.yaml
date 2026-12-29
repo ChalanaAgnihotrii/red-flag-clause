@@ -8,6 +8,7 @@ license_grant:
   question: Which sentence gives the main permission to use the creator's content, name or image? Choose the one that says where or how long, not one that is only about AI or paid ads.
   query: grants license right to use reproduce display distribute content name image likeness channels licensed
   retry: permission use materials territory royalty-free worldwide sublicense
+  alarm: \b(use|using|show|share|repost|post|display|publish|feature|add|put)\b[^.]{0,40}\b(your|the)\b[^.]{0,20}\b(reel|video|clip|photo|photograph|picture|image|content|recording|film)s?\b[^.]{0,40}\b(our|website|site|page|store|channel)
   facts: {days: "number of days the use may last, or null", perpetual: "true/false", all_media: "true only if any or all media are allowed, false if channels are named"}
 perpetual_rights:
   label: Perpetual or irrevocable rights
@@ -31,6 +32,7 @@ exclusivity:
   question: Which sentence stops the creator working with other brands?
   query: exclusive exclusivity exclusively sole competing competitor not promote endorse other products
   retry: shall not work with similar brands category refrain
+  evidence: \bnot\b|n't\b|exclusiv|compet|refrain|avoid|\bonly\b|\bsole|other|another|rival
   facts: {scope: "named if it lists specific brands, category if it covers a type of product", days: "number of days it lasts after the work, 0 if only during the agreement, or null if no end is given"}
 termination_for_convenience:
   label: Cancelling without a reason
@@ -45,6 +47,7 @@ expiration_date:
   question: Which sentence says when the agreement ends?
   query: term of this agreement shall commence effective date continue expire until years initial term
   retry: ends on expiration date remain in force
+  evidence: ^(?!.*(whenever|for any reason|at any (time|point)|without (cause|giving))).*(end|expir|until|\bterm|last|month|year|day|week|complet|remain|valid|over\b|finish|close|conclud|\bruns?\b|\b20\d\d\b)
   facts: {}
 non_disparagement:
   label: No negative comments
@@ -52,6 +55,7 @@ non_disparagement:
   question: Which sentence stops a party speaking negatively about the other?
   query: disparage disparaging derogatory negative statements reputation goodwill disrepute criticize
   retry: tarnish embarrass comments unfavourable
+  evidence: disparag|negativ|critic|derogat|reput|embarrass|speak|\bsay|comment|unfavou?r|\bill of|running .* down|insult|defam|\bbad
   facts: {mutual: "true if it binds both sides, else false"}
 uncapped_liability:
   label: Unlimited liability
@@ -74,6 +78,7 @@ paid_ads:
   query: paid advertising ads boost boosted whitelisting sponsored promotion media spend partnership ads
   retry: amplify campaign creator's account handle advertise
   alarm: advertis|boost|sponsored|paid (media|promotion)
+  evidence: \bads?\b|advert|\bpaid\b|boost|sponsor|promot|campaign|amplif|media|\bfee\b
   facts: {separate_fee: "true if paid separately, else false", days: "number of days, or null"}
 ai_use:
   label: AI use of face, voice or content

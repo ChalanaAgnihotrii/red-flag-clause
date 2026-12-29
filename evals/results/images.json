@@ -1,5 +1,5 @@
 {
-  "code": "488de68",
+  "code": "84c01fd",
   "labels": {
     "letters 3% of the height": {
       "pictures": 40,
@@ -19,5 +19,14 @@
       "right": 40,
       "mistakes": []
     }
+  },
+  "looks": {
+    "model": "qwen-vl",
+    "questions": 22,
+    "right": 22,
+    "unsure": 0,
+    "said_yes_but_not_there": 0,
+    "mistakes": [],
+    "seconds_each": 2
   }
 }

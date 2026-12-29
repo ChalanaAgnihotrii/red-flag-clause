@@ -1,10 +1,11 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from contracts.extract import parse_reply, review
+from contracts.extract import _alarm, _evidence, parse_reply, review
 from contracts.ocr import UnreadableScan, join_lines, read_image
 from contracts.parse import read_contract
 from contracts.shortlist import Index
@@ -228,3 +229,29 @@ def test_one_garbled_line_is_enough_to_refuse_a_scan(monkeypatch):
     monkeypatch.setattr("contracts.ocr._engine", lambda: lambda image: Page)
     with pytest.raises(UnreadableScan):
         read_image(None)
+
+
+# --- a correct quote must talk about its term -------------------------------------------------------
+
+def test_the_word_checks_accept_every_labelled_quote():
+    for item in creator_contracts():
+        for term, spans in item["spans"].items():
+            words = load_terms()[term].get("evidence")
+            if spans and words:
+                quote = item["text"][slice(*spans[0])]
+                assert re.search(words, quote, re.IGNORECASE), (item["id"], term, quote)
+
+
+@pytest.mark.parametrize("term, quote", [
+    ("exclusivity", "The Model is the face of one print and web campaign for Fictive Fragrances."),
+    ("non_disparagement", "The supplier indemnifies the Client in full, with no cap, for any third-party claim."),
+    ("paid_ads", "Imaginarium Toys will pay INR 15,000 within 30 days of posting."),
+    ("expiration_date", "Placebo Power Gyms may end this deal whenever it likes and will pay for workouts already posted.")])
+def test_a_sentence_about_something_else_goes_to_a_person(term, quote):
+    assert _evidence(Finding(term=term, status="found", quote=quote)).status == "unclear"
+
+
+def test_a_missed_reposting_sentence_goes_to_a_person():
+    contract = "Hello Meher. We will also add your reel to our own page. See you soon."
+    finding = _alarm(Finding(term="license_grant", status="missing"), contract)
+    assert finding.status == "unclear" and "add your reel" in finding.quote
