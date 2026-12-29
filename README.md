@@ -2,7 +2,7 @@
 
 **An AI agent that reads a brand's contract and shows creators the sentences that could cost them.**
 
-> **Status: in development.** The contract reader, playbook and review agent work and are tested. A small model has a first development score. The final test has not been run, and there is no release. Everything marked *planned* is a design, not a finished feature.
+> **Status: in development.** The parts of release 1 are built and tested on one computer. The Salesforce part has not been deployed to an org, nothing is hosted, and there is no release yet. Everything marked *planned* is a design, not a finished feature.
 
 ## Why "red-flag-clause"
 
@@ -15,7 +15,7 @@ ClauseAI is designed to give a first review: what you are agreeing to, what look
 | Idea | How it works | Status |
 |---|---|---|
 | Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Quote check working |
-| It notices what is missing | No payment date or no usage end date is reported as a risk | Working; first development score |
+| It notices what is missing | No payment date or no usage end date is reported as a risk | Working, tested on 20 unread contracts |
 | Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Playbook working |
 | A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal, web API and Docker |
 | It knows when to hand over | A trained model sends doubtful findings to a person | Planned, release 2 |
@@ -57,7 +57,7 @@ Everything here is in use now, except where it says planned.
 
 ## How it will be measured
 
-Missing a dangerous clause costs more than a false alarm, so recall on risky terms is the headline number. Clause finding will be tested on 102 contracts from [CUAD](https://huggingface.co/datasets/theatticusproject/cuad), a public dataset labelled by legal experts, and on invented creator contracts. See [docs/evaluation.md](docs/evaluation.md).
+Missing a dangerous clause costs more than a false alarm, so recall on risky terms is the headline number. Clause finding is tested on invented creator contracts, and will be tested on 102 contracts from [CUAD](https://huggingface.co/datasets/theatticusproject/cuad), a public dataset labelled by legal experts. See [docs/evaluation.md](docs/evaluation.md).
 
 **First result: finding the right section.** Before a model can judge a clause, the search has to put it in front of the model. On 100 contracts not used for training:
 
@@ -69,7 +69,7 @@ Missing a dangerous clause costs more than a false alarm, so recall on risky ter
 
 This is a search result, not the accuracy of the agent.
 
-**First model score, for development only.** Qwen3.5-4B, running without a GPU, found and quoted 29 of 37 clauses (78%) in five invented contracts it had not been tuned on. It showed 1 of 13 red clauses as less serious than it is. The sample is small and this is not the final test. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
+**Final test on 20 invented contracts that no model had read.** Qwen3.5-4B, a small model running without a GPU, found and quoted 94% of the clauses (97 of 103, 95% interval 87.9% to 97.3%) and rated 86% of the 240 checks correctly. It showed 3 of 30 red clauses as less serious than they are, so a person must still read the contract. The contracts are short and were written by the same author as the code. No model has been scored on CUAD yet. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
 
 ## Try it
 

@@ -20,12 +20,12 @@ Dates are targets. A box is ticked only when the work is in this repository.
 - [x] Image check for finished posts
 - [x] Salesforce objects, approval screen, reminder flow and Agentforce action, not deployed to an org yet
 - [x] Demo page with highlighted clauses, not published yet
+- [x] Trick-contract tests
+- [x] Sealed test on 20 invented contracts, with error analysis
 
 ## Release 1, planned January 2027
-- [ ] 9B model score on CUAD: one prompt, shortlist and full system
+- [ ] 9B model score on the 102 CUAD test contracts: one prompt, shortlist and full system
 - [ ] Hosting for the API
-- [ ] Trick-contract tests
-- [ ] Held-out evaluation with error analysis
 - [ ] Salesforce tested in a real org
 - [ ] Demo page published
 
