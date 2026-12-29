@@ -52,6 +52,19 @@ Qwen3.5-4B, compressed to 4 bits (Q4_K_M), read the invented creator contracts o
 
 Full rows: `evals/results/creator_dev*`
 
+## Result 3: caption check, for development only
+
+The check was first run on 30 invented posts, then on 15 harder ones written to break it.
+
+| | Posts fully right on the first run | After fixes |
+|---|---|---|
+| Posts 1 to 30 | 30 of 30 | 30 of 30 |
+| Posts 31 to 45 | 9 of 15 | 15 of 15 |
+
+**Limits:** the same author wrote the posts, the answers and the code, so the final column only shows that known mistakes are fixed. The first run on the harder posts is the more honest number. Its count uses the corrected answer to post 40, which was changed after rereading ASCI's rule about labels at the end of a post. The 30 test posts still have to be written, ideally by someone else.
+
+To repeat it: `python -m evals.posts`
+
 ## Tests
 
 | Test | Size | Main metrics |
