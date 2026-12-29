@@ -91,7 +91,8 @@ def test_an_answer_needs_a_source_that_was_shown(guide):
     assert good.answer == "Ask for half." and good.sources[0].clause
     for bad in ({"answer": "Ask for half.", "sources": []}, {"answer": "x", "sources": ["made-up"]},
                 {"answer": "x", "sources": ["pay-advance", "made-up"]}, {"answer": "", "sources": []},
-                {"answer": "It is safe to sign.", "sources": ["pay-advance"]}, {"sources": ["pay-advance"]}):
+                {"answer": "It is safe to sign.", "sources": ["pay-advance"]}, {"sources": ["pay-advance"]},
+                {"answer": "The contract does not permit this.", "sources": ["pay-advance"]}):
         assert answer(**bad).answer == NOT_COVERED
     assert ask(Says("no idea"), guide, "Asking for an advance").answer == NOT_COVERED
 

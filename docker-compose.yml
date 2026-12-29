@@ -19,7 +19,7 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:local-only@db:5432/clauseai
       API_KEY: ${API_KEY:?Set API_KEY to a random value of at least 16 characters}
-      MODEL_URL: ${MODEL_URL:-http://host.docker.internal:11434/v1}
+      MODEL_URL: ${DOCKER_MODEL_URL:-http://host.docker.internal:11434/v1}  # "localhost" would mean the container itself
       MODEL_NAME: ${MODEL_NAME:-qwen3.5:4b}
       MODEL_EXTRA: ${MODEL_EXTRA:-{"reasoning_effort":"none"}}
       EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
