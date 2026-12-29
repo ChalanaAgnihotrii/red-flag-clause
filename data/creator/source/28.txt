@@ -1,0 +1,14 @@
+title: Kids' toy review by a parent creator
+missing: perpetual_rights=green ip_assignment=green exclusivity=green expiration_date=amber non_disparagement=green uncapped_liability=green paid_ads=amber ai_use=amber
+---
+1. The Creator, a parent, will film an honest review of a toy from Imaginarium Toys. No child will appear in the video.
+
+2. <<fee_payment days=30 rating=green>>Imaginarium Toys will pay INR 15,000 within 30 days of posting.<</>>
+
+3. <<license_grant days=90 perpetual=no all_media=no rating=green>>Imaginarium Toys may embed the video on its product page for three months.<</>>
+
+4. The opinion given is the Creator's own and Imaginarium Toys will not ask for it to be changed.
+
+5. <<reshoots rounds=0 unlimited=no paid=no rating=green>>No reshoots will be requested, except to correct a wrong fact at Imaginarium Toys' cost.<</>>
+
+6. <<termination_for_convenience who=both paid=yes rating=green>>Either party may cancel before filming without a reason, and any costs already spent are refunded to the Creator.<</>>

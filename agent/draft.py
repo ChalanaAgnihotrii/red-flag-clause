@@ -106,7 +106,8 @@ def write(client: ModelClient, brand: str, creator: str, points: list[dict],
     user = f"Terms:\n{listed}"
     if feedback:
         user += f"\n\nThe creator read the last draft and asks for this change in style: {feedback}"
-    allowed, why = listed + feedback, None
+    # Numbers may come only from the request. A limit in "why", such as "more than 60 days", is ours, not the brand's.
+    allowed, why = " ".join(p["ask"] for p in points) + feedback, None
     for _ in range(2):
         parts = _parse(client.ask(SYSTEM, user + (f"\n\nYour last answer was rejected. {why}" if why else "")))
         why = problem(parts, terms, allowed)

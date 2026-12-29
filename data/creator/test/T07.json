@@ -1,0 +1,90 @@
+{
+  "id": "T07",
+  "title": "Cafe launch evening",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "We would like to reshare your stories for one week.",
+      "span": [
+        257,
+        308
+      ],
+      "facts": {
+        "days": 7,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Please avoid posting about Cafe Placebo or Cafe Mirage in the same week.",
+      "span": [
+        310,
+        382
+      ],
+      "facts": {
+        "scope": "named",
+        "days": 7
+      }
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "If something goes wrong on the night, please tell us privately and do not complain online.",
+      "span": [
+        384,
+        474
+      ],
+      "facts": {
+        "mutual": false
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "We will pay INR 12,000 two days after the event.",
+      "span": [
+        207,
+        255
+      ],
+      "facts": {
+        "days": 2
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "27cb773d2a75849825c6a76b69ceef4012dec0eab841735b9d7f9447ba39254c"
+}

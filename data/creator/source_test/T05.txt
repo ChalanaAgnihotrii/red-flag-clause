@@ -1,0 +1,16 @@
+title: Eyewear contract with a one-way street
+missing: license_grant=amber perpetual_rights=green uncapped_liability=green paid_ads=amber ai_use=amber reshoots=amber
+---
+Clause 1. The Ambassador represents Dubious Eyewear for the calendar year 2027.
+
+Clause 2. <<fee_payment days=null rating=red>>An annual fee of INR 6,00,000 shall be released in instalments as and when funds are approved by the finance committee.<</>>
+
+Clause 3. <<ip_assignment everything=yes rating=red>>All content made in the year, whether published, unpublished or in draft, shall vest absolutely in Dubious Eyewear.<</>>
+
+Clause 4. <<exclusivity scope=category days=365 rating=red>>For the year, and for twelve months (365 days) thereafter, the Ambassador shall refuse any engagement with optical or sunglass sellers.<</>>
+
+Clause 5. <<termination_for_convenience who=brand paid=no rating=red>>Dubious Eyewear reserves the right to discontinue this arrangement at will, whereupon all unpaid instalments are forfeited.<</>>
+
+Clause 6. <<non_disparagement mutual=no rating=amber>>The Ambassador shall not say or imply anything that casts Dubious Eyewear in a poor light.<</>>
+
+Clause 7. <<expiration_date rating=green>>The arrangement closes on 31 December 2027.<</>>

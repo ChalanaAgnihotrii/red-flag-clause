@@ -1,0 +1,90 @@
+{
+  "id": "16",
+  "title": "Runway show with a photo buyout",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Show photographs may be used by the organiser on its website and press kit.",
+      "span": [
+        260,
+        335
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Copyright in the show photographs belongs to the organiser.",
+      "span": [
+        336,
+        395
+      ],
+      "facts": {
+        "everything": false
+      }
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The organiser may cancel the booking for any reason up to 48 hours before the first show, and will then pay half the fee.",
+      "span": [
+        477,
+        598
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Model is paid INR 45,000 twenty-one days after the second show.",
+      "span": [
+        175,
+        242
+      ],
+      "facts": {
+        "days": 21
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "dc524ed8d3eff0a02013791c73aa3401bdd71b6959665cf61fd6beafa2f3d0f8"
+}

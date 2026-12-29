@@ -1,0 +1,105 @@
+{
+  "id": "19",
+  "title": "Everything signed away in one paragraph",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "I give Unreal Estate Developers permission to use my picture, name and voice in every medium, everywhere, for all time.",
+      "span": [
+        173,
+        292
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": true,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "I give Unreal Estate Developers permission to use my picture, name and voice in every medium, everywhere, for all time.",
+      "span": [
+        173,
+        292
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "All negatives, files, outtakes and rights in them are the company's sole property.",
+      "span": [
+        293,
+        375
+      ],
+      "facts": {
+        "everything": true
+      }
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "I will compensate the company for any loss of any amount connected with my picture.",
+      "span": [
+        513,
+        596
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "I have received INR 5,000 in cash today as full payment.",
+      "span": [
+        455,
+        511
+      ],
+      "facts": {
+        "days": 0
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The company may alter my picture or produce new pictures of me with software.",
+      "span": [
+        376,
+        453
+      ],
+      "facts": {
+        "training": false,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "2122d4bbfd4584d46b4d9e1fb593b9a54d721733864b35ce229a5c953a7e334b"
+}

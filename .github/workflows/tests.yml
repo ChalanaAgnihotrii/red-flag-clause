@@ -7,6 +7,16 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,3 +24,29 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest -q
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t clauseai .
+      - name: The container starts and answers
+        run: |
+          docker run -d --name api -p 8080:8080 -e API_KEY=ci-only-key-0123456789 -e DATA_FOLDER=/tmp -e MODEL_URL=http://localhost:1/v1 -e MODEL_NAME=none clauseai
+          for i in $(seq 20); do curl -sf localhost:8080/samples && exit 0; sleep 1; done
+          docker logs api; exit 1
+  salesforce:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: salesforce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Check the Apex code and the objects it uses
+        run: |
+          mvn -q -B -f check/pom.xml dependency:copy-dependencies -DoutputDirectory=lib
+          java -cp 'check/lib/*' io.github.apexdevtools.apexls.CheckForIssues -n -d warnings

@@ -17,11 +17,11 @@ class Finding(BaseModel):
 
 
 def locate(quote: str, contract: str) -> tuple[int, int] | None:
-    """Find the quote even if line breaks, capitals or curly quotes differ."""
+    """Find the quote even if spaces, line breaks, capitals or curly quotes differ."""
     words = quote.translate(CURLY).split()
-    if len(words) < 4:  # too short to prove anything
+    if len(words) < 3:  # too short to prove anything
         return None
-    pattern = r"\s+".join(re.escape(word) for word in words)
+    pattern = r"\s*".join(re.escape(word) for word in words)
     match = re.search(pattern, contract.translate(CURLY), re.IGNORECASE)
     return match.span() if match else None
 

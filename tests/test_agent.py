@@ -24,9 +24,9 @@ class Model:
         self.sentence, self.drafts, self.reads = sentence, [], 0
 
     def ask(self, system, user):
-        if user.startswith("Question: "):
+        if "\nQuestion: " in user:
             self.reads += 1
-            question = user.split("\n")[0].removeprefix("Question: ")
+            question = user.rsplit("\nQuestion: ", 1)[1].split("\n")[0]
             answer = self.answers[next(t for t, s in load_terms().items() if s["question"] == question)]
             return json.dumps({k: answer.get(k) for k in ("status", "quote", "facts")})
         self.drafts.append(user)
@@ -143,3 +143,11 @@ def test_every_request_in_the_playbook_has_suggested_wording():
     for term, book in load_rules().items():
         for rule in [book["missing"], *book["rules"]]:
             assert rule["rating"] != "red" or rule.get("ask"), f"{term}: a red rating needs a request"
+
+
+def test_our_own_limit_is_not_presented_as_the_brands_number(tmp_path):
+    # "You wait more than 60 days" is a playbook limit. The contract may say 75.
+    point = {"term": "fee_payment", "why": "You wait more than 60 days.", "ask": "Ask for 30 days.", "quote": "in 75 days"}
+    good, bad = Model("01", "Please pay in 30 days."), Model("01", "Please pay in 30 days instead of 60.")
+    assert write(good, "B", "C", [point])[1] == ""
+    assert "Do not add numbers" in write(bad, "B", "C", [point])[1]

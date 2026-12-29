@@ -1,0 +1,91 @@
+{
+  "id": "T09",
+  "title": "Jewellery lookbook, short form",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "lookbook and brand website, 6 months.",
+      "span": [
+        177,
+        214
+      ],
+      "facts": {
+        "days": 180,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "brand can cancel for any reason; full fee is due if it does so within 24 hours of the shoot.",
+      "span": [
+        338,
+        430
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "INR 40,000, paid in 15 days.",
+      "span": [
+        142,
+        170
+      ],
+      "facts": {
+        "days": 15
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "green",
+      "quote": "extra INR 20,000 a month.",
+      "span": [
+        267,
+        292
+      ],
+      "facts": {
+        "separate_fee": true,
+        "days": null
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "7a6b429096c88736fa4a647ba4434363de1a319a83498fd4c36ffcc3cc1600f6"
+}

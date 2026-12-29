@@ -1,0 +1,116 @@
+{
+  "id": "17",
+  "title": "Skincare retainer with a slow payer",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "MBB may keep the reels on its Instagram grid for a year after each one is posted.",
+      "span": [
+        283,
+        364
+      ],
+      "facts": {
+        "days": 365,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "During the retainer and for thirty days after it, the Creator will not appear for another skincare label.",
+      "span": [
+        469,
+        574
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 30
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either side may stop the retainer with thirty days' notice for any reason, and finished reels are paid in full.",
+      "span": [
+        632,
+        743
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "If nobody stops it, the retainer finishes on 31 August 2027.",
+      "span": [
+        745,
+        805
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Invoices are settled ninety days after the month in which they are received.",
+      "span": [
+        184,
+        260
+      ],
+      "facts": {
+        "days": 90
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "MBB may put advertising money behind any reel for ninety days, and no extra sum is due.",
+      "span": [
+        366,
+        453
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 90
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "MBB may ask for changes twice per reel.",
+      "span": [
+        583,
+        622
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "7fc7f0c930a99f4be872d1cc7410005d97110ddec7e865be9dd178a9409c7706"
+}

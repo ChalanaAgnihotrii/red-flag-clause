@@ -1,9 +1,14 @@
+import base64
+import io
 from datetime import date
 
 import pytest
+from PIL import Image
 
+from evals.images import write_on
 from evals.posts import load, score
 from postcheck.caption import AI_LABEL, Brief, Post, check, load_rules
+from postcheck.image import check_image, open_image, read_text
 
 PLAIN = Brief(brand="Nowhere Candles")
 
@@ -73,3 +78,50 @@ def test_odd_captions_are_checked_quickly(caption):
     started = time.time()
     codes(caption)
     assert time.time() - started < 1
+
+
+# --- the picture ---------------------------------------------------------------------------------
+
+class Eyes:
+    """Stands in for the vision model."""
+    def __init__(self, reply):
+        self.reply, self.asked = reply, []
+
+    def look(self, system, user, image_url):
+        self.asked.append((user, image_url))
+        return self.reply
+
+
+def test_the_ad_label_is_read_from_the_picture():
+    photo = Image.new("RGB", (900, 900), "steelblue")
+    for text, missing in (("Sponsored", False), ("New drop", True), ("", True)):
+        seen = read_text(write_on(photo, text, 0.06))
+        assert ("label_missing" in codes(media_label=seen)) is missing, text
+
+
+@pytest.mark.parametrize("reply, code", [('{"answer": "yes"}', None), ("no", "not_visible"), ('{"answer": "no"}', "not_visible"),
+                                         ("It might be there", "image_unsure"), ('{"answer": ["yes"]}', "image_unsure")])
+def test_only_a_clear_yes_passes_and_the_rest_goes_to_a_person(reply, code):
+    problems = check_image(Eyes(reply), Image.new("RGB", (50, 50)), ["a red bottle"])
+    assert [(p.code, p.level) for p in problems] == ([(code, "check")] if code else [])
+
+
+def test_questions_about_people_or_ai_are_never_asked():
+    eyes = Eyes('{"answer": "yes"}')
+    problems = check_image(eyes, Image.new("RGB", (50, 50)), ["who is the model", "signs that it was made with AI"])
+    assert [p.code for p in problems] == ["not_checked"] * 2 and not eyes.asked
+
+
+def test_camera_details_and_location_are_not_sent():
+    photo, out = Image.new("RGB", (50, 50)), io.BytesIO()
+    details = photo.getexif()
+    details[0x010F] = "SecretCamera"
+    photo.save(out, "JPEG", exif=details)
+    eyes = Eyes("yes")
+    check_image(eyes, open_image(out.getvalue()), ["a cup"])
+    assert b"SecretCamera" not in base64.b64decode(eyes.asked[0][1].split(",")[1])
+
+
+def test_files_that_are_not_pictures_are_refused():
+    with pytest.raises((ValueError, OSError)):
+        open_image(b"not a picture")

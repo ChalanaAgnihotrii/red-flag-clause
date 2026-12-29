@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Contract review" icon-name="standard:contract">
+        <div class="slds-var-p-horizontal_medium">
+            <p class="slds-text-body_small">This points out risks. It is not legal advice, and nothing is sent for you.</p>
+            <p if:true={error} class="slds-text-color_error error" role="alert">{error}</p>
+            <lightning-spinner if:true={busy} alternative-text="Loading" size="small"></lightning-spinner>
+
+            <lightning-button if:true={isNew} class="start" label="Start review" variant="brand" onclick={handleStart} disabled={busy}></lightning-button>
+            <p if:true={isWorking} class="slds-var-m-vertical_small working">
+                The contract is being read. This can take a few minutes.
+                <lightning-button class="refresh" label="Refresh" onclick={handleRefresh} disabled={busy}></lightning-button>
+            </p>
+            <p if:true={isFailed} class="slds-var-m-vertical_small">
+                The review stopped because of a problem.
+                <lightning-button class="retry" label="Try again" onclick={handleRetry} disabled={busy}></lightning-button>
+            </p>
+            <p if:true={isStopped} class="slds-var-m-vertical_small">You stopped this review. Nothing was saved.</p>
+            <p if:true={isSaved} class="slds-var-m-vertical_small saved">Approved and saved. Copy the reply and send it yourself.</p>
+
+            <template if:true={hasRisks}>
+                <h3 class="slds-text-heading_small slds-var-m-top_medium">What the contract says</h3>
+                <ul class="slds-has-dividers_around-space">
+                    <template for:each={risks} for:item="risk">
+                        <li key={risk.term} class="slds-item risk">
+                            <lightning-badge label={risk.rating} class={risk.badge}></lightning-badge>
+                            <strong class="slds-var-m-left_x-small">{risk.label}</strong>
+                            <p>{risk.why}</p>
+                            <blockquote if:true={risk.quote}>{risk.quote}</blockquote>
+                            <p if:true={risk.ask}>Suggestion: {risk.ask}</p>
+                            <p if:true={risk.needs_a_person}><strong>Show this to a qualified person before you sign.</strong></p>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:true={hasDraft}>
+                <h3 class="slds-text-heading_small slds-var-m-top_medium">Draft reply</h3>
+                <p if:true={review.draft_note}>{review.draft_note}</p>
+                <p class="draft">{review.draft}</p>
+            </template>
+
+            <template if:true={isWaiting}>
+                <lightning-textarea class="feedback" label="What should change? (only for a new draft)" value={feedback} max-length="500" onchange={handleFeedback}></lightning-textarea>
+                <lightning-button class="approve" label="Approve and save" variant="brand" data-decision="approve" onclick={handleDecision} disabled={busy}></lightning-button>
+                <lightning-button class="redraft slds-var-m-left_x-small" label="Write a new draft" data-decision="redraft" onclick={handleDecision} disabled={busy}></lightning-button>
+                <lightning-button class="stop slds-var-m-left_x-small" label="Stop" data-decision="stop" onclick={handleDecision} disabled={busy}></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

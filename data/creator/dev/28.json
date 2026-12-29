@@ -1,0 +1,92 @@
+{
+  "id": "28",
+  "title": "Kids' toy review by a parent creator",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Imaginarium Toys may embed the video on its product page for three months.",
+      "span": [
+        266,
+        340
+      ],
+      "facts": {
+        "days": 90,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Either party may cancel before filming without a reason, and any costs already spent are refunded to the Creator.",
+      "span": [
+        537,
+        650
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Imaginarium Toys will pay INR 15,000 within 30 days of posting.",
+      "span": [
+        198,
+        261
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "No reshoots will be requested, except to correct a wrong fact at Imaginarium Toys' cost.",
+      "span": [
+        444,
+        532
+      ],
+      "facts": {
+        "rounds": 0,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "50174cc8b1681f4aa4bd56bb2b0e17d936489769829d2f559a7acf2b953d8672"
+}

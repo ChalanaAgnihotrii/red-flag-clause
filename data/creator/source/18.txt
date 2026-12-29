@@ -1,0 +1,14 @@
+title: Podcast sponsorship that bans AI
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber uncapped_liability=green paid_ads=amber reshoots=amber
+---
+1. The Host will read one 60-second message for Pretend Pens in four episodes.
+
+2. <<fee_payment days=30 rating=green>>Pretend Pens pays INR 20,000 per episode within 30 days of broadcast.<</>>
+
+3. <<license_grant days=60 perpetual=no all_media=no rating=green>>Pretend Pens may post clips of the message on its LinkedIn page for sixty days.<</>>
+
+4. <<ai_use training=no replica=no separate_consent=no editing_only=no banned=yes rating=green>>Cloning the Host's voice by any artificial means is prohibited.<</>>
+
+5. <<non_disparagement mutual=no rating=amber>>The Host will not make unfavourable remarks about Pretend Pens on any platform.<</>>
+
+6. <<expiration_date rating=green>>This arrangement ends when the fourth episode has been broadcast.<</>>

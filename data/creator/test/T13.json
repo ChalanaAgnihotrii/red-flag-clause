@@ -1,0 +1,79 @@
+{
+  "id": "T13",
+  "title": "Mall fashion show with a hidden licence in the safety notes",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "red",
+      "quote": "By walking, the Model allows Mythic Mall to use film and photographs of her for any purpose and on any platform.",
+      "span": [
+        305,
+        417
+      ],
+      "facts": {
+        "days": null,
+        "perpetual": false,
+        "all_media": true
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Model will bear the whole of any damage to garments or jewellery, whatever its value.",
+      "span": [
+        489,
+        578
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Mythic Mall pays INR 25,000 by the thirtieth day after the show.",
+      "span": [
+        140,
+        204
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "0a6a1e98d30cea23a2cf5aa33eb5714a7eb1350b37c11aae4956977c63e3b075"
+}

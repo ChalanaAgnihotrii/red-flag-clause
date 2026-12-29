@@ -1,0 +1,24 @@
+title: Fast fashion haul with a hidden forever clause
+missing: ip_assignment=green exclusivity=green termination_for_convenience=amber expiration_date=amber non_disparagement=green paid_ads=amber ai_use=amber
+---
+WORK ORDER 114
+
+Client: Illusory Threads
+
+Deliverable: one haul video
+
+Price and terms: <<fee_payment days=60 rating=amber>>INR 25,000, net 60 days.<</>>
+
+Usage: <<license_grant days=90 perpetual=no all_media=no rating=green>>Client's TikTok and Instagram, 90 days.<</>>
+
+Revisions: <<reshoots rounds=2 unlimited=no paid=no rating=green>>Two rounds included.<</>>
+
+General terms
+
+(a) This order is governed by Indian law.
+
+(b) Notices are sent by email.
+
+(c) <<perpetual_rights rating=red>>Rights the Client has started to use before the 90 days end do not lapse and cannot be recalled.<</>>
+
+(d) <<uncapped_liability rating=red>>The supplier indemnifies the Client in full, with no cap, for any third-party claim.<</>>

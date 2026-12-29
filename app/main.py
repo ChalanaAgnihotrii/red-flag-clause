@@ -4,6 +4,7 @@
 
 Open http://localhost:8080/docs to try it in the browser (see app/README.md).
 """
+import logging
 from contextlib import asynccontextmanager
 from secrets import compare_digest
 
@@ -11,13 +12,18 @@ from fastapi import Depends, FastAPI, HTTPException, Security
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 
-from app.schemas import Decision, NewReview, Review, Sample
+from app.schemas import Decision, NewReview, Question, Review, Sample
 from app.service import Busy, Conflict, NotFound, ReviewService, samples
 from app.settings import Settings
 from models.client import HttpClient, ModelClient
+from models.embed import HttpEmbedder
+from playbook.ask import Answer, ask
+from playbook.search import Guide
+
+log = logging.getLogger("clauseai")
 
 
-def create_app(client: ModelClient, settings: Settings) -> FastAPI:
+def create_app(client: ModelClient, settings: Settings, guide: Guide | None = None) -> FastAPI:
     service = ReviewService(client, settings)
 
     @asynccontextmanager
@@ -74,8 +80,25 @@ def create_app(client: ModelClient, settings: Settings) -> FastAPI:
         """Continue a failed review from the step that failed."""
         return service.retry(review_id)
 
+    @app.post("/playbook/ask", dependencies=locked)
+    def ask_playbook(request: Question) -> Answer:
+        """Answer from the playbook, with the notes it used. It says so when the playbook has no answer."""
+        if not guide:
+            raise HTTPException(503, "The playbook search needs a Postgres database.")
+        try:
+            guide.build()  # does nothing unless the playbook has changed
+            return ask(client, guide, request.question)
+        except OSError:
+            log.exception("The playbook search failed")
+            raise HTTPException(503, "The model is not available. Try again later.")
+
     return app
 
 
 def from_env() -> FastAPI:
-    return create_app(HttpClient(), Settings.from_env())
+    settings = Settings.from_env()
+    guide = None
+    if settings.database_url:
+        embedder = HttpEmbedder()
+        guide = Guide(settings.database_url, embedder, embedder.model)
+    return create_app(HttpClient(), settings, guide)

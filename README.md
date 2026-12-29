@@ -2,7 +2,7 @@
 
 **An AI agent that reads a brand's contract and shows creators the sentences that could cost them.**
 
-> **Status: in development.** The contract reader, playbook and review agent work and are tested. A small model has a first development score. The final test has not been run, and there is no release. Everything marked *planned* is a design, not a finished feature.
+> **Status: in development.** The parts of release 1 are built and tested on one computer. The Salesforce part has not been deployed to an org, nothing is hosted, and there is no release yet. Everything marked *planned* is a design, not a finished feature.
 
 ## Why "red-flag-clause"
 
@@ -15,17 +15,17 @@ ClauseAI is designed to give a first review: what you are agreeing to, what look
 | Idea | How it works | Status |
 |---|---|---|
 | Every flag is quoted | Code confirms that the quoted sentence exists in the contract | Quote check working |
-| It notices what is missing | No payment date or no usage end date is reported as a risk | Working; first development score |
+| It notices what is missing | No payment date or no usage end date is reported as a risk | Working, tested on 20 unread contracts |
 | Ratings follow written rules | The model extracts facts, then plain code applies a playbook | Playbook working |
-| A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal and web API |
+| A person decides | The agent drafts a reply and saves nothing without approval | Working in the terminal, web API and Docker |
 | It knows when to hand over | A trained model sends doubtful findings to a person | Planned, release 2 |
 
-## Architecture (planned)
+## Architecture
 
 ```mermaid
 flowchart TD
     C[Brand contract PDF] --> P[Parse and split into clauses]
-    P --> S[Shortlist sections with hybrid search]
+    P --> S[Shortlist sections with a trained search]
     S --> X[Model extracts terms with exact quotes]
     X --> V{Quote found in contract?}
     V -->|Yes| R[Rate against the playbook]
@@ -43,21 +43,21 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 ## Technology
 
-In use now: Python, Pydantic, scikit-learn, LangGraph, FastAPI, SQLite, pytest and GitHub Actions. The rest is planned.
+Everything here is in use now, except where it says planned.
 
 | Part | Tools |
 |---|---|
-| Contract reading | Docling, Pydantic |
-| Agent and API | Python, LangGraph, FastAPI |
-| Retrieval (RAG) | Postgres, pgvector, FastEmbed |
-| Models | Qwen on vLLM for tests, Gemini API for the demo |
-| Fine-tuning | Unsloth, QLoRA |
-| Salesforce | Agentforce, Lightning Web Components, Apex, Flow, Salesforce MCP |
-| Evaluation and MLOps | CUAD, MLflow, Docker, GitHub Actions |
+| Contract reading | Pydantic, scikit-learn, RapidOCR for scans |
+| Agent and API | Python, LangGraph, FastAPI, Postgres or SQLite |
+| Retrieval (RAG) | Postgres, pgvector, nomic-embed-text |
+| Models | Qwen3.5 in Ollama. Any OpenAI-compatible server works |
+| Fine-tuning | Unsloth, QLoRA (planned, release 2) |
+| Salesforce | Lightning Web Components, Apex, Flow, an Agentforce action. Not deployed to an org yet |
+| Evaluation and operations | CUAD, pytest, Jest, Docker, GitHub Actions |
 
 ## How it will be measured
 
-Missing a dangerous clause costs more than a false alarm, so recall on risky terms is the headline number. Clause finding will be tested on 102 contracts from [CUAD](https://huggingface.co/datasets/theatticusproject/cuad), a public dataset labelled by legal experts, and on invented creator contracts. See [docs/evaluation.md](docs/evaluation.md).
+Missing a dangerous clause costs more than a false alarm, so recall on risky terms is the headline number. Clause finding is tested on invented creator contracts, and will be tested on 102 contracts from [CUAD](https://huggingface.co/datasets/theatticusproject/cuad), a public dataset labelled by legal experts. See [docs/evaluation.md](docs/evaluation.md).
 
 **First result: finding the right section.** Before a model can judge a clause, the search has to put it in front of the model. On 100 contracts not used for training:
 
@@ -69,9 +69,11 @@ Missing a dangerous clause costs more than a false alarm, so recall on risky ter
 
 This is a search result, not the accuracy of the agent.
 
-**First model score, for development only.** Qwen3.5-4B, running without a GPU, found and quoted 29 of 37 clauses (78%) in five invented contracts it had not been tuned on. It showed 1 of 13 red clauses as less serious than it is. The sample is small and this is not the final test. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
+**Final test on 20 invented contracts that no model had read.** Qwen3.5-4B, a small model running without a GPU, showed the right sentence for 94% of the clauses (97 of 103, 95% interval 87.9% to 97.3%) and rated 86% of the 240 checks correctly. Compared with sending the whole contract in one prompt, it found no more clauses, but plainly wrong ratings fell from 27 to 12, because doubtful points go to a person. Both versions showed 3 of 30 red clauses as less serious than they are, so a person must still read the contract. The contracts are short and were written by the same author as the code. No model has been scored on CUAD yet. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
 
 ## Try it
+
+To look without installing anything, download the repository and open `demo/index.html` in a browser.
 
 ```bash
 pip install -e ".[dev]"
@@ -101,23 +103,23 @@ app/          FastAPI routes and settings
 contracts/    parsing, section shortlist, extraction and quote check
 playbook/     rules, safer clauses and rating code
 agent/        LangGraph workflow, nodes and prompts
-postcheck/    caption check with dated country rules; image check planned
+postcheck/    caption and picture check with dated country rules
 models/       one client interface for every model
-data/         invented contracts and posts, with labels
+data/         invented contracts, posts and tricks, with labels
 evals/        runner, metrics and results
 notebooks/    model scoring on a free Kaggle GPU
 finetune/     QLoRA training (release 2)
 salesforce/   objects, approval screen, Apex and flows
 demo/         static demo page and recorded runs
-tests/        unit, replay and trick-contract tests
+tests/        automatic tests
 docs/         architecture, evaluation, roadmap and decisions
 ```
 
 ## Data and privacy
 
 - [CUAD](https://arxiv.org/pdf/2103.06268) contains 510 contracts and is licensed CC BY 4.0. It has been public since 2021, so models may have seen it in training. That limit will be stated beside the results.
-- Creator contracts, brands and posts in this repository will be invented. No real brand contract will be added, even with names removed.
-- The public demo will offer sample contracts only, with no uploads.
+- Creator contracts, brands and posts in this repository are invented. No real brand contract will be added, even with names removed.
+- The demo page shows sample contracts only, with no uploads.
 
 ## Author
 

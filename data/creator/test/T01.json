@@ -1,0 +1,106 @@
+{
+  "id": "T01",
+  "title": "Handbag campaign, formal style",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Influencer licenses the Company to host the content on its website and Instagram handle for a period of nine months (270 days).",
+      "span": [
+        446,
+        577
+      ],
+      "facts": {
+        "days": 270,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Influencer shall not collaborate with any other handbag label for sixty days from the first post.",
+      "span": [
+        722,
+        823
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 60
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "green",
+      "quote": "This agreement may be ended by either of the parties upon fifteen days' notice, no cause being required, with payment for work performed.",
+      "span": [
+        841,
+        978
+      ],
+      "facts": {
+        "who": "both",
+        "paid": true
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Unless ended sooner, this agreement stands expired on 30 September 2027.",
+      "span": [
+        993,
+        1065
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "Subject to receipt of a valid invoice, the Company shall release INR 65,000 to the Influencer in forty-five (45) days.",
+      "span": [
+        306,
+        424
+      ],
+      "facts": {
+        "days": 45
+      }
+    },
+    "paid_ads": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Company may sponsor the posts as advertisements for thirty days, for which no additional consideration is due.",
+      "span": [
+        592,
+        706
+      ],
+      "facts": {
+        "separate_fee": false,
+        "days": 30
+      }
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "7f098bf00f2949f69c90ed43ce8b60b0a36e8e49746e75b238cafd8ff25f04c1"
+}

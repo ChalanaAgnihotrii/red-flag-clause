@@ -1,0 +1,97 @@
+{
+  "id": "T03",
+  "title": "Saree catalogue with software training in the fine print",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The catalogue images may appear on the Hearsay Handlooms website for twelve months.",
+      "span": [
+        272,
+        355
+      ],
+      "facts": {
+        "days": 365,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Nothing in clause 3 requires tools built under clause 5 to be withdrawn, now or at any later date.",
+      "span": [
+        605,
+        703
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The Model shall hold Hearsay Handlooms harmless against all claims whatsoever, to the full extent of the loss.",
+      "span": [
+        719,
+        829
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The Model's fee is INR 1,00,000, payable no later than thirty days after the last shoot day.",
+      "span": [
+        175,
+        267
+      ],
+      "facts": {
+        "days": 30
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The images may be supplied to technology vendors to build virtual try-on tools that show the Model's body in garments she did not wear.",
+      "span": [
+        449,
+        584
+      ],
+      "facts": {
+        "training": true,
+        "replica": true,
+        "separate_consent": false,
+        "editing_only": false,
+        "banned": false
+      }
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "f107fce3d8a994a739ccd0c4204b979acb638239a44cce2f326fef5c46d5f621"
+}

@@ -26,9 +26,16 @@ class HttpClient:
         self.calls = self.tokens = 0
 
     def ask(self, system: str, user: str) -> str:
+        return self._send(system, user)
+
+    def look(self, system: str, user: str, image_url: str) -> str:
+        """Ask about a picture. The model must be able to see, such as Qwen3.5 with its vision file."""
+        return self._send(system, [{"type": "image_url", "image_url": {"url": image_url}}, {"type": "text", "text": user}])
+
+    def _send(self, system: str, content: str | list) -> str:
         body = json.dumps({
             "model": self.model, "temperature": 0, "max_tokens": 1200,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
             **self.extra}).encode()
         headers = {"Content-Type": "application/json"}
         if self.key:

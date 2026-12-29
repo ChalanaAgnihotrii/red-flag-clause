@@ -1,0 +1,29 @@
+# The API and its database on your own computer. The model runs outside Docker, for example in Ollama.
+#   docker compose up --build
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: clauseai
+      POSTGRES_PASSWORD: local-only      # reachable only from this computer
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d clauseai"]
+      interval: 3s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://postgres:local-only@db:5432/clauseai
+      API_KEY: ${API_KEY:?Set API_KEY to a random value of at least 16 characters}
+      MODEL_URL: ${DOCKER_MODEL_URL:-http://host.docker.internal:11434/v1}  # "localhost" would mean the container itself
+      MODEL_NAME: ${MODEL_NAME:-qwen3.5:4b}
+      MODEL_EXTRA: ${MODEL_EXTRA:-{"reasoning_effort":"none"}}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+    ports: ["127.0.0.1:8080:8080"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+volumes:
+  db:

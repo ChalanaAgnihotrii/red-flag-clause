@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ends_On__c</fullName>
+    <inlineHelpText>Leave empty if the contract gives no end date.</inlineHelpText>
+    <label>Ends On</label>
+    <type>Date</type>
+</CustomField>

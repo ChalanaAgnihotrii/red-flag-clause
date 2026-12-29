@@ -1,0 +1,103 @@
+{
+  "id": "T05",
+  "title": "Eyewear contract with a one-way street",
+  "answers": {
+    "license_grant": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "perpetual_rights": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "ip_assignment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "All content made in the year, whether published, unpublished or in draft, shall vest absolutely in Dubious Eyewear.",
+      "span": [
+        296,
+        411
+      ],
+      "facts": {
+        "everything": true
+      }
+    },
+    "exclusivity": {
+      "status": "found",
+      "rating": "red",
+      "quote": "For the year, and for twelve months (365 days) thereafter, the Ambassador shall refuse any engagement with optical or sunglass sellers.",
+      "span": [
+        423,
+        558
+      ],
+      "facts": {
+        "scope": "category",
+        "days": 365
+      }
+    },
+    "termination_for_convenience": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Dubious Eyewear reserves the right to discontinue this arrangement at will, whereupon all unpaid instalments are forfeited.",
+      "span": [
+        570,
+        693
+      ],
+      "facts": {
+        "who": "brand",
+        "paid": false
+      }
+    },
+    "expiration_date": {
+      "status": "found",
+      "rating": "green",
+      "quote": "The arrangement closes on 31 December 2027.",
+      "span": [
+        807,
+        850
+      ],
+      "facts": {}
+    },
+    "non_disparagement": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "The Ambassador shall not say or imply anything that casts Dubious Eyewear in a poor light.",
+      "span": [
+        705,
+        795
+      ],
+      "facts": {
+        "mutual": false
+      }
+    },
+    "uncapped_liability": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "red",
+      "quote": "An annual fee of INR 6,00,000 shall be released in instalments as and when funds are approved by the finance committee.",
+      "span": [
+        165,
+        284
+      ],
+      "facts": {
+        "days": null
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "missing",
+      "rating": "amber"
+    }
+  },
+  "sha256": "7a6bd5757d8c673af701237c37e0805eaf1f25797549ea0d9167567f976e3eba"
+}

@@ -1,0 +1,12 @@
+title: Pageant sponsor with careful limits
+missing: perpetual_rights=green ip_assignment=green exclusivity=green termination_for_convenience=amber non_disparagement=green uncapped_liability=green paid_ads=amber reshoots=amber
+---
+1. Purpose. Nonexistent Naturals sponsors the Contestant's gown.
+
+2. Contribution. <<fee_payment days=7 rating=green>>The sponsor pays the designer INR 75,000 on the Contestant's behalf within seven days of signing.<</>>
+
+3. Pictures. <<license_grant days=30 perpetual=no all_media=no rating=green>>The sponsor may post up to five pictures of the gown on its Instagram page during the thirty days after the final.<</>>
+
+5. Technology. <<ai_use training=no replica=no separate_consent=no editing_only=yes banned=no rating=green>>Software may be used only to crop the pictures or correct their colour.<</>>
+
+6. End. <<expiration_date rating=green>>The sponsorship ends thirty days after the final.<</>>

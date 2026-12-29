@@ -1,0 +1,95 @@
+{
+  "id": "27",
+  "title": "Fast fashion haul with a hidden forever clause",
+  "answers": {
+    "license_grant": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Client's TikTok and Instagram, 90 days.",
+      "span": [
+        195,
+        234
+      ],
+      "facts": {
+        "days": 90,
+        "perpetual": false,
+        "all_media": false
+      }
+    },
+    "perpetual_rights": {
+      "status": "found",
+      "rating": "red",
+      "quote": "Rights the Client has started to use before the 90 days end do not lapse and cannot be recalled.",
+      "span": [
+        363,
+        459
+      ],
+      "facts": {}
+    },
+    "ip_assignment": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "exclusivity": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "termination_for_convenience": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "expiration_date": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "non_disparagement": {
+      "status": "missing",
+      "rating": "green"
+    },
+    "uncapped_liability": {
+      "status": "found",
+      "rating": "red",
+      "quote": "The supplier indemnifies the Client in full, with no cap, for any third-party claim.",
+      "span": [
+        465,
+        549
+      ],
+      "facts": {}
+    },
+    "fee_payment": {
+      "status": "found",
+      "rating": "amber",
+      "quote": "INR 25,000, net 60 days.",
+      "span": [
+        162,
+        186
+      ],
+      "facts": {
+        "days": 60
+      }
+    },
+    "paid_ads": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "ai_use": {
+      "status": "missing",
+      "rating": "amber"
+    },
+    "reshoots": {
+      "status": "found",
+      "rating": "green",
+      "quote": "Two rounds included.",
+      "span": [
+        247,
+        267
+      ],
+      "facts": {
+        "rounds": 2,
+        "unlimited": false,
+        "paid": false
+      }
+    }
+  },
+  "sha256": "ecc6ff06c4fdc2d2e14daadf515f61b2dda87719c37c91e0fa00d03160d7b630"
+}
