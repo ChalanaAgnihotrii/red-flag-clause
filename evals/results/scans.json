@@ -1,6 +1,6 @@
 {
   "contracts": 10,
-  "code": "cd37b6f",
+  "code": "ce2102f",
   "clean": {
     "clauses": 77,
     "read_word_for_word": 77,
@@ -15,9 +15,9 @@
   },
   "phone photo": {
     "clauses": 77,
-    "read_word_for_word": 41,
-    "read_with_small_slips_at_most": 56,
-    "contracts_refused_as_unreadable": 2
+    "read_word_for_word": 16,
+    "read_with_small_slips_at_most": 20,
+    "contracts_refused_as_unreadable": 7
   },
   "poor fax": {
     "clauses": 77,

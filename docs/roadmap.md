@@ -13,18 +13,21 @@ Dates are targets. A box is ticked only when the work is in this repository.
 - [x] Test runner and automatic tests
 - [x] Caption check with India's label rules
 - [x] Web API for starting a review and deciding on the draft
+- [x] OCR for scanned contracts
+- [x] 35 more invented creator contracts, 20 of them for testing
+- [x] Playbook search over notes and safer clauses
+- [x] Postgres and Docker
+- [x] Image check for finished posts
+- [x] Salesforce objects, approval screen, reminder flow and Agentforce action, not deployed to an org yet
+- [x] Demo page with highlighted clauses, not published yet
 
 ## Release 1, planned January 2027
 - [ ] 9B model score on CUAD: one prompt, shortlist and full system
-- [ ] OCR for scanned contracts
-- [ ] 35 more invented creator contracts, 20 of them for testing
-- [ ] Playbook search over rules and safer clauses
-- [ ] Postgres in place of SQLite, Docker and hosting
-- [ ] Image check for finished posts
+- [ ] Hosting for the API
 - [ ] Trick-contract tests
 - [ ] Held-out evaluation with error analysis
-- [ ] Salesforce objects, approval screen and Agentforce action
-- [ ] Public demo with highlighted clauses
+- [ ] Salesforce tested in a real org
+- [ ] Demo page published
 
 ## Release 2, planned February 2027
 - [ ] Fine-tuned small model compared with prompting

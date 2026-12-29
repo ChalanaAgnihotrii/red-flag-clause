@@ -8,7 +8,7 @@ from statistics import mean, median
 import numpy as np
 
 MIN_CONFIDENCE = 0.85  # for the page
-MIN_LINE_CONFIDENCE = 0.6
+MIN_LINE_CONFIDENCE = 0.8  # in evals.scans, good lines scored 0.86 or more and garbled ones 0.65 or less
 
 
 class UnreadableScan(ValueError):
