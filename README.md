@@ -69,7 +69,7 @@ Missing a dangerous clause costs more than a false alarm, so recall on risky ter
 
 This is a search result, not the accuracy of the agent.
 
-**Final test on 20 invented contracts that no model had read.** Qwen3.5-4B, a small model running without a GPU, found and quoted 94% of the clauses (97 of 103, 95% interval 87.9% to 97.3%) and rated 86% of the 240 checks correctly. It showed 3 of 30 red clauses as less serious than they are, so a person must still read the contract. The contracts are short and were written by the same author as the code. No model has been scored on CUAD yet. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
+**Final test on 20 invented contracts that no model had read.** Qwen3.5-4B, a small model running without a GPU, showed the right sentence for 94% of the clauses (97 of 103, 95% interval 87.9% to 97.3%) and rated 86% of the 240 checks correctly. Compared with sending the whole contract in one prompt, it found no more clauses, but plainly wrong ratings fell from 27 to 12, because doubtful points go to a person. Both versions showed 3 of 30 red clauses as less serious than they are, so a person must still read the contract. The contracts are short and were written by the same author as the code. No model has been scored on CUAD yet. Method, mistakes and limits: [docs/evaluation.md](docs/evaluation.md).
 
 ## Try it
 
