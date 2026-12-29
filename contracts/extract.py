@@ -14,7 +14,7 @@ from contracts.terms import load_terms
 from contracts.verify import Finding, check
 from models.client import ModelClient
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 ONE_PROMPT_WORDS = 6000
 SYSTEMS = ("one_prompt", "shortlist", "full")
 
