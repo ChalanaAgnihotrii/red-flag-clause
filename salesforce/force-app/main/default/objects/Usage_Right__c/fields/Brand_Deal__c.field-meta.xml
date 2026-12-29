@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Brand_Deal__c</fullName>
+    <label>Brand Deal</label>
+    <referenceTo>Brand_Deal__c</referenceTo>
+    <relationshipLabel>Usage Rights</relationshipLabel>
+    <relationshipName>Usage_Rights</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    <type>MasterDetail</type>
+</CustomField>
