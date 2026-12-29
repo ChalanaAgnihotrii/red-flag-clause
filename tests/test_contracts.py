@@ -146,6 +146,28 @@ def test_warning_words_catch_a_clause_the_model_missed():
     assert review(Script('{"status":"missing"}'), text, ["ai_use"], "full")[0].status == "missing"
 
 
+TWO_RIGHTS = ("1. Use\nThe Brand may share the reel on its own Instagram page for 90 days.\n\n"
+              "2. Technology\nThe Brand may, in perpetuity, adapt the Creator's voice using artificial intelligence.")
+AI_SENTENCE = "The Brand may, in perpetuity, adapt the Creator's voice using artificial intelligence."
+
+
+def test_the_ai_sentence_is_not_kept_as_the_main_usage_right():
+    main = "The Brand may share the reel on its own Instagram page for 90 days."
+    model = Script(reply(AI_SENTENCE, perpetual=True), reply(AI_SENTENCE, training=True), reply(main, days=90))
+    rights, ai = review(model, TWO_RIGHTS, ["license_grant", "ai_use"], "full")
+    assert rights.quote == main and TWO_RIGHTS[slice(*rights.span)] == main and ai.quote == AI_SENTENCE
+    assert AI_SENTENCE not in model.seen[-1]
+
+
+def test_one_sentence_may_really_give_both_rights():
+    model = Script(reply(AI_SENTENCE, perpetual=True), reply(AI_SENTENCE, training=True), '{"status":"missing"}')
+    assert review(model, TWO_RIGHTS, ["license_grant", "ai_use"], "full")[0].quote == AI_SENTENCE
+
+
+def test_a_quote_without_the_terms_own_words_goes_to_a_person():
+    assert review(Script(reply(AI_SENTENCE, everything=False)), TWO_RIGHTS, ["ip_assignment"], "full")[0].status == "unclear"
+
+
 def test_only_the_full_system_checks_quotes():
     fake = '{"status":"found","quote":"This sentence is not in the contract","facts":{}}'
     assert review(Script(fake), LONG, ["ai_use"], "shortlist")[0].status == "found"

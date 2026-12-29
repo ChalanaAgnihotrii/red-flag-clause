@@ -1,5 +1,6 @@
 # The 12 key terms. "query" drives the section search, "retry" the second look.
 # "facts" is what the model must fill in so that plain code can rate the term.
+# "evidence" lists words that a correct quote must contain. Without one, a person must look.
 # "alarm" lists warning words. If the model says "missing" but one is present, a person must look.
 license_grant:
   label: Usage rights
@@ -22,6 +23,7 @@ ip_assignment:
   question: Which sentence transfers ownership of content or intellectual property?
   query: assigns ownership title interest intellectual property work made for hire sole exclusive property copyright vest
   retry: hereby assign transfer convey all right title and interest belong owned by
+  evidence: assign|transfer|vest|propert|belong|\btitle\b|made for hire|owned by|owns|copyright|convey
   facts: {everything: "true if raw files, unused content or likeness are included, else false"}
 exclusivity:
   label: Exclusivity
@@ -57,6 +59,7 @@ uncapped_liability:
   question: Which sentence makes a party liable without any limit?
   query: limitation of liability shall not apply indemnification breach confidentiality gross negligence wilful misconduct unlimited except
   retry: liable for all losses without limit indemnify hold harmless damages in no event
+  evidence: liab|indemn|loss|damage|responsib|compensat|\bpay\b|harmless|remed|make good
   alarm: (without|not subject to any) limit|unlimited liability|nothing [^.]{0,40} limits
   facts: {}
 fee_payment:

@@ -14,7 +14,7 @@ from contracts.terms import load_terms
 from contracts.verify import Finding, check
 from models.client import ModelClient
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 ONE_PROMPT_WORDS = 6000
 SYSTEMS = ("one_prompt", "shortlist", "full")
 
@@ -35,8 +35,9 @@ CHOICES = {"scope": {"named", "category"}, "who": {"brand", "creator", "both"}}
 
 def ask(client: ModelClient, term: str, text: str) -> Finding:
     spec = load_terms()[term]
-    user = (f"Question: {spec['question']}\nFacts to fill in: {json.dumps(spec['facts'])}\n\n"
-            f"<contract>\n{text}\n</contract>")
+    # The contract comes first, so the model server can reuse its work for the next question.
+    user = (f"<contract>\n{text}\n</contract>\n\n"
+            f"Question: {spec['question']}\nFacts to fill in: {json.dumps(spec['facts'])}")
     return parse_reply(term, client.ask(SYSTEM, user))
 
 
@@ -128,9 +129,37 @@ def review(client: ModelClient, contract: str, terms: list[str], system: str = "
                 second = ask(client, term, _join(rest)) if rest else finding
                 if second.status != "missing":
                     finding = second.model_copy(update={"note": "Found on the second look."})
-            finding = _alarm(check(finding, contract), contract)
+            finding = _evidence(_alarm(check(finding, contract), contract))
         findings.append(finding)
-    return findings
+    return _main_permission(client, findings, contract, k) if system == "full" else findings
+
+
+def _evidence(finding: Finding) -> Finding:
+    """A quote that has none of the term's own words is probably the wrong sentence."""
+    words = load_terms()[finding.term].get("evidence")
+    if finding.status != "found" or not words or re.search(words, finding.quote or "", re.IGNORECASE):
+        return finding
+    return finding.model_copy(update={"status": "unclear", "note": "The quoted sentence may be about something else."})
+
+
+def _main_permission(client: ModelClient, findings: list[Finding], contract: str, k: int) -> list[Finding]:
+    """The model often quotes the AI or advertising sentence as the main usage right. Hide it and ask again."""
+    by_term = {f.term: f for f in findings}
+    main = by_term.get("license_grant")
+    if not main or not main.span:
+        return findings
+    others = [by_term[t].span for t in ("ai_use", "paid_ads", "perpetual_rights") if t in by_term and by_term[t].span]
+    same = [s for s in others if s[0] < main.span[1] and main.span[0] < s[1]]
+    if not same:
+        return findings
+    start, end = min(s[0] for s in same), max(s[1] for s in same)
+    rest = contract[:start] + " " * (end - start) + contract[end:]  # same length, so positions still match
+    sections = Index(split(rest)).top(load_terms()["license_grant"]["query"], k)
+    again = check(ask(client, "license_grant", _join(sections)), rest)
+    if again.status != "found":
+        return findings  # one sentence does give both rights
+    again = again.model_copy(update={"note": "Chosen over a sentence about AI, ads or never-ending rights."})
+    return [again if f.term == "license_grant" else f for f in findings]
 
 
 def _alarm(finding: Finding, contract: str) -> Finding:

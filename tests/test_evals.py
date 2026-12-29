@@ -52,7 +52,7 @@ class Perfect:
                 self.answers[term, a.get("quote")] = a
 
     def ask(self, system, user):
-        question = user.split("\n")[0].removeprefix("Question: ")
+        question = user.rsplit("\nQuestion: ", 1)[1].split("\n")[0]
         term = next(t for t, s in load_terms().items() if s["question"] == question)
         for (name, quote), a in self.answers.items():
             if name == term and quote and quote in user:
