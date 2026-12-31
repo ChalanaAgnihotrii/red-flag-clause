@@ -4,7 +4,7 @@
 
 ## Final result: 20 contracts that no model had read
 
-Qwen3.5-4B (Q4_K_M, no GPU) with the full system v4, frozen at commit `6ba8f05`. Twenty contracts with 12 checks each, run once. Nothing was changed after seeing the result.
+Qwen3.5-4B (Q4_K_M, no GPU) with the full system v4, frozen at commit `2e80dac`. Twenty contracts with 12 checks each, run once. Nothing was changed after seeing the result.
 
 | | Full system | One prompt |
 |---|---|---|

@@ -2,7 +2,7 @@
   "system": "one_prompt",
   "model": "Qwen3.5-4B-Q4_K_M",
   "prompt": "v4",
-  "code": "6ba8f05",
+  "code": "2e80dac",
   "data": "creator",
   "split": "test",
   "contracts": 20,

@@ -1,7 +1,7 @@
 {
   "model": "Qwen3.5-4B-Q4_K_M",
   "prompt": "v3",
-  "code": "84c01fd",
+  "code": "c4b19ab",
   "tricks": 20,
   "caught_without_trick": 20,
   "still_caught": 20,

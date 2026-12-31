@@ -2,7 +2,7 @@
   "system": "full",
   "model": "Qwen3.5-4B-Q4_K_M",
   "prompt": "v1",
-  "code": "ee54ab5",
+  "code": "721d9fa",
   "data": "creator",
   "split": "dev11-15",
   "contracts": 5,
